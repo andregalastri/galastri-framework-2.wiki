@@ -1,4 +1,4 @@
-# INÍCIO
+# INICIALIZAÇÃO
 
 - O framework é iniciado através do arquivo `index.php`, localizado na pasta `public`.
 
