@@ -21,8 +21,7 @@ public/
 vendor/
 ```
 
-
----
+<br><hr><br>
 
 ## Pasta `app`
 
@@ -37,7 +36,7 @@ Ela é separada da pasta do framework a fim de manter os arquivos do site/app ma
    - Controllers e views
    - Debug
 
----
+<br><hr><br>
 
 ## Pasta `galastri`
 
@@ -71,7 +70,7 @@ Ela é separada da pasta do framework a fim de manter os arquivos do site/app ma
   - Análise de dados
   - Análise de performance
 
----
+<br><hr><br>
 
 ## Pasta `logs`
 
@@ -79,17 +78,17 @@ Armazena relatórios gerados pelo framework, como:
  - Relatórios de erros
  - Relatórios de performance
 
----
+<br><hr><br>
 
 ## Pasta `public`
 
 Pasta de acesso público.
 Basicamente, onde estará a **index** do site/app.
 
----
+<br><hr><br>
 
 ## Pasta `vendor`
 
 Criada e gerenciada pelo `composer`.
 
-<br><br><br>
+<br><hr><br>
