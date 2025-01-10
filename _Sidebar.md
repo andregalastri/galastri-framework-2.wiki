@@ -4,9 +4,9 @@
 * [Bootstrap](/andregalastri/galastri-framework-2/wiki/003-Bootstrap)
 
 # 2. Núcleo
-**Classes**
-* [ErrorHandler](/andregalastri/galastri-framework-2/wiki/004-ErrorHandler)
+* **Classes**
+  * [ErrorHandler](/andregalastri/galastri-framework-2/wiki/004-ErrorHandler)
 
 # 3. Módulos
-**Classes**
-* [VarDump](/andregalastri/galastri-framework-2/wiki/005-VarDump)
+* **Classes**
+  * [VarDump](/andregalastri/galastri-framework-2/wiki/005-VarDump)
