@@ -2,24 +2,34 @@
 
 - O framework é iniciado através do arquivo `index.php`, localizado na pasta `public`.
 
-- O `index.php` é chamado em todas as requisições, conforme definido no arquivo `.htaccess`.
+- Toda requisição feita ao servidor será redirecionada ao `index.php`, conforme definido no arquivo `.htaccess`. Desta forma, conseguiremos tratar a requisição através do framework e não pelo Apache.
 
 <br><hr><br>
 
 ## Arquivo `index.php`
 
-- Localizado em `public/index.php`.
+Localizado em `public/index.php`.
 
-- Este arquivo funciona como bootstrap, incorporando dois arquivos:
 
-  - `errorHandler.php` : Inicializa a classe **ErrorHandler**, responsável por formatar os erros do framework e do PHP.
+<br>
 
-  - `galastri.php` : Inicializa a classe **Galastri**, que é basicamente o framework em si.
+#### RESUMO
 
-- É necessário que a classe **ErrorHandler** seja iniciada antes do framework, pois o gerenciamento de erros precisa ser configurado antes da execução da classe **Galastri** ser realizada.
+> *Arquivo chamado em todas as requisições recebidas pelo servidor para iniciar o bootstrap do framework.*
 
-- É importante também manter a configuração `display_errors` do `php.ini` ativa, incluindo o `error_reporting(E_ALL)`, pois todos os erros precisam estar visiveis para o **ErrorHandler** gerenciá-los corretamente.
+<br>
 
-  - **Importante:** A exibição destes erros, porém, é completamente configurável através das configurações do framework. Desta forma, não é preciso se preocupar em alterar a configuração `display_errors`, basta deixa-lo sempre em `true` e alterar as configurações de exibição no próprio framework.
+
+#### EXPLICAÇÃO DETALHADA
+
+- Define o parâmetro `display_errors` do `php.ini` como `true`, e a função `error_reporting(E_ALL)`.
+
+  - Isso é importante pois todos os erros precisam estar visiveis para a classe **ErrorHandler** gerenciá-los corretamente.
+
+  - Não se preocupe em desativar estes parâmetros em produção, pois a exibição destes erros é completamente configurável no framework, portanto, mantenha-os sempre ativos.
+
+- É, por fim, incorporado o arquivo de bootstrap que fará as primeiras configurações e a execução do framework em si.
+
+
 
 <br><hr><br>
