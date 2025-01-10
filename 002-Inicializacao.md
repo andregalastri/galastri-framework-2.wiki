@@ -1,4 +1,4 @@
-# INICIALIZAÇÃO
+# Inicialização
 
 - O framework é iniciado através do arquivo `index.php`, localizado na pasta `public`.
 
@@ -10,12 +10,7 @@
 
 Localizado em `public/index.php`.
 
-
-<br>
-
-#### RESUMO
-
-> *Arquivo chamado em todas as requisições recebidas pelo servidor para iniciar o bootstrap do framework.*
+- Arquivo chamado em todas as requisições recebidas pelo servidor para iniciar o bootstrap do framework.
 
 <br>
 

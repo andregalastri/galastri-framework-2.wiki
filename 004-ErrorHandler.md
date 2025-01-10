@@ -1,5 +1,7 @@
 # Classe `ErrorHandler`
 
+Localizado em `galastri/core/ErrorHandler.php`.
+
 - A classe **ErrorHandler** tem como objetivo ser uma sobrexposição do gerenciador de erros padrão do PHP, formatando as mensagens de erro e de alerta. 
 
 - Além disso, ela permite emitir mensagens de erro do framework mais facilmente.
@@ -16,6 +18,8 @@
 const PATH_LOG = PROJECT_DIR.'/logs/ErrorHandler.log';
 ```
 
+<br>
+
 | Nome | Descrição |
 | --- | --- |
 | `PATH_LOG` | Local onde o arquivo de relatório de erros será armazenado. |
@@ -31,6 +35,8 @@ const PATH_LOG = PROJECT_DIR.'/logs/ErrorHandler.log';
 ```php
 private static string $outputType = 'view';
 ```
+
+<br>
 
 | Nome | Descrição |
 | --- | --- |
@@ -50,7 +56,10 @@ private static string $outputType = 'view';
 private function __construct() {}
 ```
 
-O módulo **ErrorHandler** é uma classe estática, portanto, seu método ***__construct()*** é vazio e possui a visibilidade *private*.
+<br>
+
+
+A classe **ErrorHandler** é uma classe estática, portanto, seu método ***__construct()*** é vazio e possui a visibilidade *private*.
 
 
 
@@ -69,9 +78,23 @@ public static function run(): void
 }
 ```
 
+<br>
+
 Executa os métodos que irão preparar o gerenciador de erros do PHP para funcionarem de forma personalizada com o funcionamento do framework.
 
 Esta função só pode ser chamada uma vez, devendo ocorrer antes da inicialização do framework.
+
+<br>
+
+- **PARÂMETROS**:
+
+  Este método não possui parâmetros.
+
+<br>
+
+- **RETORNO**:
+
+  Este método não retorna dados.
 
 
 
@@ -93,26 +116,44 @@ private static function setErrorHandler(): void
 }
 ```
 
+<br>
+
 Define um comportamento personalizado para lidar com erros de runtime do PHP.
 
-Quando um erro de runtime ocorrer, a função definida no ***set_error_handler()*** será executada.
+<br>
 
-Os parâmetros recebidos são, então enviados para o método ***printError()*** da própria classe **ErrorHandler**, que retornará a mensagem formatada de maneira apropriada.
+- **PARÂMETROS**:
+
+  Este método não possui parâmetros.
 
 <br>
 
-- **Parâmetros da função callback recebida pelo set_error_handler()**:
+- **RETORNO**:
 
-  | Nome | Tipo | Descrição |
-  | --- | --- | --- |
-  | **`$level`** | `int` | Código que identifica o erro. |
-  | **`$message`** | `string` | Mensagem retornada pelo PHP. |
-  | **`$file`** | `string` | Caminho do arquivo que disparou o erro. |
-  | **`$line`** | `int` | Linha que contém o erro. |
-
-  <small>↪ ***[Documentação PHP: set_error_handler](https://www.php.net/manual/pt_BR/function.set-error-handler.php)*** </small>
+  Este método não retorna dados.
 
 <br>
+
+- **EXPLICAÇÃO DETALHADA**
+
+    - Quando um erro de runtime ocorrer, a função definida no ***set_error_handler()*** será executada.
+
+    - Os parâmetros recebidos são, então enviados para o método ***printError()*** da própria classe **ErrorHandler**, que retornará a mensagem formatada de maneira apropriada.
+
+    <br>
+
+    - **Parâmetros da função callback recebida pelo set_error_handler()**:
+
+        | Nome | Tipo | Descrição |
+        | --- | --- | --- |
+        | **`$level`** | `int` | Código que identifica o erro. |
+        | **`$message`** | `string` | Mensagem retornada pelo PHP. |
+        | **`$file`** | `string` | Caminho do arquivo que disparou o erro. |
+        | **`$line`** | `int` | Linha que contém o erro. |
+
+        ***[Documentação PHP: set_error_handler](https://www.php.net/manual/pt_BR/function.set-error-handler.php)***
+
+    <br>
 
 
 
@@ -145,24 +186,42 @@ private static function setExceptionHandler(): void
 }
 ```
 
+<br>
+
 Define um comportamento personalizado para lidar com exceções que não forem capturadas por um bloco `try/catch`.
 
-Quando um erro ocorrer e um `throw` for lançado (incluindo os do próprio PHP), a função definida no ***set_exception_handler()*** será executada.
+<br>
 
-O parâmetro recebido possui uma array de traço (ou seja, a ordem em que o problema ocorreu, da origem até o local onde a exceção foi lançada). Ela possui chaves chamadas `args`, que não serão usadas na exibição da mensagem de erro. Por isso, elas são removidas através do loop `foreach`.
+- **PARÂMETROS**:
 
-Os dados recebidos são, então, enviados para o método ***printError()*** da própria classe **ErrorHandler**, que retornará a mensagem formatada de maneira apropriada.
+  Este método não possui parâmetros.
 
 <br>
 
-- **Parâmetros da função callback recebida pelo set_exception_handler()**:
-  | Nome | Tipo | Descrição |
-  | --- | --- | --- |
-  | **`$e`** | `object` | Instância de uma exceção do PHP. |
+- **RETORNO**:
 
-  <small>↪ ***[Documentação PHP: set_exception_handler](https://www.php.net/manual/pt_BR/function.set-exception-handler.php)*** </small>
+  Este método não retorna dados.
 
 <br>
+
+- **EXPLICAÇÃO DETALHADA**
+
+  - Quando um erro ocorrer e um `throw` for lançado (incluindo os do próprio PHP), a função definida no *set_exception_handler()* será executada.
+
+  - O parâmetro recebido possui uma array de traço (ou seja, a ordem em que o problema ocorreu, da origem até o local onde a exceção foi lançada). Ela possui chaves chamadas `args`, que não serão usadas na exibição da mensagem de erro. Por isso, elas são removidas através do loop `foreach`.
+
+  - Os dados recebidos são, então, enviados para o método ***printError()*** da própria classe **ErrorHandler**, que retornará a mensagem formatada de maneira apropriada.
+
+  <br>
+
+  - **Parâmetros da função callback recebida pelo set_exception_handler()**:
+    | Nome | Tipo | Descrição |
+    | --- | --- | --- |
+    | **`$e`** | `object` | Instância de uma exceção do PHP. |
+
+    ***[Documentação PHP: set_exception_handler](https://www.php.net/manual/pt_BR/function.set-exception-handler.php)***
+
+  <br>
 
 
 
@@ -192,13 +251,31 @@ private static function registerShutdownFunction(): void
 }
 ```
 
+<br>
+
 Registra uma função que será chamada ao final da execução. Se houver um erro que não for detectado pelo que foi definido nos métodos ***setErrorHandler()*** e ***setExceptionHandler()***, esta função deverá detectar.
 
-Trata-se de uma função para mitigar a possibilidade de não detecção.
+<br>
 
-Ele irá armazenar o último erro detectado em ***error_get_last()*** e testará se o tipo do coincide com um dos tipos possíveis, listados pelo método ***getErrorCode()***.
+- **PARÂMETROS**:
 
-Caso sim, então uma exceção é lançada e os dados são enviados para o método ***printError()*** da própria classe **ErrorHandler**, que retornará a mensagem formatada de maneira apropriada.
+  Este método não possui parâmetros.
+
+<br>
+
+- **RETORNO**:
+
+  Este método não retorna dados.
+
+<br>
+
+- **EXPLICAÇÃO DETALHADA**
+
+  - Trata-se de uma função para mitigar a possibilidade de não detecção.
+
+  - Ele irá armazenar o último erro detectado em ***error_get_last()*** e testará se o tipo do coincide com um dos tipos possíveis, listados pelo método ***getErrorCode()***.
+
+  - Caso sim, então uma exceção é lançada e os dados são enviados para o método ***printError()*** da própria classe **ErrorHandler**, que retornará a mensagem formatada de maneira apropriada.
 
 
 
@@ -255,11 +332,13 @@ private static function getErrorCode(bool|int $errorLevel, mixed $default = fals
 }
 ```
 
+<br>
+
 Retorna o erro em formato de string ao invés de número, fazendo-o ser melhor compreendido ao ser exibido. Por padrão, ele retornará `false` caso não coincida com nenhum dos códigos de erros esperados.
 
 <br>
 
-- **Parâmetros**:
+- **PARÂMETROS**:
 
   | Nome | Tipo | Descrição |
   | --- | --- | --- |
@@ -268,7 +347,7 @@ Retorna o erro em formato de string ao invés de número, fazendo-o ser melhor c
 
 <br>
 
-- **Retorno**:
+- **RETORNO**:
 
   Retorna um valor misto, podendo ser:
   - Uma `string`, contendo o nome da constante do erro
@@ -290,15 +369,24 @@ public static function setDisplayErrorsType(string $type): void
 }
 ```
 
+<br>
+
 Define o formato de saída do erro quando detectado.
 
 <br>
 
-- **Parâmetros**:
+- **PARÂMETROS**:
 
   | Nome | Tipo | Descrição |
   | --- | --- | --- |
   | **`$type`** | `string` | O tipo de saída, podendo ser <ul><li> *view*: mensagem no formato HTML (padrão) <li> *json*: mensagem em formato JSON <li> *file*: mensagem em formato de arquivo (mais especificamente uma imagem)<br><br></ul>Qualquer outro valor é ignorado e será usado o padrão.|
+
+<br>
+
+- **RETORNO**:
+
+  Este método não retorna dados.
+
 
 
 
@@ -313,11 +401,15 @@ private static function getDisplayErrorsType(): string
 }
 ```
 
-Retorna o formato de saída definido.
+<br>
+
+- **PARÂMETROS**:
+
+  Este método não possui parâmetros.
 
 <br>
 
-- **Retorno**:
+- **RETORNO**:
 
   Retorna uma  `string`, podendo ser um destes valores: *view*, *json* ou *file*.
 
@@ -335,13 +427,23 @@ private static function getMessage(string $message): string
 }
 ```
 
+<br>
+
 Processa a mensagem de erro, tomando o cuidado de verificar, antes, se a configuração `displayErrors` permite ver a mensagem completa do erro (`true`), ou apenas uma mensagem genérica (`false`).
 
 Isso é importante pois mensagens completas podem apresentar dados sensíveis que não poderiam aparecer ao usuário final do site/app.
 
 <br>
 
-- **Retorno**:
+- **PARÂMETROS**:
+
+  | Nome | Tipo | Descrição |
+  | --- | --- | --- |
+  | **`$message`** | `string` | A mensagem a ser exibida |
+
+<br>
+
+- **RETORNO**:
 
   Retorna uma  `string` contendo a mensagem de erro.
 
@@ -353,17 +455,27 @@ Isso é importante pois mensagens completas podem apresentar dados sensíveis qu
 ### getLine()
 
 ```php 
-private static function getLine(int|string $line): int
+private static function getLine(int $line): int
 {
     return (Config::exists('displayErrors') ?? true) ? $line : 0;
 }
 ```
 
+<br>
+
 Faz o mesmo que o método ***getMessage()***, mas para o número da linha onde o erro ocorreu.
 
 <br>
 
-- **Retorno**:
+- **PARÂMETROS**:
+
+  | Nome | Tipo | Descrição |
+  | --- | --- | --- |
+  | **`$line`** | `int` | O número da linha. |
+
+<br>
+
+- **RETORNO**:
 
   Retorna uma  `int` contendo o número da linha.
 
@@ -383,11 +495,21 @@ private static function getFile(string $file): ?string
 }
 ```
 
+<br>
+
 Faz o mesmo que o método ***getMessage()***, mas para o nome do arquivo (incluindo o caminho) onde o erro ocorreu.
 
 <br>
 
-- **Retorno**:
+- **PARÂMETROS**:
+
+  | Nome | Tipo | Descrição |
+  | --- | --- | --- |
+  | **`$file`** | `string` | O caminho do arquivo. |
+
+<br>
+
+- **RETORNO**:
 
   Retorna uma  `string` contendo o caminho para o arquivo, ou `null` caso a configuração `displayErrors` for `false`.
 
@@ -408,11 +530,21 @@ private static function getTrace(array $trace): array
 }
 ```
 
+<br>
+
 Faz o mesmo que o método ***getMessage()***, mas para o traço contendo a origem até o local onde o erro ocorreu.
 
 <br>
 
-- **Retorno**:
+- **PARÂMETROS**:
+
+  | Nome | Tipo | Descrição |
+  | --- | --- | --- |
+  | **`$trace`** | `array` | O traço contendo a origem até o momento do erro. |
+
+<br>
+
+- **RETORNO**:
 
   Retorna uma  `array` contendo o traço da origem até o erro.
 
@@ -458,15 +590,13 @@ private static function printError(int|string $code, string $message, ?string $f
 }
 ```
 
+<br>
+
 Organiza e chama o método que irá imprimir a mensagem de erro de acordo com o tipo de saída.
-
-Caso a configuração `displayErrors` estiver ativa, ele gera um log de erro.
-
-Caso a configuraçõa `stopOnWarnings` estiver ativa, então o script irá parar mesmo que o tipo de erro seja um *warning* (o PHP por padrão não para o script em caso de *warnigs*).
 
 <br>
 
-- **Parâmetros**:
+- **PARÂMETROS**:
 
   | Nome | Tipo | Descrição |
   | --- | --- | --- |
@@ -478,9 +608,16 @@ Caso a configuraçõa `stopOnWarnings` estiver ativa, então o script irá parar
 
 <br>
 
-- **Retorno**:
+- **RETORNO**:
 
   Retorna uma  `array` contendo o traço da origem até o erro.
+
+- **EXPLICAÇÃO DETALHADA**
+
+  - Caso a configuração `displayErrors` estiver ativa, ele gera um log de erro.
+
+  - Caso a configuraçõa `stopOnWarnings` estiver ativa, então o script irá parar mesmo que o tipo de erro seja um *warning* (o PHP por padrão não para o script em caso de *warnigs*).
+
 
 
 
@@ -496,15 +633,23 @@ private static function printErrorJson(array $data): void
 }
 ```
 
+<br>
+
 Imprime o erro em formato JSON.
 
 <br>
 
-- **Parâmetros**:
+- **PARÂMETROS**:
 
   | Nome | Tipo | Descrição |
   | --- | --- | --- |
   | **`$data`** | `array` | A array recebida contendo as informações do erro, conforme definido no método ***printError()***. |
+
+<br>
+
+- **RETORNO**:
+
+  Este método não retorna dados.
 
 
 
@@ -528,16 +673,23 @@ private static function printErrorView(array $data): void
 }
 ```
 
+<br>
+
 Imprime o erro em formato HTML.
 
 <br>
 
-- **Parâmetros**:
+- **PARÂMETROS**:
 
   | Nome | Tipo | Descrição |
   | --- | --- | --- |
   | **`$data`** | `array` | A array recebida contendo as informações do erro, conforme definido no método ***printError()***. |
 
+<br>
+
+- **RETORNO**:
+
+  Este método não retorna dados.
 
 
 
@@ -565,16 +717,23 @@ private static function printErrorFile(array $data): void
 }
 ```
 
+<br>
+
 Imprime o erro em formato de arquivo, mais especificamente uma imagem contendo as informações do erro.
 
 <br>
 
-- **Parâmetros**:
+- **PARÂMETROS**:
 
   | Nome | Tipo | Descrição |
   | --- | --- | --- |
   | **`$data`** | `array` | A array recebida contendo as informações do erro, conforme definido no método ***printError()***. |
 
+<br>
+
+- **RETORNO**:
+
+  Este método não retorna dados.
 
 
 <br><br>________________
@@ -597,11 +756,14 @@ private static function createLogFile(int|string $code, string $message, ?string
     );
 }
 ```
+
+<br>
+
 Cria um arquivo .log contendo as informações do erro.
 
 <br>
 
-- **Parâmetros**:
+- **PARÂMETROS**:
 
   | Nome | Tipo | Descrição |
   | --- | --- | --- |
@@ -610,3 +772,9 @@ Cria um arquivo .log contendo as informações do erro.
   | **`$file`** | `string` ou `null` | O arquivo onde o erro ocorreu. |
   | **`$line`** | `int` | A linha do arquivo onde o erro ocorreu. |
   | **`$trace`** | `array` | O traço contendo a origem do erro. |
+
+<br>
+
+- **RETORNO**:
+
+  Este método não retorna dados.

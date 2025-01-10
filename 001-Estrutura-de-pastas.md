@@ -1,4 +1,4 @@
-# ESTRUTURA DE PASTAS
+# Estrutura de pastas
 O sistema de organização das pastas segue a seguinte estrutura:
 
 ```
