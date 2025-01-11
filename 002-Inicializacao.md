@@ -15,7 +15,7 @@ Localizado em `public/index.php`.
 <br>
 
 
-#### EXPLICAÇÃO DETALHADA
+#### EXPLICAÇÃO
 
 - Define o parâmetro `display_errors` do `php.ini` como `true`, e a função `error_reporting(E_ALL)`.
 

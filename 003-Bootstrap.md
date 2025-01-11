@@ -14,7 +14,7 @@ Localizado em `galastri/bootstrap/bootstrap.php`.
 <br>
 
 
-#### EXPLICAÇÃO DETALHADA
+#### EXPLICAÇÃO
 
 - Ativa o buffer de saída do PHP através da função ***ob_start()***. Com ela, tudo o que for, digamos, "impresso" pelo PHP não será mostrado ao usuário imediatamente, ou seja, ele é armazenado em um buffer temporário que pode ser manipulado antes de ser mostrado.
 

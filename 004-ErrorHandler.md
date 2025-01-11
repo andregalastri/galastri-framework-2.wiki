@@ -134,7 +134,7 @@ Define um comportamento personalizado para lidar com erros de runtime do PHP.
 
 <br>
 
-- **EXPLICAÇÃO DETALHADA**
+- **EXPLICAÇÃO**
 
     - Quando um erro de runtime ocorrer, a função definida no ***set_error_handler()*** será executada.
 
@@ -204,7 +204,7 @@ Define um comportamento personalizado para lidar com exceções que não forem c
 
 <br>
 
-- **EXPLICAÇÃO DETALHADA**
+- **EXPLICAÇÃO**
 
   - Quando um erro ocorrer e um `throw` for lançado (incluindo os do próprio PHP), a função definida no *set_exception_handler()* será executada.
 
@@ -269,7 +269,7 @@ Registra uma função que será chamada ao final da execução. Se houver um err
 
 <br>
 
-- **EXPLICAÇÃO DETALHADA**
+- **EXPLICAÇÃO**
 
   - Trata-se de uma função para mitigar a possibilidade de não detecção.
 
@@ -286,49 +286,23 @@ Registra uma função que será chamada ao final da execução. Se houver um err
 ```php
 private static function getErrorCode(bool|int $errorLevel, mixed $default = false): mixed
 {
-    switch ($errorLevel)
-    {
-        case E_ERROR:
-            return 'E_ERROR';
+    $errorMap = [
+        E_ERROR => 'E_ERROR',
+        E_CORE_ERROR => 'E_CORE_ERROR',
+        E_COMPILE_ERROR => 'E_COMPILE_ERROR',
+        E_USER_ERROR => 'E_USER_ERROR',
+        E_RECOVERABLE_ERROR => 'E_RECOVERABLE_ERROR',
+        E_CORE_WARNING => 'E_CORE_WARNING',
+        E_COMPILE_WARNING => 'E_COMPILE_WARNING',
+        E_PARSE => 'E_PARSE',
+        E_WARNING => 'E_WARNING',
+        E_USER_WARNING => 'E_USER_WARNING',
+        E_NOTICE => 'E_NOTICE',
+        E_USER_NOTICE => 'E_USER_NOTICE',
+        E_STRICT => 'E_STRICT',
+    ];
 
-        case E_CORE_ERROR:
-            return 'E_CORE_ERROR';
-
-        case E_COMPILE_ERROR:
-            return 'E_COMPILE_ERROR';
-
-        case E_USER_ERROR:
-            return 'E_USER_ERROR';
-
-        case E_RECOVERABLE_ERROR:
-            return 'E_RECOVERABLE_ERROR';
-
-        case E_CORE_WARNING:
-            return 'E_CORE_WARNING';
-
-        case E_COMPILE_WARNING:
-            return 'E_COMPILE_WARNING';
-
-        case E_PARSE:
-            return 'E_PARSE';
-
-        case E_WARNING:
-            return 'E_WARNING';
-
-        case E_USER_WARNING:
-            return 'E_USER_WARNING';
-
-        case E_NOTICE:
-            return 'E_NOTICE';
-
-        case E_USER_NOTICE:
-            return 'E_USER_NOTICE';
-
-        case E_STRICT:
-            return 'E_STRICT';
-    }
-
-    return $default;
+    return $errorMap[$errorLevel] ?? $default;
 }
 ```
 
@@ -342,8 +316,8 @@ Retorna o erro em formato de string ao invés de número, fazendo-o ser melhor c
 
   | Nome | Tipo | Descrição |
   | --- | --- | --- |
-  | **`$errorLevel`** | `bool` ou `int` | O código do erro retornado. |
-  | **`$default`** | `bool` ou `string` | O valor padrão caso não haja um código de erro coincidente. |
+  | **`$errorLevel`** | `bool` `int` | O código do erro retornado. |
+  | **`$default`** | `bool` `string` | O valor padrão caso não haja um código de erro coincidente. |
 
 <br>
 
@@ -600,9 +574,9 @@ Organiza e chama o método que irá imprimir a mensagem de erro de acordo com o 
 
   | Nome | Tipo | Descrição |
   | --- | --- | --- |
-  | **`$code`** | `int` ou `string` | O código do erro. |
+  | **`$code`** | `int` `string` | O código do erro. |
   | **`$message`** | `string` | A mensagem de erro. |
-  | **`$file`** | `string` ou `null` | O arquivo onde o erro ocorreu. |
+  | **`$file`** | `string` `null` | O arquivo onde o erro ocorreu. |
   | **`$line`** | `int` | A linha do arquivo onde o erro ocorreu. |
   | **`$trace`** | `array` | O traço contendo a origem do erro. |
 
@@ -612,7 +586,7 @@ Organiza e chama o método que irá imprimir a mensagem de erro de acordo com o 
 
   Retorna uma  `array` contendo o traço da origem até o erro.
 
-- **EXPLICAÇÃO DETALHADA**
+- **EXPLICAÇÃO**
 
   - Caso a configuração `displayErrors` estiver ativa, ele gera um log de erro.
 
@@ -767,9 +741,9 @@ Cria um arquivo .log contendo as informações do erro.
 
   | Nome | Tipo | Descrição |
   | --- | --- | --- |
-  | **`$code`** | `int` ou `string` | O código do erro. |
+  | **`$code`** | `int` `string` | O código do erro. |
   | **`$message`** | `string` | A mensagem de erro. |
-  | **`$file`** | `string` ou `null` | O arquivo onde o erro ocorreu. |
+  | **`$file`** | `string` `null` | O arquivo onde o erro ocorreu. |
   | **`$line`** | `int` | A linha do arquivo onde o erro ocorreu. |
   | **`$trace`** | `array` | O traço contendo a origem do erro. |
 

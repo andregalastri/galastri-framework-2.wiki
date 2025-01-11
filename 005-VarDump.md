@@ -162,7 +162,7 @@ Imprime os dados retornados pela função *var_dump()*, aplicando cores e melhor
 
 <br>
 
-- **EXPLICAÇÃO DETALHADA**
+- **EXPLICAÇÃO**
 
   - O método `getValues()` executa um *var_dump()* para cada valor informado no parâmetro **`$values`**, retornando cada resultado em uma array.
 
@@ -246,7 +246,7 @@ Captura os dados impressos pelo *var_dump()* e os armazena em uma array.
 
 <br>
 
-- **EXPLICAÇÃO DETALHADA**
+- **EXPLICAÇÃO**
 
   - A função *var_dump()* do PHP não retorna dados, ela imprime o resultado diretamente em HTML. Isso dificulta a recuperação e armazenamento das informações que serão formatadas.
 
