@@ -183,7 +183,7 @@ Serve para permitir que arrays contendo a mensagem e o código de erro sejam usa
 
   | Nome | Tipo | Descrição |
   | --- | --- | --- |
-  | **`$data`** | `array` | Array contendo obrigatoriamente:<table><tr><td>**`[0]`**<td>A mensagem de erro. Deve, obrigatóriamente, conter flags de substitução (como **`%s`**).<tr><td>**`[1]`**<td>Código do erro.</table> |
+  | **`$data`** | `array` | Array contendo obrigatoriamente:<table><tr><td>**`[0]`**<td width="250">A mensagem de erro. Deve, obrigatóriamente, conter flags de substitução (como **`%s`**).<tr><td>**`[1]`**<td>Código do erro.</table> |
   | **`$printFArgs`** | `array` | Array contendo os valores que irão substituir as flags, na ordem em que elas aparecem. |
   | **`$additionalData`** | `array` `null` | Array contendo dados adicionais que poderão ser acessados no *catch*. |
 
@@ -222,7 +222,7 @@ Serve para permitir que arrays contendo a mensagem e o código de erro sejam usa
 
   | Nome | Tipo | Descrição |
   | --- | --- | --- |
-  | **`$data`** | `array` | Array contendo obrigatoriamente:<table><tr><td>**`[0]`**<td>A mensagem de erro.<tr><td>**`[1]`**<td>O código do erro.</table> |
+  | **`$data`** | `array` | Array contendo obrigatoriamente:<table><tr><td>**`[0]`**<td width="250">A mensagem de erro.<tr><td>**`[1]`**<td>O código do erro.</table> |
   | **`$additionalData`** | `array` `null` | Array contendo dados adicionais que poderão ser acessados no *catch*. |
 
 <br>
@@ -435,7 +435,7 @@ Armazena dados adicionais que podem ser repassados para o *catch* do block *try/
 
   | Nome | Tipo | Descrição |
   | --- | --- | --- |
-  | **`$additionalData`** | `array` `null` | Array contendo opcionalmente:<table><tr><td>**`['data']`**<td>Dados adicionais para repassar ao *catch*. Pode ser apenas uma `string` ou `array` para múltiplos dados.<tr><td>**`['line']`**<td>A linha onde o erro<tr><td>**`['file']`**<td>O caminho do arquivo onde ocorreu o erro.</table> |
+  | **`$additionalData`** | `array` `null` | Array contendo opcionalmente:<table><tr><td>**`['data']`**<td width="250">Dados adicionais para repassar ao *catch*. Pode ser apenas uma `string` ou `array` para múltiplos dados.<tr><td>**`['line']`**<td>A linha onde o erro<tr><td>**`['file']`**<td>O caminho do arquivo onde ocorreu o erro.</table> |
 
 <br>
 
