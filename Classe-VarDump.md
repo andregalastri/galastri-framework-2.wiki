@@ -228,6 +228,8 @@ private static function getValues(mixed ...$values): array
 }
 ```
 
+<br>
+
 Captura os dados impressos pelo *var_dump()* e os armazena em uma array.
 
 <br>

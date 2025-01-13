@@ -9,8 +9,8 @@ Localizado em `galastri/extensions/Exception.php`.
   - Permitir a padronização de mensagens de erro do framework.
   - Permitir lançar exceções em diversos formatos.
 
-- O PHP não permite extender classes e criar métodos com sobrecarga (permitir que um mesmo método tenha possibilidades diversas de parâmetros).
-  - De acordo com a quantidade ou tipos de parâmetros, é possível imitar um *method overload* no PHP usando a função *func_get_args()* e analisando os parâmetros.
+- O PHP não permite criar métodos com sobrecarga, chamado *method overloading*, que nada mais é do que ter vários métodos com o mesmo nome, mas várias possibilidades de parâmetros.
+  - Porém, é possível simular *method overload* no PHP usando a função *func_get_args()* e analisando os parâmetros.
 
 <br><hr><br>
 
@@ -387,19 +387,13 @@ Armazena o código de erro.
 
   | Nome | Tipo | Descrição |
   | --- | --- | --- |
-  | **`$message`** | `string` | A mensagem de erro que será armazenada. |
+  | **`$code`** | `int` `string` | O código do erro. |
 
 <br>
 
 - **RETORNO**:
 
   Este método não retorna dados.
-
-<br>
-
-- **EXPLICAÇÃO**:
-
-  O código só pode ser `int` ou `string`.
 
 
 
@@ -443,14 +437,134 @@ Armazena dados adicionais que podem ser repassados para o *catch* do block *try/
 
   Este método não retorna dados.
 
+
+
+
+<br><br>________________
+
+
+### setLine()
+
+```php
+private function setLine(int $line): void
+{
+    $this->line = $line;
+}
+```
+
 <br>
 
-- **EXPLICAÇÃO**:
+Armazena o número da linha.
 
-  O código só pode ser `int` ou `string`.
+<br>
+
+- **PARÂMETROS**:
+
+  | Nome | Tipo | Descrição |
+  | --- | --- | --- |
+  | **`$line`** | `int` | Número da linha. |
+
+<br>
+
+- **RETORNO**:
+
+  Este método não retorna dados.
 
 
 
 
 <br><br>________________
 
+
+### setFile()
+
+```php
+private function setFile(string $file): void
+{
+    $this->file = $file;
+}
+```
+
+<br>
+
+Armazena o caminho do arquivo contendo o erro.
+
+<br>
+
+- **PARÂMETROS**:
+
+  | Nome | Tipo | Descrição |
+  | --- | --- | --- |
+  | **`$file`** | `string` | O caminho do arquivo. |
+
+<br>
+
+- **RETORNO**:
+
+  Este método não retorna dados.
+
+
+
+
+<br><br>________________
+
+
+### setData()
+
+```php
+private function setData(array $data): void
+{
+    $this->data = $data;
+}
+```
+
+<br>
+
+Armazena os dados adicionais repassados ao *catch*.
+
+<br>
+
+- **PARÂMETROS**:
+
+  | Nome | Tipo | Descrição |
+  | --- | --- | --- |
+  | **`$data`** | `array` | Array contendo os dados adicionais. |
+
+<br>
+
+- **RETORNO**:
+
+  Este método não retorna dados.
+
+
+
+
+<br><br>________________
+
+
+### getData()
+
+```php
+public function getData(int|null|string $key = null) // : mixed
+{
+    return $key === null ? $this->data : $this->data[$key];
+}
+```
+
+<br>
+
+Recupera os dados adicionais. Ao informar a chave da array, retorna apenas aquele dado da chave, do contrário, retorna tudo.
+
+<br>
+
+- **PARÂMETROS**:
+
+  | Nome | Tipo | Descrição |
+  | --- | --- | --- |
+  | **`$key`** | `int` `null` `string` | A chave da array que se quer recuperar. |
+
+<br>
+
+- **RETORNO**:
+
+  Pode retornar qualquer valor que estiver na array, quando se informa a chave, ou uma `array`contendo todos os dados adicionais.

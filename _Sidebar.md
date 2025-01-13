@@ -1,12 +1,17 @@
 # 1. Início
-* [Estrutura de pastas](/andregalastri/galastri-framework-2/wiki/001-Estrutura-de-pastas)
-* [Inicialização](/andregalastri/galastri-framework-2/wiki/002-Inicializacao)
-* [Bootstrap](/andregalastri/galastri-framework-2/wiki/003-Bootstrap)
+* [Visão Geral](/andregalastri/galastri-framework-2/wiki/Visão-Geral)
+* [Estrutura de pastas](/andregalastri/galastri-framework-2/wiki/Estrutura-de-pastas)
+* [Inicialização](/andregalastri/galastri-framework-2/wiki/Inicializacao)
+* [Bootstrap](/andregalastri/galastri-framework-2/wiki/Bootstrap)
 
 # 2. Núcleo
 * **Classes**
-  * [ErrorHandler](/andregalastri/galastri-framework-2/wiki/004-ErrorHandler)
+  * [ErrorHandler](/andregalastri/galastri-framework-2/wiki/Classe-ErrorHandler)
 
-# 3. Módulos
+# 3. Extensões
 * **Classes**
-  * [VarDump](/andregalastri/galastri-framework-2/wiki/005-VarDump)
+  * [Exception](/andregalastri/galastri-framework-2/wiki/Classe-Exception)
+
+# 4. Módulos
+* **Classes**
+  * [VarDump](/andregalastri/galastri-framework-2/wiki/Classe-VarDump)

@@ -4,6 +4,9 @@ O sistema de organização das pastas segue a seguinte estrutura:
 ```
 app/
 └── config/
+└── controllers/
+└── templates/
+└── views/
 
 galastri/
 ├── bootstrap/
