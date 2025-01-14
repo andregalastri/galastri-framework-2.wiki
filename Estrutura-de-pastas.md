@@ -10,7 +10,6 @@ app/
 
 galastri/
 ├── bootstrap/
-│   └── files/
 ├── core/
 │   └── config/
 │       └── definitions/
@@ -28,7 +27,7 @@ vendor/
 
 ## Pasta `app`
 
-É a pasta contendo os arquivos do site/app onde o desenvolvedor irá trabalhar.
+É a pasta contendo os arquivos do site/app onde o usuário irá trabalhar.
 Ela é separada da pasta do framework a fim de manter os arquivos do site/app mais organizados e de fácil gerenciamento.
 
 - ### Subpasta `app/config`
@@ -47,7 +46,7 @@ Ela é separada da pasta do framework a fim de manter os arquivos do site/app ma
 
 <br>
 
-> ***Nota:** Esta pasta não será o local principal onde o desenvolvedor criará seu site/app. Apesar de ser possível fazer modificações, isso pode acarretar problemas no framework. O desenvolvimento deve ser focado na pasta `app`*.
+> ***Nota:** Esta pasta não será o local principal onde o usuário criará seu site/app. Apesar de ser possível fazer modificações, isso pode acarretar problemas no framework. O desenvolvimento deve ser focado na pasta `app`*.
 
 <br>
 

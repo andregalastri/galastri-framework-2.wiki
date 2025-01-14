@@ -37,7 +37,7 @@ Localizado em `galastri/bootstrap/bootstrap.php`.
 
     - É importante ressaltar que qualquer erro que ocorrer antes deste trecho será exibido como um erro comum, com a formatação padrão do PHP. Somente a partir daqui é que teremos a formatação definida pelo gerenciador de erros.
 
-- O framework permite que o desenvolvedor insira comandos para serem executados antes da chamada do framework. Para isso, ele deverá criar um arquivo em `app/bootstrap.php`. Caso o arquivo existir, ele será executado **ANTES** do framework.
+- O framework permite que o usuário insira comandos para serem executados antes da chamada do framework. Para isso, ele deverá criar um arquivo em `app/bootstrap.php`. Caso o arquivo existir, ele será executado **ANTES** do framework.
 
 - Por fim, o framework é iniciado através do método ***run()*** da classe **Galastri**.
 

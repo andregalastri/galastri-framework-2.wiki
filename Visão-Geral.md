@@ -7,7 +7,7 @@ O Galastri Framework tem como premissa a organização estruturada dos arquivos 
 
 Utiliza-se uma variante da arquitetura MVC chamada **Thin Model MVC**, em que apenas *Controllers* e *Views* possuem estruturas e funcionalidades específicas e inerentes ao framework.
 
-Ao menos até o momento, *Models* não possuem especificidades, podendo ser aplicadas pelo próprio *Controller* ou implementadas à vontade do desenvolvedor.
+Ao menos até o momento, *Models* não possuem especificidades, podendo ser aplicadas pelo próprio *Controller* ou implementadas à vontade do usuário.
 
 - ### Diretrizes de arquitetura
 
