@@ -2,7 +2,7 @@
 
 Localizado em `galastri/core/ErrorHandler.php`.
 
-- A classe **ErrorHandler** tem como objetivo ser uma sobrexposição do gerenciador de erros padrão do PHP, formatando as mensagens de erro e de alerta. 
+- A classe **ErrorHandler** tem como objetivo ser uma sobreposição do gerenciador de erros padrão do PHP, formatando as mensagens de erro e de alerta. 
 
 - Além disso, ela permite emitir mensagens de erro do framework mais facilmente.
 
@@ -397,13 +397,13 @@ private static function getDisplayErrorsType(): string
 ```php 
 private static function getMessage(string $message): string
 {
-    return (Config::exists('displayErrors') ?? true) ? $message : Message::GENERIC_MESSAGE;
+    return Config::get('displayErrors', true) ? $message : Message::GENERIC_MESSAGE;
 }
 ```
 
 <br>
 
-Processa a mensagem de erro, tomando o cuidado de verificar, antes, se a configuração `displayErrors` permite ver a mensagem completa do erro (`true`), ou apenas uma mensagem genérica (`false`).
+Processa a mensagem de erro, tomando o cuidado de verificar, antes, se a configuração `displayErrors` foi definida para permitir ver a mensagem completa.
 
 Isso é importante pois mensagens completas podem apresentar dados sensíveis que não poderiam aparecer ao usuário final do site/app.
 
@@ -431,7 +431,7 @@ Isso é importante pois mensagens completas podem apresentar dados sensíveis qu
 ```php 
 private static function getLine(int $line): int
 {
-    return (Config::exists('displayErrors') ?? true) ? $line : 0;
+    return Config::get('displayErrors', true) ? $line : 0;
 }
 ```
 
@@ -465,7 +465,7 @@ private static function getFile(string $file): ?string
     $directory = str_replace(PROJECT_DIR, '', pathinfo($file)['dirname']);
     $path = '.'.$directory.'/'.pathinfo($file)['basename'];
 
-    return (Config::exists('displayErrors') ?? true) ? $path : null;
+    return Config::get('displayErrors', true) ? $path : null;
 }
 ```
 
@@ -496,7 +496,7 @@ Faz o mesmo que o método ***getMessage()***, mas para o nome do arquivo (inclui
 ```php 
 private static function getTrace(array $trace): array
 {
-    if ((Config::exists('displayErrors') ?? true) and (Config::exists('showTrace') ?? false)) {
+    if (Config::get('displayErrors', true) and Config::get('showTrace', false)) {
         return $trace;
     }
 
@@ -529,7 +529,7 @@ Faz o mesmo que o método ***getMessage()***, mas para o traço contendo a orige
 ### printError()
 
 ```php 
-private static function printError(int|string $code, string $message, ?string $file, int $line, array $trace): void
+private static function printError(int|string $code, string $message, string $file, int $line, array $trace): void
 {
     $data = [
         'code' => $code,
@@ -554,11 +554,11 @@ private static function printError(int|string $code, string $message, ?string $f
             self::printErrorView($data);
     }
 
-    if (!Config::exists('displayErrors') ?? true) {
+    if (Config::get('displayErrors', true)) {
         self::createLogFile($code, $message, $file, $line, $trace);
     }
 
-    if ((Config::exists('stopOnWarnings') ?? true) or (!(Config::exists('stopOnWarnings') ?? true) and !in_array($code, ['E_WARNING', 'E_CORE_WARNING', 'E_COMPILE_WARNING', 'E_USER_WARNING']))) {
+    if (Config::get('stopOnWarnings', true) or (Config::get('stopOnWarnings', true) and !in_array($code, ['E_WARNING', 'E_CORE_WARNING', 'E_COMPILE_WARNING', 'E_USER_WARNING']))) {
         exit;
     }
 }

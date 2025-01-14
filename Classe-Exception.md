@@ -5,16 +5,73 @@ Localizado em `galastri/extensions/Exception.php`.
 - A extensão **Exception** é uma classe que amplia a capacidade da classe Exception base do PHP.
 
 - As melhorias são:
-  - Permitir o envio de códigos de erro em formato string.
+  - Permitir o envio de códigos de erro em formato `string`.
   - Permitir a padronização de mensagens de erro do framework.
-  - Permitir lançar exceções em diversos formatos.
+  - Permitir enviar dados ao `catch`.
 
 - O PHP não permite criar métodos com sobrecarga, chamado *method overloading*, que nada mais é do que ter vários métodos com o mesmo nome, mas várias possibilidades de parâmetros.
   - Porém, é possível simular *method overload* no PHP usando a função *func_get_args()* e analisando os parâmetros.
 
+
+
+
 <br><hr><br>
 
+## Exemplos de uso
 
+- ```php
+  throw new Exception(<mensagem de erro>, <código>, [<dados adicionais>])
+  ```
+  Lança a exceção informando a mensagem e o código (opcional), sendo que o código pode ser uma `string`. A `array` com dados adicionais também é opcional.
+
+- ```php
+  throw new Exception(<mensagem de erro com flags %s>, [<valores substituirão as flags>], <código>, [<dados adicionais>])
+  ```
+  Lança a exceção informando a mensagem, sendo que as flags %s da mensagem serão substituídas pelos valores informados no parâmetro 2, seguido do código e dos dados adicionais (opcionais).
+
+- ```php
+  throw new Exception([<mensagem de erro>, <código>], [<dados adicionais>])
+  ```
+  Lança a exceção informando a mensagem e o código (obrigatório), sendo que o código pode ser uma `string`. A `array` com dados adicionais é opcional.
+
+- ```php
+  throw new Exception([<mensagem de erro com flags %s>, <código>], [<valores substituirão as flags>], [<dados adicionais>])
+  ```
+  Lança a exceção informando a mensagem e o código (obrigatório), sendo que as flags %s da mensagem serão substituídas pelos valores informados no parâmetro 3, seguido dos dados adicionais (opcionais).
+
+---
+
+- Os dados adicionais podem ser acessados no `catch` desde que ele seja informado na chave `data`:
+
+  - ```php
+    throw new Exception(
+      "Mensagem de erro",
+      "ERRO 01",
+      [
+        'data' => [
+          'meuDado1' => 'Dado adicional 1',
+          'meuDado2' => 'Dado adicional 2',
+        ]
+      ]
+    );
+    ```
+
+    Desta forma, tudo o que estiver dentro de `data` será armazenado e repassado ao `catch`, sendo que cada índice fica disponível para ser acessado fácilmente:
+
+    ```php
+    try {
+      ...
+    } catch (Exception $e) {
+      echo $e->getData('meuDado1');
+    }
+    ```
+    Escreve *"Dado adicional 1"* na tela.
+
+    
+
+
+
+<br><hr><br>
 
 ## Constantes
 
@@ -38,6 +95,8 @@ protected array $data = [];
 | Nome | Tipo | Descrição |
 | --- | --- | --- |
 | **`$data`** | `array` | Armazena dados que podem ser repassados ao *catch* quando uma exceção for lançada. |
+
+
 
 
 <br><hr><br>
