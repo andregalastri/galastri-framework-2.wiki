@@ -13,11 +13,14 @@
 &ensp;&ensp;&ensp;&ensp;─ [Arquivos de definição de configuração](/andregalastri/galastri-framework-2/wiki/Arquivos-de-definição-de-configuração)<br>
 
 # 3. Extensões
+• [Sobre extensões](/andregalastri/galastri-framework-2/wiki/Sobre-extensões)<br>
 • Classes<br>
 &ensp;&ensp; • [Exception](/andregalastri/galastri-framework-2/wiki/Classe-Exception)<br>
 
 # 4. Módulos
+• [Sobre módulos](/andregalastri/galastri-framework-2/wiki/Sobre-módulos)<br>
 • Classes<br>
 &ensp;&ensp; • [VarDump](/andregalastri/galastri-framework-2/wiki/Classe-VarDump)<br>
+&ensp;&ensp; • [Tools](/andregalastri/galastri-framework-2/wiki/Classe-Tools)<br>
 
 <br>

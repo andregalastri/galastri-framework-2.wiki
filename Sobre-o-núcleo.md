@@ -1,6 +1,6 @@
 # Sobre o núcleo
 
-Resumidamente, o núcleo do framework é a parte mais fundamental do sistema. É ele que irá:
+O núcleo do framework é a parte mais fundamental do sistema. É ele que irá:
 
 - Inicializar as configurações, checando se foram preenchidas corretamente.
 
