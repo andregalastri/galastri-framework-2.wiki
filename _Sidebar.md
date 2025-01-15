@@ -1,25 +1,23 @@
 # 1. Início
-* [Visão Geral](/andregalastri/galastri-framework-2/wiki/Visão-Geral)
-* [Estrutura de pastas](/andregalastri/galastri-framework-2/wiki/Estrutura-de-pastas)
-* [Inicialização](/andregalastri/galastri-framework-2/wiki/Inicializacao)
-* [Bootstrap](/andregalastri/galastri-framework-2/wiki/Bootstrap)
+• **[Visão Geral](/andregalastri/galastri-framework-2/wiki/Visão-Geral)**<br>
+• **[Estrutura de pastas](/andregalastri/galastri-framework-2/wiki/Estrutura-de-pastas)**<br>
+• **[Inicialização](/andregalastri/galastri-framework-2/wiki/Inicializacao)**<br>
+• **[Bootstrap](/andregalastri/galastri-framework-2/wiki/Bootstrap)**<br>
 
 # 2. Núcleo
-* [Sobre o núcleo](/andregalastri/galastri-framework-2/wiki/Sobre-o-núcleo)
-* Classes
-  * [ErrorHandler](/andregalastri/galastri-framework-2/wiki/Classe-ErrorHandler)
-  * [Config](/andregalastri/galastri-framework-2/wiki/Classe-Config)
-  * [Definition](/andregalastri/galastri-framework-2/wiki/Classe-Definition)
-    * [Arquivos de definição de configuração](/andregalastri/galastri-framework-2/wiki/Arquivos-de-definição-de-configuração)
+• **[Sobre o núcleo](/andregalastri/galastri-framework-2/wiki/Sobre-o-núcleo)**<br>
+• **Classes**<br>
+&ensp;&ensp; • **[ErrorHandler](/andregalastri/galastri-framework-2/wiki/Classe-ErrorHandler)**<br>
+&ensp;&ensp; • **[Config](/andregalastri/galastri-framework-2/wiki/Classe-Config)**<br>
+&ensp;&ensp; • **[Definition](/andregalastri/galastri-framework-2/wiki/Classe-Definition)**<br>
+&ensp;&ensp;&ensp;&ensp;─ **[Arquivos de definição de configuração](/andregalastri/galastri-framework-2/wiki/Arquivos-de-definição-de-configuração)**<br>
 
 # 3. Extensões
-* Classes
-  * [Exception](/andregalastri/galastri-framework-2/wiki/Classe-Exception)
+• **Classes**<br>
+&ensp;&ensp; • **[Exception](/andregalastri/galastri-framework-2/wiki/Classe-Exception)**<br>
 
 # 4. Módulos
-* Classes
-  * [VarDump](/andregalastri/galastri-framework-2/wiki/Classe-VarDump)
+• **Classes**<br>
+&ensp;&ensp; • **[VarDump](/andregalastri/galastri-framework-2/wiki/Classe-VarDump)**<br>
 
-<br>
-<br>
 <br>
