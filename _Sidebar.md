@@ -6,10 +6,11 @@
 
 # 2. Núcleo
 * [Sobre o núcleo](/andregalastri/galastri-framework-2/wiki/Sobre-o-núcleo)
-* [Galastri](/andregalastri/galastri-framework-2/wiki/Galastri)
 * Classes
   * [ErrorHandler](/andregalastri/galastri-framework-2/wiki/Classe-ErrorHandler)
   * [Config](/andregalastri/galastri-framework-2/wiki/Classe-Config)
+  * [Definition](/andregalastri/galastri-framework-2/wiki/Classe-Definition)
+    * [Arquivos de definição de configuração](/andregalastri/galastri-framework-2/wiki/Arquivos-de-definição-de-configuração)
 
 # 3. Extensões
 * Classes
@@ -18,3 +19,7 @@
 # 4. Módulos
 * Classes
   * [VarDump](/andregalastri/galastri-framework-2/wiki/Classe-VarDump)
+
+<br>
+<br>
+<br>

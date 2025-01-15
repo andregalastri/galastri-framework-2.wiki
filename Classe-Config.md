@@ -38,7 +38,7 @@ Localizado em `galastri/core/config/Config.php`.
 private const GALASTRI_DEFINITIONS = PROJECT_DIR.'/galastri/core/config/definitions/*.php';
 private const APP_DEFINITIONS = PROJECT_DIR.'/app/config/definitions/*.php';
 
-private const REQUIRED_PROPERTIES = ['defaultValue', 'allowedTypes', 'allowedValues', 'configFile', 'configType', 'execute'];
+private const REQUIRED_PROPERTIES = ['defaultValue', 'allowedTypes', 'allowedValues', 'configFile', 'configContext', 'execute'];
 
 private const APP_CONFIG_FILES = [
     PROJECT_DIR.'/app/config/debug.php',
@@ -145,7 +145,7 @@ public static function run(): void
                 $config['allowedTypes'],
                 $config['allowedValues'],
                 $config['configFile'],
-                $config['configType'],
+                $config['configContext'],
                 $config['execute']
             );
         }
@@ -187,7 +187,7 @@ Verifica se as definições de configurações do framework estão conforme o es
           'allowedTypes' => ['bool'],
           'allowedValues' => [],
           'configFile' => '/app/config/debug.php',
-          'configType' => 'debug',
+          'configContext' => 'debug',
           'execute' => null
       ],
     ];
@@ -216,7 +216,7 @@ Verifica se as definições de configurações do framework estão conforme o es
 ### create()
 
 ```php
-private static function create(string $name, mixed $defaultValue, array $allowedTypes, array $allowedValues, string $configFile, string $configType, ?\Closure $execute = null): void
+private static function create(string $name, mixed $defaultValue, array $allowedTypes, array $allowedValues, string $configFile, string $configContext, ?\Closure $execute = null): void
 {
     if (array_key_exists($name, self::list())) {
         throw new Exception(
@@ -227,7 +227,7 @@ private static function create(string $name, mixed $defaultValue, array $allowed
         );
     }
 
-    self::$config[$name] = new Definition($name, $defaultValue, $allowedTypes, $allowedValues, $configFile, $configType, $execute);
+    self::$config[$name] = new Definition($name, $defaultValue, $allowedTypes, $allowedValues, $configFile, $configContext, $execute);
 }
 ```
 
@@ -246,7 +246,7 @@ Cria um objeto que irá armazenar a configuração com base nas definições.
   | **`$allowedTypes`** | `array` | Array contendo as tipagens permitidas, como `int`, `string`, `bool`, etc. |
   | **`$allowedValues`** | `array` | Array contendo quais são os valores que a configuração deve ter. |
   | **`$configFile`** | `string` | O arquivo onde a configuração é feita. |
-  | **`$configType`** | `string` | O tipo de configuração, podendo ser `debug`, `route`, `node` ou `endpoint`, sendo que cada tipo é aplicado em um contexto específico. |
+  | **`$configContext`** | `string` | O contexto da configuração, podendo ser `debug`, `route`, `node` ou `endpoint`, definindo o contexto em que a configuração é aplicada. |
   | **`$execute`** | `Closure` `null` | Uma função que será executada em determinados contextos. |
 
 <br>

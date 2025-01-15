@@ -31,12 +31,18 @@ vendor/
 Ela é separada da pasta do framework a fim de manter os arquivos do site/app mais organizados e de fácil gerenciamento.
 
 - ### Subpasta `app/config`
-  Contém as configurações do site/app, como:
+  Contém as configurações do site/app, como roteamento, debug, permissões, etc.
 
-  - Roteamento
-  - Configurações gerais
-  - Controllers e views
-  - Debug
+- ### Subpasta `app/controllers`
+  Contém as classes e métodos que definem o funcionamento dos conceitos de *nodes* e *endpoints*, configurados no arquivo de configuração de rota.
+
+- ### Subpasta `app/templates`
+  Contém a base dos arquivos que formarão uma saída HTML.
+
+- ### Subpasta `app/views`
+  Contém o conteúdo que será inserido nos templates.
+
+
 
 <br><hr><br>
 
