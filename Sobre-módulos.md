@@ -14,7 +14,7 @@ Na filosofia de programação do framework é entendido que uma classe é um mó
 
 <br><hr><br>
 
-## Arquivos que são módugos
+## Arquivos que são módulos
 
 Atualmente os módulos são:
 
