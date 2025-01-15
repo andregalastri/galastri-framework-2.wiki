@@ -3,6 +3,8 @@
 - O bootstrap do framework inicializa o gerenciador de erros e o framework em si.
 
 
+
+
 <br><hr><br>
 
 ## Arquivo `bootstrap.php`
@@ -12,7 +14,6 @@ Localizado em `galastri/bootstrap/bootstrap.php`.
  - Este arquivo inicializa o gerenciador de erros e o framework. Toda saída é armazenada em buffer com o objetivo de permitir a formatação de erros, caso ocorram.
 
 <br>
-
 
 #### EXPLICAÇÃO
 
@@ -42,8 +43,9 @@ Localizado em `galastri/bootstrap/bootstrap.php`.
 - Por fim, o framework é iniciado através do método ***run()*** da classe **Galastri**.
 
 
-<br><hr><br>
 
+
+<br><hr><br>
 
 ## Arquivo `constants.php`
 
@@ -57,10 +59,13 @@ Localizado em `galastri/bootstrap/constants.php`.
 | --- | --- |
 | `PROJECT_DIR` | Define a localização absoluta da raiz da pasta onde o framework está localizaddo no servidor. |
 | `PERFORMANCE_ANALYSIS_TAG` | - |
+| `RESET_BACKTRACE_LEVEL` | Forma descritiva para retornar `true` para resetar o índice do `debug_backtrace()` em algumas classes. |
+| `KEEP_BACKTRACE_LEVEL` | Forma descritiva para retornar `false` para <u>**não resetar**</u> o índice do `debug_backtrace()` em algumas classes. |
+
+
 
 
 <br><hr><br>
-
 
 ## Arquivo `functions.php`
 

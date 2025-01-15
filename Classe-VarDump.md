@@ -76,7 +76,15 @@ Localizado em `galastri/modules/VarDump.php`.
 
 ## Propriedades
 
-Esta classe não possui propriedades.
+```php
+private static int $backTraceLevel = 0;
+```
+
+<br>
+
+| Nome | Tipo | Descrição |
+| --- | --- | --- |
+| **`$backTraceLevel`** | `int` | Define o índice da array do `debug_backtrace()` que será puxado. |
 
 
 
@@ -107,7 +115,7 @@ A classe **VarDump** é uma classe estática, portanto, seu método ***__constru
 ```php
 public static function print(mixed ...$values): void
 {
-    $debug = debug_backtrace()[0];
+    $debug = debug_backtrace()[self::getBacktraceLevel(RESET_BACKTRACE_LEVEL)];
 
     foreach (self::getValues(...$values) as $varDumpValue) {
         $varDumpValue = preg_replace(self::OBJECT_REGEX, self::OBJECT_HTML, $varDumpValue);
@@ -266,3 +274,67 @@ Captura os dados impressos pelo *var_dump()* e os armazena em uma array.
     - O valor armazenado é filtrado através da função *htmlspecialchars()* para evitar que o navegador interprete possíveis tags HTML, que estejam em strings, durante a exibição dos resultados.
 
     - A saída também é filtrada pela função *trim()* para remoção de possíveis espaços vazios.
+
+
+
+
+<br><br>________________
+
+### addBacktraceLevel()
+
+```php 
+public static function addBacktraceLevel(): void
+{
+    self::$backTraceLevel++;
+}
+```
+
+<br>
+
+Adiciona +1 ao índice que será retornado do `debug_backtrace()` quando necessário.
+
+<br>
+
+- **PARÂMETROS**:
+
+  Este método não possui parâmetros.
+
+<br>
+
+- **RETORNO**:
+
+  Este método não retorna dados.
+
+
+
+
+<br><br>________________
+
+### getBacktraceLevel()
+
+```php 
+public static function getBacktraceLevel(bool $reset = KEEP_BACKTRACE_LEVEL): int
+{
+    $level = self::$backTraceLevel;
+
+    if ($reset) {
+        self::$backTraceLevel = 0;
+    }
+
+    return $level;
+}
+```
+
+<br>
+
+- **PARÂMETROS**:
+
+  | Nome | Tipo | Descrição |
+  | --- | --- | --- |
+  | **`$reset`** | `bool` | Define se o valor será resetado ou não. |
+
+<br>
+
+- **RETORNO**:
+
+  Retorna um `int` que é o índice que será retornado do `debug_backtrace()`.
