@@ -66,7 +66,7 @@ A classe **Tools** é uma classe estática, portanto, seu método ***__construct
 public static function createDir(string $path, int $chmod = 0777): string
 {
     if (!is_dir($path)){
-        mkdir($path, $chmod, true);
+        mkdir($path, self::normalizeChmodCode($chmod), true);
     }
 
     return $path;
@@ -134,7 +134,7 @@ public static function writeFile(string $path, string $content, int $mode = INSE
         self::createDir(pathinfo($path)['dirname'], $chmod);
 
         file_put_contents($path, '');
-        chmod($path, $chmod);
+        self::chmod($path, $chmod);
     }
 
     switch ($mode) {
@@ -301,7 +301,7 @@ Cria uma string a partir dos valores de uma array, permitindo que se insira um s
     echo 'João prefere de comer '.implode(', ', $frutas);
     ```
 
-    Resutado:
+    Resultado:
     - *João prefere de comer abacaxi, maçã, limão*.
 
     <br>
@@ -319,7 +319,7 @@ Cria uma string a partir dos valores de uma array, permitindo que se insira um s
     echo 'João prefere comer '.Tools::readableImplode(', ', 'ou ', $frutas);
     ```
     
-    Resutados:
+    Resultados:
     - *João prefere comer abacaxi, maçã e limão.*
     - *João prefere comer abacaxi, maçã ou limão.*
 
@@ -384,10 +384,97 @@ Permite usar strings que contém flags `%s`, informando os valores que substitui
   echo Tools::flagReplace($mensagemErro, [150, 'idade'])
   ```
 
-  Resutado:
+  Resultado:
   - *O valor Valor A é inválido para o parâmetro 'teste'.*.
   - *O valor 150 é inválido para o parâmetro 'idade'.*.
 
   <br>
 
   Perceba que a string foi reaproveitada para ambas mensagens pois as flags `%s` foram substituídas pelos valores informados.
+
+
+
+
+
+<br><br>________________
+
+### chmod()
+
+```php 
+public static function chmod(?string $path, int|string $permission): void
+{
+    chmod($path, self::nomalizeChmodCode($permission));
+}
+```
+
+<br>
+
+Um *wrapper* da função `chmod()` para garantir que o código de permissão seja sempre informado corretamente.
+
+<br>
+
+- **PARÂMETROS**:
+
+  | Nome | Tipo | Descrição |
+  | --- | --- | --- |
+  | **`$path`** | `string` | O caminho do arquivo ou pasta. |
+  | **`$permission`** | `int` `string` | O código da permissão, podendo ser informado em inteiro octal, string, ou até mesmo em decimal. |
+
+<br>
+
+- **RETORNO**:
+
+  Este método não retorna dados.
+
+<br>
+
+- **EXEMPLO DE USO**
+
+  ```php
+  Tools::chmod('/caminho/do/arquivo', 0775);
+  Tools::chmod('/caminho/do/arquivo', 775);
+  Tools::chmod('/caminho/do/arquivo', '0775');
+  Tools::chmod('/caminho/do/arquivo', '775');
+  ```
+
+  Resultado:
+
+  - Em todos os exemplos acima, o código que será repassado ao `chmod()` será o octal `0775`.
+
+
+
+
+
+<br><br>________________
+
+### nomalizeChmodCode()
+
+```php 
+private static function nomalizeChmodCode(?string $path, int|string $permission): int
+{
+    if (preg_match('/^[0-7]{3}$/', (string)$permission)) {
+        $permission = octdec($permission);
+    }
+
+    return $permission;
+}
+```
+
+<br>
+
+Padroniza o código usado nos métodos `chmod()` para garantir que o código de permissão seja sempre repassado corretamente.
+
+<br>
+
+- **PARÂMETROS**:
+
+  | Nome | Tipo | Descrição |
+  | --- | --- | --- |
+  | **`$path`** | `string` | O caminho do arquivo ou pasta. |
+  | **`$permission`** | `int` `string` | O código da permissão, podendo ser informado em inteiro octal, string, ou até mesmo em decimal. |
+
+<br>
+
+- **RETORNO**:
+
+  Retorna um `int` com o código de permissão em octal, válido para ser usado no `chmod()`.
