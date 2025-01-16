@@ -1,3 +1,5 @@
+![Logo do Galastri Framework](https://user-images.githubusercontent.com/49572917/112453870-df5b8700-8d36-11eb-9c31-0c3a628e5178.png)
+
 # Inicialização
 
 - O framework é iniciado através do arquivo `index.php`, localizado na pasta `public`.

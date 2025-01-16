@@ -1,3 +1,5 @@
+![Logo do Galastri Framework](https://user-images.githubusercontent.com/49572917/112453870-df5b8700-8d36-11eb-9c31-0c3a628e5178.png)
+
 # Visão Geral
 
 O Galastri Framework tem como premissa a organização estruturada dos arquivos que compoem o site/app de forma que simule a organização de pastas, em que todos os arquivos ficam estruturados em pastas e subpastas seguindo um esquema similar ao das URLs de um servidor web. Isso é definido pela arquitetura que o framework se utiliza.
@@ -43,3 +45,5 @@ Utiliza-se de uma variação da programação OOP chamada de programação orien
   - Cada arquivo deve conter apenas uma classe.
 
   - Importar usando `use` seguido do `namespace`e da `classe`. Minimizar ao máximo a importação usando `require` ou `include`.
+
+  

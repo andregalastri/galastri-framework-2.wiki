@@ -1,3 +1,5 @@
+![Logo do Galastri Framework](https://user-images.githubusercontent.com/49572917/112453870-df5b8700-8d36-11eb-9c31-0c3a628e5178.png)
+
 # Sobre extensões
 
 Extensões, neste contexto, são classes que extendem as classes padrão do PHP, utilizando herança para fazer alterações e aprimoramentos.
