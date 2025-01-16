@@ -128,13 +128,29 @@ Cria uma ou mais pastas no decorrer do caminho informado.
 ### writeFile()
 
 ```php
-public static function writeFile(string $path, string $content, string $mode = 'w+', int $chmod = 0777): void
+public static function writeFile(string $path, string $content, int $mode = INSERT_CONTENT_AT_END, int $chmod = 0777): void
 {
-    self::createDir(pathinfo($path)['dirname'], $chmod);
+    if (!file_exists($path)) {
+        self::createDir(pathinfo($path)['dirname'], $chmod);
 
-    $fopen = fopen($path, $mode);
-    fwrite($fopen,$content);
-    fclose($fopen);
+        file_put_contents($path, '');
+        chmod($path, $chmod);
+    }
+
+    switch ($mode) {
+        case INSERT_CONTENT_AT_END:
+            $content = file_get_contents($path).$content;
+            break;
+            
+        case INSERT_CONTENT_AT_START:
+            $content = $content.file_get_contents($path);
+            break;
+
+        case OVERWRITE_CONTENT:
+            break;
+    }
+
+    file_put_contents($path, $content);
 }
 ```
 
@@ -150,7 +166,7 @@ Abre um arquivo e insere dados nele. Caso o arquivo não exista, então ele é c
   | --- | --- | --- |
   | **`$path`** | `string` | Caminho do arquivo. |
   | **`$content`** | `string` | Conteúdo que será inserido. |
-  | **`$mode`** | `string` | O modo de escrita, seguindo a ***[lista dos possíveis modos de fopen()](https://www.php.net/manual/pt_BR/function.fopen.php)***. |
+  | **`$mode`** | `INSERT_CONTENT_AT_START` `INSERT_CONTENT_AT_END` `OVERWRITE_CONTENT` | O modo de escrita, definindo se o conteúdo original do arquivo será sobrescrito, inserido no começo ou no final do conteúdo original. |
   | **`$chmod`** | `int` | As permissões de acesso ao arquivo. |
 
 <br>

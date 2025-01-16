@@ -61,6 +61,9 @@ Localizado em `galastri/bootstrap/constants.php`.
 | `PERFORMANCE_ANALYSIS_TAG` | - |
 | `RESET_BACKTRACE_LEVEL` | Forma descritiva para retornar `true` para resetar o índice do `debug_backtrace()` em algumas classes. |
 | `KEEP_BACKTRACE_LEVEL` | Forma descritiva para retornar `false` para <u>**não resetar**</u> o índice do `debug_backtrace()` em algumas classes. |
+| `INSERT_CONTENT_AT_START` | Forma descritiva para retornar `1` para definir a inserção de um conteúdo no começo do conteúdo anterior. |
+| `INSERT_CONTENT_AT_END` | Forma descritiva para retornar `2` para definir a inserção de um conteúdo no final do conteúdo anterior. |
+| `OVERWRITE_CONTENT` | Forma descritiva para retornar `3` para definir a sobreposição do conteúdo novo sobre o conteúdo anterior. |
 
 
 

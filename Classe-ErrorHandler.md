@@ -15,7 +15,7 @@ Localizado em `galastri/core/ErrorHandler.php`.
 ## Constantes
 
 ```php
-const PATH_LOG = PROJECT_DIR.'/logs/ErrorHandler.log';
+const PATH_LOG = PROJECT_DIR.'/logs/ErrorHandler-%s.log';
 ```
 
 <br>
@@ -531,7 +531,12 @@ Faz o mesmo que o método ***getMessage()***, mas para o traço contendo a orige
 ```php 
 private static function printError(int|string $code, string $message, string $file, int $line, array $trace): void
 {
+    $currentDate = date('Y-m-d');
+    $currentTime = date('H:i:s');
+
     $data = [
+        'date' => $currentDate,
+        'time' => $currentTime,
         'code' => $code,
         'origin' => self::getFile($file),
         'line' => self::getLine($line),
@@ -554,8 +559,8 @@ private static function printError(int|string $code, string $message, string $fi
             self::printErrorView($data);
     }
 
-    if (Config::get('displayErrors', true)) {
-        self::createLogFile($code, $message, $file, $line, $trace);
+    if (Config::get('createLogsOnError', false)) {
+        self::createLogFile($code, $message, $file, $line, $trace, $currentDate, $currentTime);
     }
 
     if (Config::get('stopOnWarnings', true) or (Config::get('stopOnWarnings', true) and !in_array($code, ['E_WARNING', 'E_CORE_WARNING', 'E_COMPILE_WARNING', 'E_USER_WARNING']))) {
@@ -588,7 +593,7 @@ Organiza e chama o método que irá imprimir a mensagem de erro de acordo com o 
 
 - **EXPLICAÇÃO**
 
-  - Caso a configuração `displayErrors` estiver ativa, ele gera um log de erro.
+  - Caso a configuração `createLogsOnError` estiver ativa, ele gera um log de erro.
 
   - Caso a configuraçõa `stopOnWarnings` estiver ativa, então o script irá parar mesmo que o tipo de erro seja um *warning* (o PHP por padrão não para o script em caso de *warnigs*).
 
@@ -715,25 +720,29 @@ Imprime o erro em formato de arquivo, mais especificamente uma imagem contendo a
 ### createLogFile()
 
 ```php 
-private static function createLogFile(int|string $code, string $message, ?string $file, int $line, array $trace): void
+private static function createLogFile(int|string $code, string $message, string $file, int $line, array $trace, string $currentDate, string $currentTime): void
 {
     Tools::writeFile(
-        self::PATH_LOG,
+        Tools::flagReplace(self::PATH_LOG, [$currentDate]),
         implode("\n", [
+            'date     : '.$currentDate,
+            'time     : '.$currentTime,
             'code     : '.var_export($code, true),
             'origin   : '.var_export($file, true),
             'line     : '.var_export($line, true),
             'message  : '.var_export($message, true),
             '',
             'trace    : '.var_export($trace, true),
-        ])
+            "\n\n----------------------------------------\n\n\n",
+        ]),
+        INSERT_CONTENT_AT_START
     );
 }
 ```
 
 <br>
 
-Cria um arquivo .log contendo as informações do erro.
+Cria um arquivo `.log` contendo as informações do erro.
 
 <br>
 
@@ -746,6 +755,8 @@ Cria um arquivo .log contendo as informações do erro.
   | **`$file`** | `string` `null` | O arquivo onde o erro ocorreu. |
   | **`$line`** | `int` | A linha do arquivo onde o erro ocorreu. |
   | **`$trace`** | `array` | O traço contendo a origem do erro. |
+  | **`$currentDate`** | `array` | A data de quando o erro ocorreu. |
+  | **`$currentTime`** | `array` | O horário de quando o erro ocorreu. |
 
 <br>
 
