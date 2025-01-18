@@ -6,12 +6,7 @@ Localizado em `galastri/language/Message.php`.
 
 - A classe **Message** tem como objetivo armazenar as mensagens de erro e exceção do framework.
 
-- As mensagens são armazenadas em constantes públicas, através de `array` formado de duas chaves:
-
-  | Nome | Descrição |
-  | --- | --- |
-  | **`[0]`** | Armazena a mensagem de erro. |
-  | **`[1]`** | Armazena o código do erro. |
+- As mensagens são armazenadas em constantes.
 
 - O código do erro é o mesmo nome da constante.
 
@@ -39,4 +34,53 @@ Esta classe não possui propriedades.
 
 ## Métodos
 
-Esta classe não possui métodos.
+### __construct()
+
+```php
+private function __construct() {}
+```
+
+<br>
+
+
+A classe **Message** é uma classe estática, portanto, seu método ***__construct()*** é vazio e possui a visibilidade *private*.
+
+
+
+
+<br><br>________________
+
+### get()
+
+```php
+public static function get(string $messageConstName): array
+{
+    return [
+        self::{$messageConstName},
+        $messageConstName
+    ];
+}
+```
+
+<br>
+
+Retorna a mensagem e seu código de erro.
+
+<br>
+
+- **PARÂMETROS**:
+
+  | Nome | Tipo | Descrição  |
+  | --- | --- | --- |
+  | **`$messageConstName`** |  `string` | O nome da constante que armazena a mensagem. |
+
+<br>
+
+- **RETORNO**:
+
+  Este método retorna uma `array` contendo o texto da mensagem e seu código.
+
+
+
+
+<br><br>________________

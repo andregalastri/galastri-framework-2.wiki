@@ -154,7 +154,7 @@ private function __overload(array $parameters): void
     if (!empty($parameters)) {
         if (Tools::typeOf($parameters[0]) === 'array') {
             if (count($parameters[0]) < 2) {
-                throw new Exception(Message::EXCEPTION_PARAMETER_ARRAY_1_NEEDS_2_VALUES);
+                throw new Exception(Message::get("EXCEPTION_INVALID_ARRAY"));
             }
 
             if (preg_match(Tools::FLAG_REPLACER_REGEX, $parameters[0][0])) {
@@ -433,7 +433,7 @@ private function setCode(int|string $code): void
     if (Tools::typeOf($code) === 'int' or Tools::typeOf($code) === 'string') {
         $this->code = $code;
     } else {
-        throw new Exception(Message::WRONG_TYPE_EXCEPTION_CODE, [Tools::typeOf($code)]);
+        throw new Exception(Message::get("EXCEPTION_INVALID_CODE"), [Tools::typeOf($code)]);
     }
 }
 ```

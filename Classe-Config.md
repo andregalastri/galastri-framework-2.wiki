@@ -24,10 +24,6 @@ Localizado em `galastri/core/config/Config.php`.
     ```
     Altera o valor da configuração informada.
 
-  - ```php
-    Config::execute(<nome da configuração>)
-    ```
-    Executa a função atrelada à configuração, quando definida.
 
 
 <br><hr><br>
@@ -40,12 +36,9 @@ Localizado em `galastri/core/config/Config.php`.
 private const GALASTRI_DEFINITIONS = PROJECT_DIR.'/galastri/core/config/definitions/*.php';
 private const APP_DEFINITIONS = PROJECT_DIR.'/app/config/definitions/*.php';
 
-private const REQUIRED_PROPERTIES = ['defaultValue', 'allowedTypes', 'allowedValues', 'configFile', 'configContext', 'execute'];
+private const REQUIRED_PROPERTIES = ['defaultValue', 'validTypes', 'invalidTypes', 'validValues', 'invalidValues', 'validRegex', 'invalidRegex', 'context'];
 
-private const APP_CONFIG_FILES = [
-    PROJECT_DIR.'/app/config/debug.php',
-];
-
+private const APP_CONFIG_FILE_DEBUG = PROJECT_DIR.'/app/config/debug.php';
 ```
 
 <br>
@@ -55,7 +48,7 @@ private const APP_CONFIG_FILES = [
 | **`GALASTRI_DEFINITIONS`** | Localização dos arquivos contendo as definição de configurações padrão do framework. |
 | **`APP_DEFINITIONS`** | Localização dos arquivos contendo as definição de configurações criadas pelo usuário. |
 | **`REQUIRED_PROPERTIES`** | Propriedades obrigatórias que cada definição de configuração deve ter. |
-| **`APP_CONFIG_FILES`** | Localização dos arquivos contendo as configurações do framework. |
+| **`APP_CONFIG_FILE_DEBUG`** | Localização do arquivo de configuração de debug. |
 
 
 
@@ -110,18 +103,17 @@ public static function run(): void
     
         if (Tools::typeOf($definitions) !== 'array') {
             throw new Exception(
-                Message::INVALID_CONFIG_FILE,
+                Message::get("CONFIG_FILE_RETURNED_INVALID_DATA"),
                 [
                     PROJECT_DIR.'/'.$definitionFile,
-                    Tools::typeOf($definitions)
                 ]
             );
         }
     
-        foreach ($definitions as $name => $config) {
-            if (Tools::typeOf($config) !== 'array') {
+        foreach ($definitions as $name => $definitions) {
+            if (Tools::typeOf($definitions) !== 'array') {
                 throw new Exception(
-                    Message::CONFIG_DEFINITION_NEEDS_TO_BE_ARRAY,
+                    Message::get("DEFINITION_INVALID_PROPERTY_VALUE"),
                     [
                         $name
                     ]
@@ -129,13 +121,12 @@ public static function run(): void
             }
 
             foreach (self::REQUIRED_PROPERTIES as $requiredProperty) {
-                if (!array_key_exists($requiredProperty, $config)) {
+                if (!array_key_exists($requiredProperty, $definitions)) {
                     throw new Exception(
-                        Message::CONFIG_DEFINITION_MISSING_REQUIRED_PROPERTY,
+                        Message::get("DEFINITION_MISSING_REQUIRED_PROPERTY"),
                         [
-                            $requiredProperty,
                             $name,
-                            PROJECT_DIR.'/'.$definitionFile
+                            $requiredProperty,
                         ]
                     );
                 }
@@ -143,14 +134,13 @@ public static function run(): void
     
             self::create(
                 $name,
-                $config['defaultValue'],
-                $config['allowedTypes'],
-                $config['allowedValues'],
-                $config['configFile'],
-                $config['configContext'],
-                $config['execute']
+                $definitions,
             );
         }
+    }
+
+    foreach(self::importConfig(self::APP_CONFIG_FILE_DEBUG) as $name => $value) {
+        self::set($name, $value);
     }
 }
 ```
@@ -185,51 +175,55 @@ Verifica se as definições de configurações do framework estão conforme o es
 
     return [
       'displayErrors' => [
-          'defaultValue' => true,
-          'allowedTypes' => ['bool'],
-          'allowedValues' => [],
-          'configFile' => '/app/config/debug.php',
-          'configContext' => 'debug',
-          'execute' => null
+        'defaultValue' => true,
+        'validTypes' => ['bool'],
+        'invalidTypes' => [],
+        'validValues' => [],
+        'invalidValues' => [],
+        'validRegex' => '',
+        'invalidRegex' => '',
+        'context' => 'debug',
       ],
     ];
     ```
 
-    - É dado um nome para a configuração (neste exemplo é `displayErrors`) seguido de suas definições.
-
-      - **Veja a descrição das possíveis definições na descrição dos parâmetros do método `create()`, logo abaixo.**
+    - É dado um nome para a configuração (neste exemplo é `displayErrors`) seguido de suas propriedades.
 
     - Os arquivos de definição podem conter múltiplas definições para diversas configurações.
 
     - O nome da configuração não pode se repetir.
 
-  - O método pega todos os arquivos de definição e os importa
+  - O método pega todos os arquivos de definição e os importa.
   
     1. Cada arquivo deve retornar uma array contendo arrays.
-    1. Cada array é uma definição.
+    1. Cada array é uma definição de configuração.
 
   - É verificado se as configurações requeridas foram preenchidas.
 
   - Estando tudo correto, a configuração é criada e seus valores padrão são definidos.
 
-<br><br>________________
+  - É importante ressaltar que as configurações de debug do app já são configuradas aqui.
 
+
+
+
+<br><br>________________
 
 ### create()
 
 ```php
-private static function create(string $name, mixed $defaultValue, array $allowedTypes, array $allowedValues, string $configFile, string $configContext, ?\Closure $execute = null): void
+private static function create(string $name, array $definitions): void
 {
     if (array_key_exists($name, self::list())) {
         throw new Exception(
-            Message::CONFIG_DEFINITION_PROPERTY_ALREADY_EXISTS,
+            Message::get("DEFINITION_CONFIG_NAME_ALREADY_IN_USE"),
             [
                 $name,
             ]
         );
     }
 
-    self::$config[$name] = new Definition($name, $defaultValue, $allowedTypes, $allowedValues, $configFile, $configContext, $execute);
+    self::$config[$name] = new Definition($name, $definitions);
 }
 ```
 
@@ -244,12 +238,7 @@ Cria um objeto que irá armazenar a configuração com base nas definições.
   | Nome | Tipo | Descrição  |
   | --- | --- | --- |
   | **`$name`** |  `string` | O nome da configuração.  |
-  | **`$defaultValue`** | `mixed` | O valor padrão/inicial da configuração. |
-  | **`$allowedTypes`** | `array` | Array contendo as tipagens permitidas, como `int`, `string`, `bool`, etc. |
-  | **`$allowedValues`** | `array` | Array contendo quais são os valores que a configuração deve ter. |
-  | **`$configFile`** | `string` | O arquivo onde a configuração é feita. |
-  | **`$configContext`** | `string` | O contexto da configuração, podendo ser `debug`, `route`, `node` ou `endpoint`, definindo o contexto em que a configuração é aplicada. |
-  | **`$execute`** | `Closure` `null` | Uma função que será executada em determinados contextos. |
+  | **`$definitions`** | `array` | Armazena as definições para cada propriedade da configuração. |
 
 <br>
 
@@ -393,38 +382,6 @@ Retorna todas as configurações.
 
 <br><br>________________
 
-### execute()
-
-```php 
-public static function execute(string $name): void
-{
-    self::$config[$name]->execute();
-}
-```
-
-<br>
-
-Executa a função na definição da configuração. Permite executar um processamento adicional.
-
-<br>
-
-- **PARÂMETROS**:
-
-  | Nome | Tipo | Descrição  |
-  | --- | --- | --- |
-  | **`$name`** |  `string` | O nome da configuração.  |
-
-<br>
-
-- **RETORNO**:
-
-  Este método não retorna dados.
-
-
-
-
-<br><br>________________
-
 ### checkPropertyExists()
 
 ```php 
@@ -432,7 +389,7 @@ private static function checkPropertyExists(string $name): void
 {
     if (!array_key_exists($name, self::list())) {
         throw new Exception(
-            Message::CONFIG_DEFINITION_PROPERTY_UNDEFINED,
+            Message::get("CONFIG_DOESNT_EXIST"),
             [
                 $name,
             ]
@@ -467,11 +424,11 @@ Verifica se uma configuração existe. Caso não, lança uma exceção.
 ### importConfig()
 
 ```php 
-private static function importConfig(string $path): array
+public static function importConfig(string $path): array
 {
     if (!file_exists($path)) {
         throw new Exception(
-            Message::NOT_FOUND_CONFIG_FILE,
+            Message::get("CONFIG_FILE_NOT_FOUND"),
             [
                 $path
             ]

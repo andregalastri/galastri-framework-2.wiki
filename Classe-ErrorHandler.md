@@ -399,7 +399,7 @@ private static function getDisplayErrorsType(): string
 ```php 
 private static function getMessage(string $message): string
 {
-    return Config::get('displayErrors', true) ? $message : Message::GENERIC_MESSAGE;
+    return Config::get('displayErrors', true) ? $message : Message::get("ERROR_MESSAGE");
 }
 ```
 
@@ -561,7 +561,7 @@ private static function printError(int|string $code, string $message, string $fi
             self::printErrorView($data);
     }
 
-    if (Config::get('createLogsOnError', false)) {
+    if (Config::get('createLogsOnError', true)) {
         self::createLogFile($code, $message, $file, $line, $trace, $currentDate, $currentTime);
     }
 

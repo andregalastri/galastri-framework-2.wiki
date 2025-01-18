@@ -20,7 +20,7 @@ Localizado em `galastri/core/config/Definition.php`.
 ## Exemplos de uso
 
   - ```php
-    $novaConfig = new Definition($name, $defaultValue, $allowedTypes, $allowedValues, $configFile, $configContext, $execute);
+    $novaConfig = new Definition($name, $definitions);
     ```
     Cria uma nova configuração com base nas definições informadas.
 
@@ -39,7 +39,7 @@ Localizado em `galastri/core/config/Definition.php`.
 ## Constantes
 
 ```php
-private const ALLOWED_CONFIG_TYPES = ['debug', 'route', 'node', 'endpoint'];
+private const ALLOWED_CONFIG_CONTEXT = ['debug', 'route', 'node', 'endpoint'];
 ```
 
 <br>
@@ -59,11 +59,13 @@ private const ALLOWED_CONFIG_TYPES = ['debug', 'route', 'node', 'endpoint'];
 ```php
 private string $name;
 private mixed $value;
-private array $allowedTypes;
-private array $allowedValues;
-private string $configFile;
-private string $configContext;
-private ?\Closure $execute;
+private array $validTypes;
+private array $invalidTypes;
+private array $validValues;
+private array $invalidValues;
+private string $validRegex;
+private string $invalidRegex;
+private string $context;
 ```
 
 <br>
@@ -72,11 +74,13 @@ private ?\Closure $execute;
 | --- | --- | --- |
 | **`$name`** |  `string` | O nome da configuração.  |
 | **`$value`** | `mixed` | Armazena o valor da configuração. |
-| **`$allowedTypes`** | `array` | Array contendo as tipagens permitidas, como `int`, `string`, `bool`, etc. |
-| **`$allowedValues`** | `array` | Array contendo quais são os valores que a configuração deve ter. |
-| **`$configFile`** | `string` | O arquivo onde a configuração é feita. |
-| **`$configContext`** | `string` | O contexto da configuração, podendo ser `debug`, `route`, `node` ou `endpoint`, definindo o contexto em que a configuração é aplicada. |
-| **`$execute`** | `Closure` `null` | Uma função que será executada em determinados contextos. |
+| **`$validTypes`** | `array` | Array contendo as tipagens permitidas, como `int`, `string`, `bool`, etc. |
+| **`$invalidTypes`** | `array` | Array contendo as tipagens não permitidas, como `int`, `string`, `bool`, etc. |
+| **`$validValues`** | `array` | Array contendo quais são os valores que a configuração pode ter. |
+| **`$invalidValues`** | `array` | Array contendo quais são os valores que a configuração não pode ter. |
+| **`$validRegex`** | `string` | Expressão regular que define o valor como válido. |
+| **`$invalidRegex`** | `string` | Expressão regular que define o valor como inválido. |
+| **`$context`** | `string` | O contexto da configuração, podendo ser `debug`, `route`, `node` ou `endpoint`, definindo o contexto em que a configuração é aplicada. |
 
 
 
@@ -90,11 +94,13 @@ private ?\Closure $execute;
 - Nos seguintes métodos escolheu-se fazer uma checagem própria dos tipos de dados ao invés de *type hints* pra permitir que se gere uma mensagem de erro personalizada e diferente da padrão do PHP:
 
   - **`setName()`**
-  - **`setAllowedTypes()`**
-  - **`setAllowedValues()`**
-  - **`setConfigFile()`**
-  - **`setConfigContext()`**
-  - **`setExecute()`**
+  - **`setValidTypes()`**
+  - **`setInvalidTypes()`**
+  - **`setValidValues()`**
+  - **`setInvalidValues()`**
+  - **`setValidRegex()`**
+  - **`setInvalidRegex()`**
+  - **`setContext()`**
 
 <br><br>________________
 
@@ -102,15 +108,17 @@ private ?\Closure $execute;
 ### __construct()
 
 ```php
-public function __construct(string $name, mixed $defaultValue, array $allowedTypes, array $allowedValues, string $configFile, string $configContext, ?\Closure $execute = null)
+public function __construct(string $name, array $definitions)
 {
     $this->setName($name);
-    $this->setAllowedTypes($allowedTypes);
-    $this->setAllowedValues($allowedValues);
-    $this->setConfigFile($configFile);
-    $this->setConfigContext($configContext);
-    $this->setValue($defaultValue);
-    $this->setExecute($execute);
+    $this->setValidTypes($definitions['validTypes']);
+    $this->setInvalidTypes($definitions['invalidTypes']);
+    $this->setValidValues($definitions['validValues']);
+    $this->setInvalidValues($definitions['invalidValues']);
+    $this->setValidRegex($definitions['validRegex']);
+    $this->setInvalidRegex($definitions['invalidRegex']);
+    $this->setContext($definitions['context']);
+    $this->setValue($definitions['defaultValue']);
 }
 ```
 
@@ -125,12 +133,7 @@ Inicializa a classe já informando todos os dados necessários para armazenar as
   | Nome | Tipo | Descrição |
   | --- | --- | --- |
   | **`$name`** |  `string` | O nome da configuração.  |
-  | **`$value`** | `mixed` | Armazena o valor da configuração. |
-  | **`$allowedTypes`** | `array` | Array contendo as tipagens permitidas, como `int`, `string`, `bool`, etc. |
-  | **`$allowedValues`** | `array` | Array contendo quais são os valores que a configuração deve ter. |
-  | **`$configFile`** | `string` | O arquivo onde a configuração é feita. |
-  | **`$configContext`** | `string` | O contexto da configuração, podendo ser `debug`, `route`, `node` ou `endpoint`, definindo o contexto em que ele é aplicado. |
-  | **`$execute`** | `Closure` `null` | Uma função que será executada em determinados contextos. |
+  | **`$definitions`** | `array` | Armazena as definições para cada propriedade da configuração. |
 
 <br>
 
@@ -151,10 +154,10 @@ private function setName(mixed $value): void
 {
     if (!$this->isOfType('string', $value)) {
         throw new Exception(
-            Message::WRONG_TYPE_CONFIG_DEFINITION,
+            Message::get("DEFINITION_INVALID_NAME"),
             [
-                'name',
                 'string',
+                $value,
                 Tools::typeOf($value),
             ]
         );
@@ -214,16 +217,17 @@ public function getName(): string
 <br><br>________________
 
 
-### setAllowedTypes()
+### setValidTypes()
 
 ```php
-private function setAllowedTypes(mixed $values): void
+private function setValidTypes(mixed $values): void
 {
     if (!$this->isOfType('array', $values)) {
         throw new Exception(
-            Message::WRONG_TYPE_CONFIG_DEFINITION,
+            Message::get("DEFINITION_INVALID_TYPE"),
             [
-                'allowedTypes',
+                $this->getName(),
+                'validTypes',
                 'array',
                 Tools::typeOf($values),
             ]
@@ -233,9 +237,10 @@ private function setAllowedTypes(mixed $values): void
     foreach ($values as $value) {
         if (!$this->isOfType('string', $value)) {
             throw new Exception(
-                Message::WRONG_TYPE_CONFIG_DEFINITION_VALUE,
+                Message::get("DEFINITION_INVALID_TYPE_IN_ARRAY"),
                 [
-                    'allowedTypes',
+                    $this->getName(),
+                    'validTypes',
                     'string',
                     Tools::typeOf($value),
                 ]
@@ -243,7 +248,7 @@ private function setAllowedTypes(mixed $values): void
         }
     }
 
-    $this->allowedTypes = $values;
+    $this->validTypes = $values;
 }
 ```
 
@@ -270,11 +275,11 @@ Define a tipagem do valor que a configuração pode armazenar.
 
 <br><br>________________
 
-### getAllowedTypes()
+### getValidTypes()
 ```php
-public function getAllowedTypes(): array
+public function getValidTypes(): array
 {
-    return $this->allowedTypes;
+    return $this->validTypes;
 }
 ```
 
@@ -295,23 +300,108 @@ public function getAllowedTypes(): array
 
 <br><br>________________
 
-### setAllowedValues()
+### setInvalidTypes()
 
-```php 
-private function setAllowedValues(mixed $values): void
+```php
+private function setInvalidTypes(mixed $values): void
 {
     if (!$this->isOfType('array', $values)) {
         throw new Exception(
-            Message::WRONG_TYPE_CONFIG_DEFINITION,
+            Message::get("DEFINITION_INVALID_TYPE"),
             [
-                'allowedValues',
+                $this->getName(),
+                'invalidTypes',
                 'array',
                 Tools::typeOf($values),
             ]
         );
     }
 
-    $this->allowedValues = $values;
+    foreach ($values as $value) {
+        if (!$this->isOfType('string', $value)) {
+            throw new Exception(
+                Message::get("DEFINITION_INVALID_TYPE_IN_ARRAY"),
+                [
+                    $this->getName(),
+                    'invalidTypes',
+                    'string',
+                    Tools::typeOf($value),
+                ]
+            );
+        }
+    }
+
+    $this->invalidTypes = $values;
+}
+```
+
+<br>
+
+Define a tipagem do valor que a configuração não pode armazenar.
+
+<br>
+
+- **PARÂMETROS**:
+
+  | Nome | Tipo | Descrição  |
+  | --- | --- | --- |
+  | **`$values`** | `array` | Array contendo quais os tipos de valores que a configuração não pode armazenar. |
+
+<br>
+
+- **RETORNO**:
+
+  Este método não retorna dados.
+
+
+
+
+<br><br>________________
+
+### getInvalidTypes()
+
+```php
+public function getInvalidTypes(): array
+{
+    return $this->invalidTypes;
+}
+```
+
+<br>
+
+- **PARÂMETROS**:
+
+  Este método não possui parâmetros.
+
+<br>
+
+- **RETORNO**:
+
+  Este método retorna uma `array` contendo a lista de tipos não permitidos.
+
+
+
+
+<br><br>________________
+
+### setValidValues()
+
+```php 
+private function setValidValues(mixed $values): void
+{
+    if (!$this->isOfType('array', $values)) {
+        throw new Exception(
+            Message::get("DEFINITION_INVALID_TYPE"),
+            [
+                $this->getName(),
+                'validValues',
+                'array',
+                Tools::typeOf($values),
+            ]
+        );
+    }
+
+    $this->validValues = $values;
 }
 ```
 
@@ -325,7 +415,7 @@ Especifica os valores que a configuração pode armazenar.
 
   | Nome | Tipo | Descrição  |
   | --- | --- | --- |
-  | **`$values`** | `array` | Array contendo os únicos valores permitidos que a configuração pode armazenar. |
+  | **`$values`** | `array` | Array contendo os únicos valores permitidos, ou seja, que a configuração pode armazenar. |
 
 <br>
 
@@ -338,12 +428,12 @@ Especifica os valores que a configuração pode armazenar.
 
 <br><br>________________
 
-### getAllowedValues()
+### getValidValues()
 
 ```php 
-public function getAllowedValues(): array
+public function getValidValues(): array
 {
-    return $this->allowedValues;
+    return $this->validValues;
 }
 ```
 
@@ -364,33 +454,362 @@ public function getAllowedValues(): array
 
 <br><br>________________
 
+### setInvalidValues()
+
+```php 
+private function setInvalidValues(mixed $values): void
+{
+    if (!$this->isOfType('array', $values)) {
+        throw new Exception(
+            Message::get("DEFINITION_INVALID_TYPE"),
+            [
+                $this->getName(),
+                'invalidValues',
+                'array',
+                Tools::typeOf($values),
+            ]
+        );
+    }
+
+    $this->invalidValues = $values;
+}
+```
+
+<br>
+
+Especifica os valores que a configuração não pode armazenar.
+
+<br>
+
+- **PARÂMETROS**:
+
+  | Nome | Tipo | Descrição  |
+  | --- | --- | --- |
+  | **`$values`** | `array` | Array contendo os únicos valores não permitidos, ou seja, que a configuração não pode armazenar. |
+
+<br>
+
+- **RETORNO**:
+
+  Este método não retorna dados.
+
+
+
+
+<br><br>________________
+
+### getInvalidValues()
+
+```php 
+public function getInvalidValues(): array
+{
+    return $this->invalidValues;
+}
+```
+
+<br>
+
+- **PARÂMETROS**:
+
+  Este método não possui parâmetros.
+
+<br>
+
+- **RETORNO**:
+
+  Este método retorna uma `array` contendo a lista de valores não permitidos.
+
+
+
+
+<br><br>________________
+
+### setValidRegex()
+
+```php 
+private function setValidRegex(mixed $value): void
+{
+    if (!$this->isOfType('string', $value)) {
+        throw new Exception(
+            Message::get("DEFINITION_INVALID_TYPE"),
+            [
+                $this->getName(),
+                'validRegex',
+                'string',
+                Tools::typeOf($value),
+            ]
+        );
+    }
+
+    $this->validRegex = $value;
+}
+```
+
+<br>
+
+Especifica uma expressão regular para validar a configuração.
+
+<br>
+
+- **PARÂMETROS**:
+
+  | Nome | Tipo | Descrição  |
+  | --- | --- | --- |
+  | **`$value`** | `string` | A expressão regular que valida a configuração. |
+
+<br>
+
+- **RETORNO**:
+
+  Este método não retorna dados.
+
+
+
+
+<br><br>________________
+
+### getValidRegex()
+
+```php 
+public function getValidRegex(): string
+{
+    return $this->validRegex;
+}
+```
+
+<br>
+
+- **PARÂMETROS**:
+
+  Este método não possui parâmetros.
+
+<br>
+
+- **RETORNO**:
+
+  Este método retorna uma `string` contendo a expressão regular que valida a configuração.
+
+
+
+
+<br><br>________________
+
+### setInvalidRegex()
+
+```php 
+private function setInvalidRegex(mixed $value): void
+{
+    if (!$this->isOfType('string', $value)) {
+        throw new Exception(
+            Message::get("DEFINITION_INVALID_TYPE"),
+            [
+                $this->getName(),
+                'invalidRegex',
+                'string',
+                Tools::typeOf($value),
+            ]
+        );
+    }
+
+    $this->invalidRegex = $value;
+}
+```
+
+<br>
+
+Especifica uma expressão regular que invalida a configuração.
+
+<br>
+
+- **PARÂMETROS**:
+
+  | Nome | Tipo | Descrição  |
+  | --- | --- | --- |
+  | **`$value`** | `string` | A expressão regular que invalida a configuração. |
+
+<br>
+
+- **RETORNO**:
+
+  Este método não retorna dados.
+
+
+
+
+<br><br>________________
+
+### getInvalidRegex()
+
+```php 
+public function getInvalidRegex(): string
+{
+    return $this->invalidRegex;
+}
+```
+
+<br>
+
+- **PARÂMETROS**:
+
+  Este método não possui parâmetros.
+
+<br>
+
+- **RETORNO**:
+
+  Este método retorna uma `string` contendo a expressão regular que invalida a configuração.
+
+
+
+
+<br><br>________________
+
+### setContext()
+
+```php 
+private function setContext(mixed $value): void
+{
+    if (!$this->isOfType('string', $value)) {
+        throw new Exception(
+            Message::get("DEFINITION_INVALID_TYPE"),
+            [
+                $this->getName(),
+                'context',
+                'string',
+                Tools::typeOf($value),
+            ]
+        );
+    }
+
+    if (empty(self::ALLOWED_CONFIG_CONTEXT) or !in_array($value, self::ALLOWED_CONFIG_CONTEXT, true)) {
+        throw new Exception(
+            Message::get("DEFINITION_INVALID_VALUE_IN_ARRAY"),
+            [
+                $this->getName(),
+                'context',
+                Tools::readableImplode(', ', ' ou ', self::ALLOWED_CONFIG_CONTEXT),
+                $value,
+            ]
+        );
+    }
+
+    $this->context = $value;
+}
+```
+
+<br>
+
+Armazena o contexto da configuração.
+
+<br>
+
+- **PARÂMETROS**:
+
+  | Nome | Tipo | Descrição  |
+  | --- | --- | --- |
+  | **`$value`** |  `string` | Define o contexto de configuração, podendo ser `debug`, `route`, `node` ou `endpoint`, sendo que cada contexto é aplicado em uma parte específica do framework. |
+
+<br>
+
+- **RETORNO**:
+
+  Este método não retorna dados.
+
+
+
+
+<br><br>________________
+
+### getContext()
+
+```php 
+public function getContext(): string
+{
+    return $this->context;
+}
+```
+
+<br>
+
+- **PARÂMETROS**:
+
+  Este método não possui parâmetros.
+
+<br>
+
+- **RETORNO**:
+
+  Este método retorna uma `string` contendo o contexto da configuração.
+
+
+
+
+<br><br>________________
+
 ### setValue()
 
 ```php 
 public function setValue(mixed $value): void
 {
-    if (!$this->isOfType($this->getAllowedTypes(), $value)) {
+    if (!$this->isOfType($this->getValidTypes(), $value)) {
         throw new Exception(
-            Message::WRONG_TYPE_CONFIG,
+            Message::get("CONFIG_INVALID_TYPE"),
             [
                 $this->getName(),
-                implode(' | ', $this->getAllowedTypes()),
+                Tools::readableImplode(', ', ' ou ', $this->getValidTypes()),
                 Tools::typeOf($value),
-            ],
-            [
-                'file' => $this->getConfigFile(),
-                'line' => 0,
             ]
         );
     }
 
-    if (!empty($this->getAllowedValues()) and !in_array($value, $this->getAllowedValues(), true)) {
+    if ($this->isOfType($this->getInvalidTypes(), $value)) {
         throw new Exception(
-            Message::INVALID_VALUE_CONFIG,
+            Message::get("CONFIG_INVALID_TYPE_NOT"),
             [
                 $this->getName(),
-                implode(' | ', $this->getAllowedValues()),
+                Tools::readableImplode(', ', ' ou ', $this->getInvalidTypes()),
+            ]
+        );
+    }
+
+    if (!empty($this->getValidValues()) and !in_array($value, $this->getValidValues(), true)) {
+        throw new Exception(
+            Message::get("CONFIG_INVALID_VALUE"),
+            [
+                $this->getName(),
+                Tools::readableImplode(', ', ' ou ', $this->getValidValues()),
                 $value,
+            ]
+        );
+    }
+
+    if (!empty($this->getInvalidValues()) and in_array($value, $this->getInvalidValues(), true)) {
+        throw new Exception(
+            Message::get("CONFIG_INVALID_VALUE_NOT"),
+            [
+                $this->getName(),
+                Tools::readableImplode(', ', ' ou ', $this->getValidValues()),
+            ]
+        );
+    }
+
+    if (!empty($this->getInvalidRegex()) and preg_match($this->getInvalidRegex(), $value, $matches)) {
+        throw new Exception(
+            Message::get("CONFIG_VALUE_MATCHED_REGEX"),
+            [
+                $this->getName(),
+                $value,
+            ]
+        );
+    }
+
+    if (!empty($this->getValidRegex()) and !preg_match($this->getValidRegex(), $value)) {
+        throw new Exception(
+            Message::get("CONFIG_VALUE_MATCHED_REGEX_NOT"),
+            [
+                $this->getName(),
+                $value,
+                $this->getValidRegex(),
             ]
         );
     }
@@ -401,7 +820,7 @@ public function setValue(mixed $value): void
 
 <br>
 
-Armazena o valor da configuração.
+Armazena o valor da configuração garantindo que ela tenha sido validada.
 
 <br>
 
@@ -421,9 +840,11 @@ Armazena o valor da configuração.
 
 - **EXPLICAÇÃO**:
 
-  - Verifica se o tipo do valor a ser armazenado é compatível com os tipos definidos como permitidos.
+  - Verifica se o tipo do valor a ser armazenado é compatível com os tipos definidos como permitidos e não permitidos.
 
-  - Verifica se o valor a ser armazenado é compatível com a lista de valores definidos como permitidos.
+  - Verifica se o valor a ser armazenado é compatível com a lista de valores definidos como permitidos e não permitidos.
+
+  - Verifica se o valor a ser armazenado é compatível com a expressão regular permitida e não permitida.
 
   - Estando tudo certo, armazena o valor.
 
@@ -451,227 +872,7 @@ public function getValue(): mixed
 
 - **RETORNO**:
 
-  Este método retorna qualquer valor que estiver armazenado.
-
-
-
-
-<br><br>________________
-
-### setConfigFile()
-
-```php 
-private function setConfigFile(mixed $value): void
-{
-    if (!$this->isOfType('string', $value)) {
-        throw new Exception(
-            Message::WRONG_TYPE_CONFIG_DEFINITION,
-            [
-                'configFile',
-                'string',
-                Tools::typeOf($value),
-            ]
-        );
-    }
-
-    $this->configFile = $value;
-}
-```
-
-<br>
-
-Armazena o caminho onde a configuração fica localizada.
-
-<br>
-
-- **PARÂMETROS**:
-
-  | Nome | Tipo | Descrição  |
-  | --- | --- | --- |
-  | **`$value`** |  `string` | O caminho do arquivo.  |
-
-<br>
-
-- **RETORNO**:
-
-  Este método não retorna dados.
-
-
-
-
-<br><br>________________
-
-### getConfigFile()
-
-```php 
-public function getConfigFile(): string
-{
-    return $this->configFile;
-}
-```
-
-<br>
-
-- **PARÂMETROS**:
-
-  Este método não possui parâmetros.
-
-<br>
-
-- **RETORNO**:
-
-  Este método retorna uma `string` contendo o caminho do arquivo.
-
-
-
-
-<br><br>________________
-
-### setConfigContext()
-
-```php 
-private function setConfigContext(mixed $value): void
-{
-    if (!$this->isOfType('string', $value)) {
-        throw new Exception(
-            Message::WRONG_TYPE_CONFIG_DEFINITION,
-            [
-                'configContext',
-                'string',
-                Tools::typeOf($value),
-            ]
-        );
-    }
-
-    if (empty(self::ALLOWED_CONFIG_TYPES) or !in_array($value, self::ALLOWED_CONFIG_TYPES, true)) {
-        throw new Exception(
-            Message::INVALID_VALUE_CONFIG,
-            [
-                'configContext',
-                implode(' | ', self::ALLOWED_CONFIG_TYPES),
-                $value,
-            ]
-        );
-    }
-
-    $this->configContext = $value;
-}
-```
-
-<br>
-
-Armazena o tipo da configuração.
-
-<br>
-
-- **PARÂMETROS**:
-
-  | Nome | Tipo | Descrição  |
-  | --- | --- | --- |
-  | **`$value`** |  `string` | Define o tipo de configuração, podendo ser `debug`, `route`, `node` ou `endpoint`, sendo que cada tipo é aplicado em um contexto específico. |
-
-<br>
-
-- **RETORNO**:
-
-  Este método não retorna dados.
-
-
-
-
-<br><br>________________
-
-### getConfigContext()
-
-```php 
-public function getConfigContext(): string
-{
-    return $this->configFile;
-}
-```
-
-<br>
-
-- **PARÂMETROS**:
-
-  Este método não possui parâmetros.
-
-<br>
-
-- **RETORNO**:
-
-  Este método retorna uma `string` contendo a lista de valores permitidos.
-
-
-
-
-<br><br>________________
-
-### setExecute()
-
-```php 
-private function setExecute(mixed $value): void
-{
-    if (!$this->isOfType(['Closure', 'null'], $value)) {
-        throw new Exception(
-            Message::WRONG_TYPE_CONFIG_DEFINITION,
-            [
-                'execute',
-                'Closure | null',
-                Tools::typeOf($value),
-            ]
-        );
-    }
-
-    $this->execute = $value;
-}
-```
-
-<br>
-
-- **PARÂMETROS**:
-
-  | Nome | Tipo | Descrição  |
-  | --- | --- | --- |
-  | **`$value`** |  `Closure` `null` | Armazena uma função para ser executada a depender de certos contextos. |
-
-<br>
-
-- **RETORNO**:
-
-  Este método não retorna dados.
-
-
-
-
-<br><br>________________
-
-### execute()
-
-```php 
-public function execute(): void
-{
-    if (!empty($this->execute)) {
-        ($this->execute)($this);
-    }
-}
-```
-
-<br>
-
-Executa a função armazenada.
-
-<br>
-
-- **PARÂMETROS**:
-
-  Este método não possui parâmetros.
-
-<br>
-
-- **RETORNO**:
-
-  Este método não retorna dados.
+  Este método retorna qualquer valor que estiver armazenado na configuração.
 
 
 

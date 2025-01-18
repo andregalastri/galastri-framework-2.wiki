@@ -68,7 +68,7 @@ A classe **Tools** é uma classe estática, portanto, seu método ***__construct
 public static function createDir(string $path, int $chmod = 0777): string
 {
     if (!is_dir($path)){
-        mkdir($path, self::normalizeChmodCode($chmod), true);
+        mkdir($path, self::validateChmodCode($chmod), true);
     }
 
     return $path;
@@ -340,7 +340,7 @@ public static function flagReplace(string $message, array $args): string
 
     if (count($match[0]) > count($args)) {
         throw new Exception(
-            Message::UNMATCHED_ARGUMENT_COUNT,
+            Message::get("TOOLS_NUM_OF_FLAGS_UNMATCH_STRING_FLAGS"),
             [
                 (string)substr_count($message, self::FLAG_REPLACER_REPLACE_TAG),
                 (string)count($args),
@@ -403,9 +403,9 @@ Permite usar strings que contém flags `%s`, informando os valores que substitui
 ### chmod()
 
 ```php 
-public static function chmod(?string $path, int|string $permission): void
+public static function chmod(string $path, int|string $chmod): void
 {
-    chmod($path, self::nomalizeChmodCode($permission));
+    chmod($path, self::validateChmodCode($chmod));
 }
 ```
 
@@ -420,7 +420,7 @@ Um *wrapper* da função `chmod()` para garantir que o código de permissão sej
   | Nome | Tipo | Descrição |
   | --- | --- | --- |
   | **`$path`** | `string` | O caminho do arquivo ou pasta. |
-  | **`$permission`** | `int` `string` | O código da permissão, podendo ser informado em inteiro octal, string, ou até mesmo em decimal. |
+  | **`$chmod`** | `int` `string` | O código da permissão em número octal. |
 
 <br>
 
@@ -433,38 +433,34 @@ Um *wrapper* da função `chmod()` para garantir que o código de permissão sej
 - **EXEMPLO DE USO**
 
   ```php
-  Tools::chmod('/caminho/do/arquivo', 0775);
-  Tools::chmod('/caminho/do/arquivo', 775);
-  Tools::chmod('/caminho/do/arquivo', '0775');
-  Tools::chmod('/caminho/do/arquivo', '775');
+  Tools::chmod('/caminho/do/arquivo', 0777);
+  Tools::chmod('/caminho/do/arquivo', '0755');
   ```
-
-  Resultado:
-
-  - Em todos os exemplos acima, o código que será repassado ao `chmod()` será o octal `0775`.
-
 
 
 
 
 <br><br>________________
 
-### nomalizeChmodCode()
+### validateChmodCode()
 
 ```php 
-private static function nomalizeChmodCode(?string $path, int|string $permission): int
+private static function validateChmodCode(int|string $chmod): int
 {
-    if (preg_match('/^[0-7]{3}$/', (string)$permission)) {
-        $permission = octdec($permission);
+    if (!preg_match('/^0[0-7]{3}$/', '0'.decoct($chmod))) {
+        throw new Exception(
+            Message::get("TOOLS_INVALID_CHMOD_CODE"),
+            [$chmod]
+        );
     }
 
-    return $permission;
+    return $chmod;
 }
 ```
 
 <br>
 
-Padroniza o código usado nos métodos `chmod()` para garantir que o código de permissão seja sempre repassado corretamente.
+Valida se o código para ser usado no `chmod()` é válido, disparando uma exceção em caso de número inválido.
 
 <br>
 
@@ -473,10 +469,10 @@ Padroniza o código usado nos métodos `chmod()` para garantir que o código de 
   | Nome | Tipo | Descrição |
   | --- | --- | --- |
   | **`$path`** | `string` | O caminho do arquivo ou pasta. |
-  | **`$permission`** | `int` `string` | O código da permissão, podendo ser informado em inteiro octal, string, ou até mesmo em decimal. |
+  | **`$chmod`** | `int` `string` | O código da permissão em número octal. |
 
 <br>
 
 - **RETORNO**:
 
-  Retorna um `int` com o código de permissão em octal, válido para ser usado no `chmod()`.
+  Retorna um `int` com o código de permissão em octal.
