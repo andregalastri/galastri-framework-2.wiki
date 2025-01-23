@@ -363,7 +363,35 @@ public static function list(): array
 
 <br>
 
-Retorna todas as configurações.
+- **PARÂMETROS**:
+
+  Este método não possui parâmetros.
+
+<br>
+
+- **RETORNO**:
+
+  Retorna uma `array` contendo todas as definições das configurações e seus respectivos valores.
+
+
+
+
+<br><br>________________
+
+### listValues()
+
+```php 
+public static function listValues(): array
+{
+    $valueList = [];
+
+    foreach (self::$config as $propertyName => $properties) {
+        $valueList[$propertyName] = $properties->getValue();
+    }
+
+    return $valueList;
+}
+```
 
 <br>
 
@@ -375,7 +403,7 @@ Retorna todas as configurações.
 
 - **RETORNO**:
 
-  Este método não retorna dados.
+  Retorna uma `array` contendo os valores atuais de cada configuração.
 
 
 
