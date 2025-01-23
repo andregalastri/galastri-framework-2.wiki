@@ -440,6 +440,119 @@ Um *wrapper* da função `chmod()` para garantir que o código de permissão sej
 
 
 
+
+<br><br>________________
+
+### toCamelCase()
+
+```php 
+public static function toCamelCase(string $string): string
+{
+    $string = preg_replace('/[^a-zA-Z0-9À-ÿ]+/', ' ', $string);
+
+    $string = mb_convert_case($string, MB_CASE_TITLE, "UTF-8");
+    
+    $string = lcfirst(str_replace(' ', '', $string));
+
+    return $string;
+}
+```
+
+<br>
+
+Converte uma string para camelCase.
+
+<br>
+
+- **PARÂMETROS**:
+
+  | Nome | Tipo | Descrição |
+  | --- | --- | --- |
+  | **`$string`** | `string` | A string que será convertida. |
+
+<br>
+
+- **RETORNO**:
+
+  Retorna uma `string` com o texto em camelCase.
+
+<br>
+
+- **EXPLICAÇÃO**
+
+  - O método usa qualquer caractere especial como delimitador para que o próximo seja uma letra maiúscula.
+
+<br>
+
+- **EXEMPLO DE USO**
+
+  ```php
+  echo Tools::toCamelCase('snake-string');
+  echo Tools::toCamelCase('Um texto comum');
+  echo Tools::toCamelCase('String.com-vários!delimitadores');
+  ```
+
+  Resultado:
+  - *snakeString*.
+  - *umTextoComum*
+  - *stringComVáriosDelimitadores*
+
+
+
+
+
+<br><br>________________
+
+### toPascalCase()
+
+```php 
+public static function toPascalCase(string $string): string
+{
+    return ucfirst(self::toCamelCase($string));
+}
+```
+
+<br>
+
+Converte uma string para PascalCase.
+
+<br>
+
+- **PARÂMETROS**:
+
+  | Nome | Tipo | Descrição |
+  | --- | --- | --- |
+  | **`$string`** | `string` | A string que será convertida. |
+
+<br>
+
+- **RETORNO**:
+
+  Retorna uma `string` com o texto em PascalCase.
+
+<br>
+
+- **EXPLICAÇÃO**
+
+  - O método usa qualquer caractere especial como delimitador para que o próximo seja uma letra maiúscula.
+
+<br>
+
+- **EXEMPLO DE USO**
+
+  ```php
+  echo Tools::toPascalCase('snake-string');
+  echo Tools::toPascalCase('Um texto comum');
+  echo Tools::toPascalCase('String.com-vários!delimitadores');
+  ```
+
+  Resultado:
+  - *SnakeString*.
+  - *UmTextoComum*
+  - *StringComVáriosDelimitadores*
+
+
+
 <br><br>________________
 
 ### validateChmodCode()
