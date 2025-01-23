@@ -42,7 +42,6 @@ private function __construct() {}
 
 <br>
 
-
 A classe **Message** é uma classe estática, portanto, seu método ***__construct()*** é vazio e possui a visibilidade *private*.
 
 
