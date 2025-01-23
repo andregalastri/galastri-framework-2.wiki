@@ -133,6 +133,82 @@ O framework irá processar a URL da mesma forma do primeiro exemplo, mas com uma
 
 <br><hr><br>
 
+## `Nodes` dinâmicos
+
+Existem casos em que se deseja que `nodes` armazenem um valor dinâmico, em vez de representarem uma classe *controller* específica.
+
+<br>
+
+**Exemplo:**
+
+Dada a URL a seguir:<br>
+**`www.dominio.com/usuario/joe/painel`**
+
+<br>
+
+Observe que o valor `joe` não se trata do nome de uma classe *controller*, mas sim de um parâmetro que define o comportamento do `endpoint` `painel`. Neste caso, `joe` deve ser armazenado como um valor dinâmico e não interpretado como uma classe.
+
+Mas qual classe será chamada neste caso? Isso é definido na configuração de rotas como um `node` dinâmico.
+
+Veja a configuração de rotas abaixo:
+
+```php
+<?php
+
+return [
+    '/' => [
+        'projectName' => 'Galastri Framework',
+        'output' => 'view',
+
+        '@main' => [
+            ...
+        ],
+
+        '/usuario' => [
+            '@main' => [
+                ...
+            ],
+            
+            '/?apelido' => [
+                '@main' => [
+                    ...
+                ],
+                '@painel' => [
+                    ...
+                ],
+            ],
+        ],
+    ],
+];
+```
+
+<br>
+
+O processamento da URL ocorre como já mencionado, até a parte `usuario`. Porém, `joe` não corresponde a um `node` ou `endpoint` estático. Neste caso, o framework verifica se existe um `node` dinâmico, que sempre é definido com `/?` na configuração.
+
+Na configuração acima, há um `node` dinâmico chamado `apelido`. Assim, o framework processa a parte `joe` da seguinte forma:
+
+1. **Armazena o valor dinâmico**
+
+    - A parte `joe` da URL é armazenada como o valor do parâmetro `apelido`, que ficará disponível para o `endpoint`.
+
+1. **Identifica o `node` correto**
+
+    - Como `joe` corresponde a um `node` dinâmico, o framework não busca uma classe *controller* chamada `Joe`, mas sim uma classe genérica chamada **`Apelido`**, que será responsável por processar qualquer valor passado nessa posição.
+
+3. **Identifica e executa o método `painel()`**
+
+    - O framework executa o método **`painel()`** da classe **`Apelido`**, utilizando o valor armazenado (`joe`) conforme necessário dentro do método.
+<br>
+
+Esse mecanismo permite que a segunda parte da URL aceite valores variados, tornando a rota flexível. O valor dinâmico fica disponível dentro do método **`painel()`**, permitindo comportamentos personalizados com base no parâmetro fornecido.
+
+
+
+
+
+<br><hr><br>
+
 ## Organização dos *controllers*
 
 As classes *controllers* são armazenadas em `app/controllers`. A estrutura dos arquivos deve refletir a configuração das rotas.
