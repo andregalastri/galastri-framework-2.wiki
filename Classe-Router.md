@@ -42,6 +42,7 @@ private const APP_CONFIG_FILE_ROUTES = PROJECT_DIR.'/app/config/routes.php';
 ## Propriedades
 
 ```php
+private static string $urlRoot;
 private static array $routeData;
 private static array $urlParts;
 private static string $nodeName = '';
@@ -58,6 +59,7 @@ private static array $parameters = [];
 
 | Nome | Tipo | Descrição |
 | --- | --- | --- |
+| **`$urlRoot`** |  `string` | Armazena a pasta raiz onde o framework está em relação à pasta pública. |
 | **`$routeData`** |  `array` | Armazena os valores de cada `node` ou `endpoint` conforme o framework for percorrendo a rota. |
 | **`$urlParts`** |  `array` | Armazena as partes da URL (as que são divididas por `/`). |
 | **`$nodeName`** |  `string` | Armazena o nome atual do `node` que está sendo processado para ser informado em mensagens de erro. |
@@ -137,14 +139,16 @@ Inicia o processo de roteamento, chamando vários métodos para configurar e res
 ```php
 private static function configureUrlRoot(): void
 {
-    try {
-        Config::set('urlRoot', array_key_first(self::$routeData));
-    } catch (Exception $e) {
+    $urlRoot = array_key_first(self::$routeData);
+    
+    if (preg_match('/^\/(?:[\p{L}\p{N}_-]+\/?)*[\p{L}\p{N}_-]+$|^\/$/u', $urlRoot)) {
+        self::$urlRoot = $urlRoot;
+    } else {
         throw new Exception(
             Message::get("ROUTER_INVALID_URL_ROOT"),
             [
                 str_replace(PROJECT_DIR.'/', '', self::APP_CONFIG_FILE_ROUTES),
-                array_key_first(self::$routeData),
+                $urlRoot,
             ]
         );
     }
@@ -178,7 +182,7 @@ Define o valor de `urlRoot`, lançando uma exceção caso o valor seja inválido
 ```php
 private static function setUrlParts(): void
 {
-    $requestUri = self::removePrefixOnce($_SERVER['REQUEST_URI'], Config::get('urlRoot'));
+    $requestUri = self::removePrefixOnce($_SERVER['REQUEST_URI'], self::$urlRoot);
     $urlSplit = explode('?', $requestUri);
 
     $querystring = $urlSplit[1] ?? [];
@@ -194,7 +198,6 @@ private static function setUrlParts(): void
 
     self::$urlParts = $urlParts;
 }
-
 ```
 
 <br>
@@ -364,21 +367,18 @@ Processa os dados do `node` encontrado e resolve as propriedades de configuraç�
 ```php
 private static function configureRouteProperties(): void
 {
+    self::setConfigIfExists('projectName');
+    self::setConfigIfExists('title');
+    self::setConfigIfExists('output');
     self::setConfigIfExists('timezone');
     self::setConfigIfExists('offline');
-    self::setConfigIfExists('projectName');
-    self::setConfigIfExists('pageTitle');
+    self::setConfigIfExists('offlineRedirect');
+    self::setConfigIfExists('offlineMessage');
     self::setConfigIfExists('authTag');
     self::setConfigIfExists('authFailRedirect');
-    self::setConfigIfExists('forceRedirect');
-    self::setConfigIfExists('notFoundRedirect');
-    self::setConfigIfExists('output');
-    self::setConfigIfExists('browserCache');
-    self::setConfigIfExists('offlineMessage');
     self::setConfigIfExists('authFailMessage');
-    self::setConfigIfExists('permissionFailMessage');
-    self::setConfigIfExists('ignoreMimeType');
-
+    self::setConfigIfExists('notFoundRedirect');
+    self::setConfigIfExists('forceRedirect');
 
     try {
         self::setConfigIfExists('namespace');
@@ -392,17 +392,7 @@ private static function configureRouteProperties(): void
         );
     }
 
-    try {
-        self::setConfigIfExists('baseFolder');
-    } catch (Exception $e) {
-        throw new Exception(
-            Message::get("ROUTER_INVALID_BASE_FOLDER"),
-            [
-                str_replace(PROJECT_DIR.'/', '', self::APP_CONFIG_FILE_ROUTES),
-                $e->getData('testedValue'),
-            ]
-        );
-    }
+    self::setConfigIfExists('browserCache');
 
     try {
         self::setConfigIfExists('templateFile');
@@ -415,6 +405,35 @@ private static function configureRouteProperties(): void
             ]
         );
     }
+
+    try {
+        self::setConfigIfExists('viewFolder');
+    } catch (Exception $e) {
+        throw new Exception(
+            Message::get("ROUTER_INVALID_VIEW_FOLDER"),
+            [
+                str_replace(PROJECT_DIR.'/', '', self::APP_CONFIG_FILE_ROUTES),
+                $e->getData('testedValue'),
+            ]
+        );
+    }
+
+    try {
+        self::setConfigIfExists('fileFolder');
+    } catch (Exception $e) {
+        throw new Exception(
+            Message::get("ROUTER_INVALID_FILE_FOLDER"),
+            [
+                str_replace(PROJECT_DIR.'/', '', self::APP_CONFIG_FILE_ROUTES),
+                $e->getData('testedValue'),
+            ]
+        );
+    }
+
+    self::setConfigIfExists('isDownloadableFile');
+    self::setConfigIfExists('allowedFileExtensions');
+    self::setConfigIfExists('permissionFailMessage');
+    self::setConfigIfExists('ignoreMimeType');
 }
 ```
 
@@ -480,9 +499,7 @@ Aplica os valores de configuração do contexto `node` encontrados no caminho da
 ```php 
 private static function configureEndpointProperties(): void
 {
-    self::setConfigIfExists('downloadable');
-    self::setConfigIfExists('allowedExtensions');
-    self::setConfigIfExists('viewPath');
+    self::setConfigIfExists('method');
     self::setConfigIfExists('httpMethod');
 
     try {
