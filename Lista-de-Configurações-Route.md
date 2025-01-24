@@ -445,7 +445,7 @@ No exemplo acima, se o usuário acessar `www.dominio.com/area-do-usuario` ou `ww
 
 <br>
 
-Define a mensagem de erro que será exibida caso a autenticação via `authTag` falhe. Isso é útil para fornecer uma resposta personalizada ao usuário que não possui as credenciais necessárias.
+Define a mensagem de erro que será exibida caso a autenticação via `authTag` falhe e não haja um redirecionamento definido via `authFailRedirect`. Isso é útil para fornecer uma resposta personalizada ao usuário que não possui as credenciais necessárias.
 
 <br>
 
@@ -524,7 +524,51 @@ return [
 
 ```
 
-No exemplo acima, caso o usuário acesse `www.dominio.com/produtos` e a rota não esteja configurada, ela será considerada inválida. O usuário será automaticamente redirecionado para `www.dominio.com/nao-encontrado`.
+No exemplo acima, caso o usuário acesse `www.dominio.com/produtos` a rota será considerada inválida pois não foi configurada. O usuário será automaticamente redirecionado para `www.dominio.com/nao-encontrado`.
+
+
+
+
+
+<br><br>________________
+
+### `notFoundMessage`
+
+- Tipo: `string`
+- Valor padrão: `'404 - Route not found'`
+
+<br>
+
+Define uma mensagem que será exibida ao usuário caso a rota solicitada seja inválida ou não encontrada e não haja um redirecionamento definido via `notFoundRedirect`. Esta mensagem é apresentada diretamente ao usuário, informando-o sobre o estado da rota.
+
+<br>
+
+**Exemplo:**
+
+```php
+<?php
+
+return [
+    '/' => [
+        'notFoundMessage' => 'O endereço informado não foi encontrado ou é inválido.',  // Rota de redirecionamento
+
+        '@main' => [
+            // Configuração do endpoint principal
+        ],
+
+        '/nao-encontrado' => [
+            '@main' => [
+                // Configuração da rota "não encontrado"
+            ],
+        ],
+
+        // Outros nodes ou endpoints
+    ],
+];
+
+```
+
+No exemplo acima, caso o usuário acesse `www.dominio.com/produtos` a rota será considerada inválida pois não foi configurada. O usuário receberá a mensagem *"O endereço informado não foi encontrado ou é inválido."*.
 
 
 
