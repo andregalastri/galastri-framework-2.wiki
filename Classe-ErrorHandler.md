@@ -210,7 +210,7 @@ Define um comportamento personalizado para lidar com exceções que não forem c
 
   - Quando um erro ocorrer e um `throw` for lançado (incluindo os do próprio PHP), a função definida no *set_exception_handler()* será executada.
 
-  - O parâmetro recebido possui uma array de traço (ou seja, a ordem em que o problema ocorreu, da origem até o local onde a exceção foi lançada). Ela possui chaves chamadas `args`, que não serão usadas na exibição da mensagem de erro. Por isso, elas são removidas através do loop `foreach`.
+  - O parâmetro recebido possui um array de traço (ou seja, a ordem em que o problema ocorreu, da origem até o local onde a exceção foi lançada). Ele possui chaves chamadas `args`, que não serão usados na exibição da mensagem de erro. Por isso, eles são removidos através do loop `foreach`.
 
   - Os dados recebidos são, então, enviados para o método ***printError()*** da própria classe **ErrorHandler**, que retornará a mensagem formatada de maneira apropriada.
 
@@ -328,66 +328,6 @@ Retorna o erro em formato de string ao invés de número, fazendo-o ser melhor c
   Retorna um valor misto, podendo ser:
   - Uma `string`, contendo o nome da constante do erro
   - O valor definido no parâmetro **`$default`**, que pode se de qualquer tipo.
-
-
-
-
-<br><br>________________
-
-### setDisplayErrorsType()
-
-```php 
-public static function setDisplayErrorsType(string $type): void
-{
-    if (in_array($type, ['json', 'view', 'file'])) {
-        self::$displayErrorsType = $type;
-    }
-}
-```
-
-<br>
-
-Define o formato de saída do erro quando detectado.
-
-<br>
-
-- **PARÂMETROS**:
-
-  | Nome | Tipo | Descrição |
-  | --- | --- | --- |
-  | **`$type`** | `string` | O tipo de saída, podendo ser <ul><li> *view*: mensagem no formato HTML (padrão) <li> *json*: mensagem em formato JSON <li> *file*: mensagem em formato de arquivo (mais especificamente uma imagem)<br><br></ul>Qualquer outro valor é ignorado e será usado o padrão.|
-
-<br>
-
-- **RETORNO**:
-
-  Este método não retorna dados.
-
-
-
-
-<br><br>________________
-
-### getDisplayErrorsType()
-
-```php 
-private static function getDisplayErrorsType(): string
-{
-    return self::$displayErrorsType;
-}
-```
-
-<br>
-
-- **PARÂMETROS**:
-
-  Este método não possui parâmetros.
-
-<br>
-
-- **RETORNO**:
-
-  Retorna uma  `string`, podendo ser um destes valores: *view*, *json* ou *file*.
 
 
 
@@ -548,7 +488,7 @@ private static function printError(int|string $code, string $message, string $fi
         'error' => true,
     ];
 
-    switch (self::getDisplayErrorsType()) {
+    switch (Config::get('output', 'view')) {
         case 'json':
             self::printErrorJson($data);
             break;
@@ -624,7 +564,7 @@ Imprime o erro em formato JSON.
 
   | Nome | Tipo | Descrição |
   | --- | --- | --- |
-  | **`$data`** | `array` | A array recebida contendo as informações do erro, conforme definido no método ***printError()***. |
+  | **`$data`** | `array` | O array contendo as informações do erro, conforme definido no método ***printError()***. |
 
 <br>
 
@@ -664,7 +604,7 @@ Imprime o erro em formato HTML.
 
   | Nome | Tipo | Descrição |
   | --- | --- | --- |
-  | **`$data`** | `array` | A array recebida contendo as informações do erro, conforme definido no método ***printError()***. |
+  | **`$data`** | `array` | O array contendo as informações do erro, conforme definido no método ***printError()***. |
 
 <br>
 
@@ -681,20 +621,55 @@ Imprime o erro em formato HTML.
 ```php 
 private static function printErrorFile(array $data): void
 {
-    $lineHeight = 25;
-
-    $canvas = imagecreate(600, 150);
-    imagecolorallocate($canvas, 60, 61, 66);
-
-    imagestring($canvas, 3, 10, 10, 'ERROR', imagecolorallocate($canvas, 218, 200, 182));
-
-    foreach ($data as $key => $value) {
-        imagestring($canvas, 3, 10, $lineHeight, (str_pad($key, 10).': '.var_export($value, true)), imagecolorallocate($canvas, 218, 200, 182));
-        $lineHeight = $lineHeight + 15;
-    }
+    $width = 600;
+    $lineHeight = 18;
+    $margin = 15;
+    $logoWidth = 40;
+    $logoHeight = 40;
     
+    $fontPath = PROJECT_DIR.'/galastri/misc/error-handler-font.ttf'; // Caminho da fonte TTF
+    $logoPath = PROJECT_DIR.'/galastri/misc/error-handler-logo.png'; // Caminho do logotipo
+    $fontSize = 11; // Ajuste o tamanho conforme necessário
+
+    $lines = []; // Primeira linha do cabeçalho
+
+    // Quebrando o texto em múltiplas linhas
+    foreach ($data as $key => $value) {
+        $text = str_pad($key, 10) . ': ' . var_export($value, true);
+        $lines = array_merge($lines, explode("\n", wordwrap($text, 64))); // Ajusta quebras de linha
+
+        if (in_array($key, ['line', 'message'])) {
+            $lines[] = '';
+        }
+    }
+
+    // Calculando a altura dinâmica
+    $height = $margin * 2 + count($lines) * $lineHeight;
+
+    // Criando a imagem principal
+    $canvas = imagecreatetruecolor($width, $height);
+    $bgColor = imagecolorallocate($canvas, 60, 61, 66); // Cor de fundo
+    $textColor = imagecolorallocate($canvas, 255, 255, 255); // Cor do texto
+    imagefilledrectangle($canvas, 0, 0, $width, $height, $bgColor);
+
+    // Desenhando o texto na imagem
+    $y = $margin + $fontSize;
+    foreach ($lines as $line) {
+        imagettftext($canvas, $fontSize, 0, $margin, $y, $textColor, $fontPath, $line);
+        $y += $lineHeight;
+    }
+
+    // Inserindo o logotipo na parte inferior direita, se o arquivo existir
+    $logoImage = imagecreatefrompng($logoPath);
+    $xPos = $width - $logoWidth - $margin;
+    $yPos = $height - $logoHeight - $margin;
+    imagecopyresampled($canvas, $logoImage, $xPos, $yPos, 0, 0, $logoWidth, $logoHeight, imagesx($logoImage), imagesy($logoImage));
+    imagedestroy($logoImage); // Liberar memória
+
+    // Enviando a imagem como resposta
     header('Content-type: image/png');
     imagepng($canvas);
+    imagedestroy($canvas); // Liberando memória
 }
 ```
 
@@ -708,7 +683,7 @@ Imprime o erro em formato de arquivo, mais especificamente uma imagem contendo a
 
   | Nome | Tipo | Descrição |
   | --- | --- | --- |
-  | **`$data`** | `array` | A array recebida contendo as informações do erro, conforme definido no método ***printError()***. |
+  | **`$data`** | `array` | O array contendo as informações do erro, conforme definido no método ***printError()***. |
 
 <br>
 

@@ -102,9 +102,9 @@ Define o formato da saída de dados da rota, determinando como a resposta será 
 
 | Valor | Descrição |
 | --- | --- |
-| `view` | Passa a `array` de saída do método `endpoint` para um template PHP e um arquivo *view* correspondente, retornando um HTML ao usuário.|
-| `json` | Converte a `array` de saída do método `endpoint` para formado JSON e retorna ao usuário. |
-| `file` | Se houver um *controller*, a `array` de saída do método `endpoint` será utilizada para criar ou apontar para um arquivo.<br><br>Caso contrário, URL será interpretada como um caminho direto para acessar arquivos. |
+| `view` | Passa o `array` de saída do método `endpoint` para um template PHP e/ou um arquivo *view* correspondente, retornando um HTML ao usuário.|
+| `json` | Converte o `array` de saída do método `endpoint` para formado JSON e retorna ao usuário. |
+| `file` | Se houver um *controller*, o `array` de saída do método `endpoint` será utilizado para criar ou apontar para um arquivo.<br><br>Caso contrário, URL será interpretada como um caminho direto para acessar arquivos. |
 
 
 <br>

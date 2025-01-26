@@ -195,7 +195,7 @@ Verifica se as definições de configurações do framework estão conforme o es
 
   - O método pega todos os arquivos de definição e os importa.
   
-    1. Cada arquivo deve retornar uma array contendo arrays.
+    1. Cada arquivo deve retornar um array contendo arrays.
     1. Cada array é uma definição de configuração.
 
   - É verificado se as configurações requeridas foram preenchidas.
@@ -256,7 +256,7 @@ Cria um objeto que irá armazenar a configuração com base nas definições.
 
     - As definições são geridas pela classe **Definition**.
 
-    - É a classe **Definition** que contém os métodos que validam e as propriedades que armazenam as configurações. A classe **Config** basicamente armazena uma array de objetos **Definition**
+    - É a classe **Definition** que contém os métodos que validam e as propriedades que armazenam as configurações. A classe **Config** basicamente armazena um array de objetos **Definition**
 
   - Já é passado o valor padrão da configuração. Desta forma, ela já fica pronta para uso.
 
@@ -371,7 +371,7 @@ public static function list(): array
 
 - **RETORNO**:
 
-  Retorna uma `array` contendo todas as definições das configurações e seus respectivos valores.
+  Retorna um `array` contendo todas as definições das configurações e seus respectivos valores.
 
 
 
@@ -403,7 +403,7 @@ public static function listValues(): array
 
 - **RETORNO**:
 
-  Retorna uma `array` contendo os valores atuais de cada configuração.
+  Retorna um `array` contendo os valores atuais de cada configuração.
 
 
 
@@ -483,4 +483,4 @@ Importa os arquivos de configuração do app para definir as configurações con
 
 - **RETORNO**:
 
-  Retorna uma `array` contendo as configurações.
+  Retorna um `array` contendo as configurações.

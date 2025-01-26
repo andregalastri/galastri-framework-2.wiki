@@ -86,7 +86,7 @@ private static int $backTraceLevel = 0;
 
 | Nome | Tipo | Descrição |
 | --- | --- | --- |
-| **`$backTraceLevel`** | `int` | Define o índice da array do `debug_backtrace()` que será puxado. |
+| **`$backTraceLevel`** | `int` | Define o índice do `array` do `debug_backtrace()` que será puxado. |
 
 
 
@@ -174,11 +174,11 @@ Imprime os dados retornados pela função *var_dump()*, aplicando cores e melhor
 
 - **EXPLICAÇÃO**
 
-  - O método `getValues()` executa um *var_dump()* para cada valor informado no parâmetro **`$values`**, retornando cada resultado em uma array.
+  - O método `getValues()` executa um *var_dump()* para cada valor informado no parâmetro **`$values`**, retornando cada resultado em um array.
 
-  - A array é analisada através de um *foreach*, aplicando a retormatação substituindo os valores coincidentes com cada expressão regular pelos seus respectivos HTMLs.
+  - O array é analisado através de um *foreach*, aplicando a retormatação substituindo os valores coincidentes com cada expressão regular pelos seus respectivos HTMLs.
 
-  - O resultado final da reformatação é armazenada na array **`$varDump`**.
+  - O resultado final da reformatação é armazenada no array **`$varDump`**.
 
   - Com todos os dados reformatados, o método prossegue em imprimir estes dados na tela.
 
@@ -240,7 +240,7 @@ private static function getValues(mixed ...$values): array
 
 <br>
 
-Captura os dados impressos pelo *var_dump()* e os armazena em uma array.
+Captura os dados impressos pelo *var_dump()* e os armazena em um array.
 
 <br>
 
@@ -254,7 +254,7 @@ Captura os dados impressos pelo *var_dump()* e os armazena em uma array.
 
 - **RETORNO**:
 
-  Retorna uma array contendo os resultados dos *var_dump()*. Cada chave da array armazena as informações de um dado analisado pelo *var_dump()*.
+  Retorna um array contendo os resultados dos *var_dump()*. Cada chave do array armazena as informações de um dado analisado pelo *var_dump()*.
 
 <br>
 
@@ -267,11 +267,11 @@ Captura os dados impressos pelo *var_dump()* e os armazena em uma array.
     | Nome | Descrição |
     | --- | --- |
     | `ob_start()` | Ativa o buffer de captura da saída do *var_dump()* |
-    | `ob_get_clean()` | Faz a captura da saída para armazená-la na array `$content` e em seguida limpa o buffer para impedir que a saída do *var_dump()* apareça na tela |
+    | `ob_get_clean()` | Faz a captura da saída para armazená-la no array `$content` e em seguida limpa o buffer para impedir que a saída do *var_dump()* apareça na tela |
 
   - A função *var_dump()* aceita múltiplas variáveis para serem analisadas. Este método deve manter esta característica, portanto, `$values` se utiliza do token `...` (chamado de ***[Número variável de argumentos](https://www.php.net/manual/pt_BR/functions.arguments.php#functions.variable-arg-list))***.
 
-    - Por conta disso, é necessário armazenar os resultados do *var_dump()* para cada uma das variáveis testadas. Para se obter um melhor controle dos dados armazenados, optou-se por executar um *var_dump()* para cada variável, separadamente. O *foreach* irá executar um *var_dump()* para cada variável e irá armazenar saída obtida em uma chave da array `$content`, para que cada uma fique armazenada isoladamente, o que permite maior controle da formatação.
+    - Por conta disso, é necessário armazenar os resultados do *var_dump()* para cada uma das variáveis testadas. Para se obter um melhor controle dos dados armazenados, optou-se por executar um *var_dump()* para cada variável, separadamente. O *foreach* irá executar um *var_dump()* para cada variável e irá armazenar saída obtida em uma chave do array `$content`, para que cada uma fique armazenada isoladamente, o que permite maior controle da formatação.
 
     - O valor armazenado é filtrado através da função *htmlspecialchars()* para evitar que o navegador interprete possíveis tags HTML, que estejam em strings, durante a exibição dos resultados.
 

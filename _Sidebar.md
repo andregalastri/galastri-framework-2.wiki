@@ -25,6 +25,7 @@
 &ensp;&ensp; • [*Definition*](/andregalastri/galastri-framework-2/wiki/Classe-Definition)<br>
 &ensp;&ensp;&ensp;&ensp;─ [Definição de configuração](/andregalastri/galastri-framework-2/wiki/Arquivos-de-definição-de-configuração)<br>
 &ensp;&ensp; • [*Router*](/andregalastri/galastri-framework-2/wiki/Classe-Router)<br>
+&ensp;&ensp; • [*Galastri*](/andregalastri/galastri-framework-2/wiki/Classe-Galastri)<br>
 
 • [Extensões](/andregalastri/galastri-framework-2/wiki/Sobre-extensões)<br>
 &ensp;&ensp; • [*Exception*](/andregalastri/galastri-framework-2/wiki/Classe-Exception)<br>

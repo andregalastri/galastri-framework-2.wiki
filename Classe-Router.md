@@ -826,7 +826,7 @@ public static function getDynamicNodes(): array
 
 - **RETORNO**:
 
-  Retorna uma `array` contendo os `nodes` dinâmicos e seus respectivos valores.
+  Retorna um `array` contendo os `nodes` dinâmicos e seus respectivos valores.
 
 
 
@@ -904,4 +904,4 @@ public static function getParameters(): array
 
 - **RETORNO**:
 
-  Retorna uma `array` contendo os parâmetros do `endpoint` e seus respectivos valores.
+  Retorna um `array` contendo os parâmetros do `endpoint` e seus respectivos valores.

@@ -77,7 +77,7 @@ Retorna a mensagem e seu código de erro.
 
 - **RETORNO**:
 
-  Este método retorna uma `array` contendo o texto da mensagem e seu código.
+  Este método retorna um `array` contendo o texto da mensagem e seu código.
 
 
 

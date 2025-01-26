@@ -24,7 +24,7 @@ Localizado em `galastri/extensions/Exception.php`.
 - ```php
   throw new Exception(<mensagem de erro>, <código>, [<dados adicionais>])
   ```
-  Lança a exceção informando a mensagem e o código (opcional), sendo que o código pode ser uma `string`. A `array` com dados adicionais também é opcional.
+  Lança a exceção informando a mensagem e o código (opcional), sendo que o código pode ser uma `string`. O `array` com dados adicionais também é opcional.
 
 - ```php
   throw new Exception(<mensagem de erro com flags %s>, [<valores substituirão as flags>], <código>, [<dados adicionais>])
@@ -34,7 +34,7 @@ Localizado em `galastri/extensions/Exception.php`.
 - ```php
   throw new Exception([<mensagem de erro>, <código>], [<dados adicionais>])
   ```
-  Lança a exceção informando a mensagem e o código (obrigatório), sendo que o código pode ser uma `string`. A `array` com dados adicionais é opcional.
+  Lança a exceção informando a mensagem e o código (obrigatório), sendo que o código pode ser uma `string`. O `array` com dados adicionais é opcional.
 
 - ```php
   throw new Exception([<mensagem de erro com flags %s>, <código>], [<valores substituirão as flags>], [<dados adicionais>])
@@ -205,9 +205,9 @@ Este método simula o recurso de *method overloading*, que não é disponibiliza
 
     - Nada será feito caso seja vazio.
 
-  - Havendo dados em **`$parameters`**, então é verificado se o primeiro índice [0] contém uma array.
+  - Havendo dados em **`$parameters`**, então é verificado se o primeiro índice [0] contém um array.
 
-    - Caso sim, então será obrigatório que a array do índice [0] possua duas chaves. O motivo é que neste caso a primeira chave deverá conter a mensagem de erro e a segunda chave terá o código do erro.
+    - Caso sim, então será obrigatório que o array do índice [0] possua duas chaves. O motivo é que neste caso a primeira chave deverá conter a mensagem de erro e a segunda chave terá o código do erro.
 
       - Por fim, é verificado se a mensagem possui flags (como `%s`, por exemplo), o que significa que se trata de uma mensagem que irá usar alguma função de substituição, como *printf()*.
 
@@ -234,7 +234,7 @@ private function processArrayWithFlags(array $data, array $printFArgs, ?array $a
 
 <br>
 
-Este método armazena a mensagem substituindo as flags contidas na mensagem pelos valores contidos na array **`$printFArgs`**. Também armazena o código e os dados adicionais.
+Este método armazena a mensagem substituindo as flags contidas na mensagem pelos valores contidos no array **`$printFArgs`**. Também armazena o código e os dados adicionais.
 
 Serve para permitir que arrays contendo a mensagem e o código de erro sejam usados, ao invés de colocar tais dados separadamente.
 
@@ -314,7 +314,7 @@ private function processStringWithFlags(string $message, array $printFArgs, arra
 
 <br>
 
-Este método armazena a mensagem substituindo as flags contidas na mensagem pelos valores contidos na array **`$printFArgs`**. Também armazena o código e os dados adicionais.
+Este método armazena a mensagem substituindo as flags contidas na mensagem pelos valores contidos no array **`$printFArgs`**. Também armazena o código e os dados adicionais.
 
 <br>
 
@@ -614,7 +614,7 @@ public function getData(int|null|string $key = null) // : mixed
 
 <br>
 
-Recupera os dados adicionais. Ao informar a chave da array, retorna apenas aquele dado da chave, do contrário, retorna tudo.
+Recupera os dados adicionais. Ao informar a chave do array, retorna apenas aquele dado da chave, do contrário, retorna tudo.
 
 <br>
 
@@ -622,10 +622,10 @@ Recupera os dados adicionais. Ao informar a chave da array, retorna apenas aquel
 
   | Nome | Tipo | Descrição |
   | --- | --- | --- |
-  | **`$key`** | `int` `null` `string` | A chave da array que se quer recuperar. |
+  | **`$key`** | `int` `null` `string` | A chave do `array` que se quer recuperar. |
 
 <br>
 
 - **RETORNO**:
 
-  Pode retornar qualquer valor que estiver na array, quando se informa a chave, ou uma `array`contendo todos os dados adicionais.
+  Pode retornar qualquer valor que estiver no `array`, quando se informa a chave, ou um `array`contendo todos os dados adicionais.

@@ -269,7 +269,7 @@ public static function readableImplode(string $separator, string $lastSeparator,
 
 <br>
 
-Cria uma string a partir dos valores de uma array, permitindo que se insira um separador adicional para o último item da array.
+Cria uma string a partir dos valores de um array, permitindo que se insira um separador adicional para o último item do array.
 
 <br>
 
@@ -277,23 +277,23 @@ Cria uma string a partir dos valores de uma array, permitindo que se insira um s
 
   | Nome | Tipo | Descrição |
   | --- | --- | --- |
-  | **`$separator`** | `string` | O separador padrão entre os itens da array. |
-  | **`$lastSeparator`** | `string` | o último separador que será inserido junto ao último item da array. |
-  | **`$array`** | `array` | A array que será convertida em `string`. |
+  | **`$separator`** | `string` | O separador padrão entre os itens do array. |
+  | **`$lastSeparator`** | `string` | o último separador que será inserido junto ao último item do array. |
+  | **`$array`** | `array` | O array que será convertida em `string`. |
 
 <br>
 
 - **RETORNO**:
 
-  Retorna uma `string` formando um texto com base nos itens da array.
+  Retorna uma `string` formando um texto com base nos itens do array.
 
 <br>
 
 - **EXPLICAÇÃO**
 
-  - A função `implode()` padrão do PHP gera strings contendo o mesmo separador para todos os itens da array.
+  - A função `implode()` padrão do PHP gera strings contendo o mesmo separador para todos os itens do array.
 
-  - Isso é ruim quando se utiliza um `implode()` para inserir a lista da array em um texto descritivo.
+  - Isso é ruim quando se utiliza um `implode()` para inserir a lista do array em um texto descritivo.
 
     Por exemplo:
 
@@ -553,6 +553,7 @@ Converte uma string para PascalCase.
 
 
 
+
 <br><br>________________
 
 ### validateChmodCode()
@@ -589,3 +590,77 @@ Valida se o código para ser usado no `chmod()` é válido, disparando uma exce�
 - **RETORNO**:
 
   Retorna um `int` com o código de permissão em octal.
+
+
+
+
+<br><br>________________
+
+### deleteLastKey()
+
+```php 
+public static function deleteLastKey(array $array, int $quantity = 1): array
+{
+    if ($quantity >= count($array)) {
+        return [];
+    }
+
+    return array_slice($array, 0, -$quantity);
+}
+```
+
+<br>
+
+Remove o(s) último(s) elemento(s) do `array`. Se um valor para `$quantity` for informado, remove essa quantidade de elementos do final para o início.
+
+<br>
+
+- **PARÂMETROS**:
+
+  | Nome | Tipo | Descrição |
+  | --- | --- | --- |
+  | **`$array`** | `array` | O array que será modificado. |
+  | **`$quantity`** | `int` | A quantidade de elementos a serem removidos do final para o início. |
+
+<br>
+
+- **RETORNO**:
+
+  Retorna um novo `array` sem os elementos removidos.
+
+
+
+
+<br><br>________________
+
+### deleteFirstKey()
+
+```php 
+public static function deleteFirstKey(array $array, int $quantity = 1): array
+{
+    if ($quantity >= count($array)) {
+        return [];
+    }
+
+    return array_slice($array, $quantity);
+}
+```
+
+<br>
+
+Remove o(s) primeiro(s) elemento(s) do `array`. Se um valor para `$quantity` for informado, remove essa quantidade de elementos do início para o final.
+
+<br>
+
+- **PARÂMETROS**:
+
+  | Nome | Tipo | Descrição |
+  | --- | --- | --- |
+  | **`$array`** | `array` | O array que será modificado. |
+  | **`$quantity`** | `int` | A quantidade de elementos a serem removidos do início para o final. |
+
+<br>
+
+- **RETORNO**:
+
+  Retorna um novo `array` sem os elementos removidos.

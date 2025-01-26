@@ -293,7 +293,7 @@ public function getValidTypes(): array
 
 - **RETORNO**:
 
-  Este método retorna uma `array` contendo a lista de tipos permitidos.
+  Este método retorna um `array` contendo a lista de tipos permitidos.
 
 
 
@@ -377,7 +377,7 @@ public function getInvalidTypes(): array
 
 - **RETORNO**:
 
-  Este método retorna uma `array` contendo a lista de tipos não permitidos.
+  Este método retorna um `array` contendo a lista de tipos não permitidos.
 
 
 
@@ -447,7 +447,7 @@ public function getValidValues(): array
 
 - **RETORNO**:
 
-  Este método retorna uma `array` contendo a lista de valores permitidos.
+  Este método retorna um `array` contendo a lista de valores permitidos.
 
 
 
@@ -517,7 +517,7 @@ public function getInvalidValues(): array
 
 - **RETORNO**:
 
-  Este método retorna uma `array` contendo a lista de valores não permitidos.
+  Este método retorna um `array` contendo a lista de valores não permitidos.
 
 
 
