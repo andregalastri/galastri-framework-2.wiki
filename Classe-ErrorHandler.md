@@ -627,11 +627,11 @@ private static function printErrorFile(array $data): void
     $logoWidth = 40;
     $logoHeight = 40;
     
-    $fontPath = PROJECT_DIR.'/galastri/misc/error-handler-font.ttf'; // Caminho da fonte TTF
-    $logoPath = PROJECT_DIR.'/galastri/misc/error-handler-logo.png'; // Caminho do logotipo
-    $fontSize = 11; // Ajuste o tamanho conforme necessário
+    $fontPath = PROJECT_DIR.'/galastri/misc/error-handler-font.ttf';
+    $logoPath = PROJECT_DIR.'/galastri/misc/error-handler-logo.png';
+    $fontSize = 11;
 
-    $lines = []; // Primeira linha do cabeçalho
+    $lines = [];
 
     // Quebrando o texto em múltiplas linhas
     foreach ($data as $key => $value) {
@@ -664,12 +664,12 @@ private static function printErrorFile(array $data): void
     $xPos = $width - $logoWidth - $margin;
     $yPos = $height - $logoHeight - $margin;
     imagecopyresampled($canvas, $logoImage, $xPos, $yPos, 0, 0, $logoWidth, $logoHeight, imagesx($logoImage), imagesy($logoImage));
-    imagedestroy($logoImage); // Liberar memória
+    imagedestroy($logoImage);
 
-    // Enviando a imagem como resposta
+    
     header('Content-type: image/png');
     imagepng($canvas);
-    imagedestroy($canvas); // Liberando memória
+    imagedestroy($canvas);
 }
 ```
 
