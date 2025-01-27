@@ -691,7 +691,7 @@ A ver.
 ### `templateFile`
 
 - Tipo: `string`
-- Valor padrão: `'/app/template/template.php'`
+- Valor padrão: `'/app/templates/template.php'`
 
 <br>
 

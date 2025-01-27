@@ -42,7 +42,7 @@ private const APP_CONFIG_FILE_ROUTES = PROJECT_DIR.'/app/config/routes.php';
 ## Propriedades
 
 ```php
-private static string $urlRoot;
+private static string $rootDir;
 private static array $routeData;
 private static array $urlParts;
 private static string $nodeName = '';
@@ -59,7 +59,7 @@ private static array $parameters = [];
 
 | Nome | Tipo | Descrição |
 | --- | --- | --- |
-| **`$urlRoot`** |  `string` | Armazena a pasta raiz onde o framework está em relação à pasta pública. |
+| **`$rootDir`** |  `string` | Armazena a pasta raiz onde o framework está em relação à pasta pública. |
 | **`$routeData`** |  `array` | Armazena os valores de cada `node` ou `endpoint` conforme o framework for percorrendo a rota. |
 | **`$urlParts`** |  `array` | Armazena as partes da URL (as que são divididas por `/`). |
 | **`$nodeName`** |  `string` | Armazena o nome atual do `node` que está sendo processado para ser informado em mensagens de erro. |
@@ -104,13 +104,16 @@ public static function run(): void
 {
     self::$routeData = Config::importConfig(self::APP_CONFIG_FILE_ROUTES);
 
-    self::configureUrlRoot();
+    self::configureRootDir();
     self::setUrlParts();
     self::resolveNodes();
     self::configureNodeProperties();
     self::resolveEndpoints();
     self::resolveParameters();
+
+    self::setUrlParts();
 }
+
 ```
 
 <br>
@@ -134,21 +137,21 @@ Inicia o processo de roteamento, chamando vários métodos para configurar e res
 
 <br><br>________________
 
-### configureUrlRoot()
+### configureRootDir()
 
 ```php
-private static function configureUrlRoot(): void
+private static function configureRootDir(): void
 {
-    $urlRoot = array_key_first(self::$routeData);
+    $rootDir = array_key_first(self::$routeData);
     
-    if (preg_match('/^\/(?:[\p{L}\p{N}_-]+\/?)*[\p{L}\p{N}_-]+$|^\/$/u', $urlRoot)) {
-        self::$urlRoot = $urlRoot;
+    if (preg_match('/^\/(?:[\p{L}\p{N}_-]+\/?)*[\p{L}\p{N}_-]+$|^\/$/u', $rootDir)) {
+        self::$rootDir = $rootDir;
     } else {
         throw new Exception(
             Message::get("ROUTER_INVALID_URL_ROOT"),
             [
                 str_replace(PROJECT_DIR.'/', '', self::APP_CONFIG_FILE_ROUTES),
-                $urlRoot,
+                $rootDir,
             ]
         );
     }
@@ -157,7 +160,7 @@ private static function configureUrlRoot(): void
 
 <br>
 
-Define o valor de `urlRoot`, lançando uma exceção caso o valor seja inválido.
+Define o valor de `rootDir`, lançando uma exceção caso o valor seja inválido.
 
 <br>
 
@@ -182,7 +185,7 @@ Define o valor de `urlRoot`, lançando uma exceção caso o valor seja inválido
 ```php
 private static function setUrlParts(): void
 {
-    $requestUri = self::removePrefixOnce($_SERVER['REQUEST_URI'], self::$urlRoot);
+    $requestUri = self::removePrefixOnce($_SERVER['REQUEST_URI'], self::$rootDir);
     $urlSplit = explode('?', $requestUri);
 
     $querystring = $urlSplit[1] ?? [];
@@ -378,6 +381,7 @@ private static function configureRouteProperties(): void
     self::setConfigIfExists('authFailRedirect');
     self::setConfigIfExists('authFailMessage');
     self::setConfigIfExists('notFoundRedirect');
+    self::setConfigIfExists('notFoundMessage');
     self::setConfigIfExists('forceRedirect');
 
     try {
@@ -422,7 +426,7 @@ private static function configureRouteProperties(): void
         self::setConfigIfExists('fileFolder');
     } catch (Exception $e) {
         throw new Exception(
-            Message::get("ROUTER_INVALID_FILE_FOLDER"),
+            Message::get("ROUTER_INVALID_VIEW_FILE"),
             [
                 str_replace(PROJECT_DIR.'/', '', self::APP_CONFIG_FILE_ROUTES),
                 $e->getData('testedValue'),
@@ -500,13 +504,34 @@ Aplica os valores de configuração do contexto `node` encontrados no caminho da
 private static function configureEndpointProperties(): void
 {
     self::setConfigIfExists('method');
-    self::setConfigIfExists('httpMethod');
+
+    if (isset(self::$routeData['httpMethod'])) {
+        $httpMethod = [];
+
+        foreach(self::$routeData['httpMethod'] as $type => $method) {
+            $httpMethod[mb_strtolower($type)] = ltrim($method, '@');
+        }
+
+        Config::set('httpMethod', $httpMethod);
+    }
 
     try {
         self::setConfigIfExists('parameters');
     } catch (Exception $e) {
         throw new Exception(
             Message::get("ROUTER_INVALID_ENDPOINT_PARAMETERS"),
+            [
+                str_replace(PROJECT_DIR.'/', '', self::APP_CONFIG_FILE_ROUTES),
+                $e->getData('testedValue'),
+            ]
+        );
+    }
+
+    try {
+        self::setConfigIfExists('viewFile');
+    } catch (Exception $e) {
+        throw new Exception(
+            Message::get("ROUTER_INVALID_VIEW_FILE"),
             [
                 str_replace(PROJECT_DIR.'/', '', self::APP_CONFIG_FILE_ROUTES),
                 $e->getData('testedValue'),
@@ -600,13 +625,13 @@ Determina o método da *controller* que será executado.
 ```php 
 private static function resolveParameters(): void
 {
-    $parametersList = array_values(array_filter(explode('/', Config::get('parameters'))));
+    $parametersValues = array_values(array_filter(explode('/', Config::get('parameters'))));
 
-    if (count(self::$urlParts) > 0 and count($parametersList) <= 0) {
+    if (count(self::$urlParts) > 0 and count($parametersValues) <= 0) {
         self::$isValidRoute = false;
     }
 
-    foreach ($parametersList as $parameterId) {
+    foreach ($parametersValues as $parameterId) {
         if (strpos($parameterId, '?') !== 0 and count(self::$urlParts) <= 0) {
             self::$isValidRoute = false;
         }
@@ -646,7 +671,7 @@ private static function resolveNamespace(string $partValue): void
         self::$controllerNamespace = array_filter(explode('\\', self::$routeData['namespace']));
     }
 
-    if (!self::$removedIndexFromNamespace and count(self::$controllerNamespace) > 3) {
+    if (!self::$removedIndexFromNamespace and count(self::$controllerNamespace) > 2) {
         self::$removedIndexFromNamespace = true;
 
         self::$controllerNamespace = array_filter(self::$controllerNamespace, function($value) {
@@ -755,6 +780,31 @@ Aplica o valor de uma configuração caso ela exista na rota do arquivo de confi
 
 <br><br>________________
 
+### getUrlParts()
+
+```php 
+public static function getUrlParts(): array
+{
+    return self::$urlParts;
+}
+```
+
+<br>
+
+- **PARÂMETROS**:
+
+  Este método não possui parâmetros.
+
+<br>
+
+- **RETORNO**:
+
+  Retorna um `array` contendo as partes da URL.
+
+
+
+<br><br>________________
+
 ### getControllerName()
 
 ```php 
@@ -807,10 +857,10 @@ public static function getControllerNamespace(): string
 
 <br><br>________________
 
-### getDynamicNodes()
+### getDynamicNodeValues()
 
 ```php 
-public static function getDynamicNodes(): array
+public static function getDynamicNodeValues(): array
 {
     return self::$dynamicNodes;
 }
@@ -827,6 +877,34 @@ public static function getDynamicNodes(): array
 - **RETORNO**:
 
   Retorna um `array` contendo os `nodes` dinâmicos e seus respectivos valores.
+
+
+
+
+<br><br>________________
+
+### getDynamicNode()
+
+```php 
+public static function getDynamicNode(string $key): string
+{
+    return self::$dynamicNodes[$key];
+}
+```
+
+<br>
+
+- **PARÂMETROS**:
+
+  | Nome | Tipo | Descrição  |
+  | --- | --- | --- |
+  | **`$key`** | `string` | O nome do nó dinâmico. |
+
+<br>
+
+- **RETORNO**:
+
+  Retorna um `string` contendo os valor do `node` dinâmico.
 
 
 
@@ -859,12 +937,12 @@ public static function getMethodName(): string
 
 <br><br>________________
 
-### isInvalidRoute()
+### isValidRoute()
 
 ```php 
-public static function isInvalidRoute(): bool
+public static function isValidRoute(): bool
 {
-    return self::$isInvalidRoute;
+    return self::$isValidRoute;
 }
 ```
 
@@ -885,10 +963,10 @@ public static function isInvalidRoute(): bool
 
 <br><br>________________
 
-### getParameters()
+### getParameterValues()
 
 ```php 
-public static function getParameters(): array
+public static function getParameterValues(): array
 {
     return self::$parameters;
 }
@@ -905,3 +983,57 @@ public static function getParameters(): array
 - **RETORNO**:
 
   Retorna um `array` contendo os parâmetros do `endpoint` e seus respectivos valores.
+
+
+
+
+<br><br>________________
+
+### getParameter()
+
+```php 
+public static function getParameter(string $key): string
+{
+    return self::$parameters[$key];
+}
+```
+
+<br>
+
+- **PARÂMETROS**:
+
+  | Nome | Tipo | Descrição  |
+  | --- | --- | --- |
+  | **`$key`** | `string` | O nome do parâmetro. |
+
+<br>
+
+- **RETORNO**:
+
+  Retorna um `string` contendo o valor do parâmetro do `endpoint`.
+
+
+
+
+<br><br>________________
+
+### getRootDir()
+
+```php 
+public static function getRootDir(): string
+{
+    return self::$rootDir;
+}
+```
+
+<br>
+
+- **PARÂMETROS**:
+
+  Este método não possui parâmetros.
+
+<br>
+
+- **RETORNO**:
+
+  Retorna um `string` contendo o valor do parâmetro do `endpoint`.

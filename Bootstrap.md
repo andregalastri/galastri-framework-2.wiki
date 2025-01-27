@@ -61,6 +61,7 @@ Localizado em `galastri/bootstrap/constants.php`.
 | --- | --- |
 | `PROJECT_DIR` | Define a localização absoluta da raiz da pasta onde o framework está localizaddo no servidor. |
 | `PERFORMANCE_ANALYSIS_TAG` | - |
+| `GALASTRI_VERSION` | Armazena, quando houver, os dados de versão do framework. |
 | `RESET_BACKTRACE_LEVEL` | Forma descritiva para retornar `true` para resetar o índice do `debug_backtrace()` em algumas classes. |
 | `KEEP_BACKTRACE_LEVEL` | Forma descritiva para retornar `false` para <u>**não resetar**</u> o índice do `debug_backtrace()` em algumas classes. |
 | `INSERT_CONTENT_AT_START` | Forma descritiva para retornar `1` para definir a inserção de um conteúdo no começo do conteúdo anterior. |

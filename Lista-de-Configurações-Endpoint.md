@@ -206,3 +206,53 @@ Além disso, é importante observar que o método `cadastro` se torna opcional. 
 - **`DELETE`**: o método `cadastro` será executado e seus resultados passados para o método `remover`.
 
 Isso é útil pois permite uma execução prévia antes do método da requisição.
+
+
+
+
+
+<br><br>________________
+
+### `viewFile`
+
+- Tipo: `string`
+- Valor padrão: `''`
+
+<br>
+
+Define um arquivo de visualização (*view*) específico para o `endpoint`, ignorando o comportamento padrão de busca pelo arquivo de view.
+
+Caso `viewFile` não seja definido, o framework buscará automaticamente um arquivo de `view` baseado na estrutura padrão do projeto, conforme o nome do `controller` e do `endpoint`.
+
+<br>
+
+**Exemplo:**
+
+```php
+<?php
+
+return [
+    '/' => [
+        'output' => 'view',
+
+        '@main' => [
+            // Configuração do endpoint principal
+        ],
+
+        '@vendas' => [
+            'viewFile' => '/app/viewsCustoms/venda.php' 
+        ],
+
+        '/produtos' => [
+            '@main' => [
+                // Configuração da rota para a produtos
+            ],
+        ],
+
+        // Outros nodes ou endpoints
+    ],
+];
+```
+No exemplo acima, o `endpoint` `vendas` utilizará o arquivo de visualização definido em *viewFile* (`/app/viewsCustoms/venda.php`).
+
+Caso `viewFile` não fosse definido, o framework buscaria a *view* no caminho padrão `/app/views/Index/vendas.php`.
