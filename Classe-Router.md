@@ -111,7 +111,7 @@ public static function run(): void
     self::resolveEndpoints();
     self::resolveParameters();
 
-    self::setUrlParts();
+    // self::setUrlParts();
 }
 
 ```
@@ -437,7 +437,7 @@ private static function configureRouteProperties(): void
     self::setConfigIfExists('isDownloadableFile');
     self::setConfigIfExists('allowedFileExtensions');
     self::setConfigIfExists('permissionFailMessage');
-    self::setConfigIfExists('ignoreMimeType');
+    self::setConfigIfExists('validateMimeType');
 }
 ```
 

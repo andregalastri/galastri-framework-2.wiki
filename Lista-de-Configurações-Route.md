@@ -977,6 +977,43 @@ No exemplo acima, se o usuário tentar deletar pedidos na rota `/area-do-usuario
 
 <br><br>________________
 
-### `ignoreMimeType`
+### `validateMimeType`
 
-A ver.
+- Tipo: `bool`
+- Valor padrão: `true`
+
+<br>
+
+Define se o framework deve validar o tipo MIME de um arquivo antes de exibi-lo ou disponibilizá-lo para download. Essa verificação garante que o tipo real do arquivo corresponda ao esperado para sua extensão, ajudando a evitar a execução ou o download de arquivos maliciosos.
+
+Os tipos MIME permitidos podem ser configurados no arquivo `app\config\mime-types.php`.
+
+<br>
+
+**Exemplo:**
+
+```php
+<?php
+
+return [
+    '/' => [
+        'output' => 'view',
+
+        '@main' => [
+            // Configuração do endpoint principal
+        ],
+
+        '/images' => [
+            'output' => 'file',  // Define que o tipo de saída será 'file'
+            'fileFolder' => '/app/images/public',  // Pasta onde os arquivos estão localizados
+            'validateMimeType' => false,  // Desabilita a validação.
+        ],
+
+        // Outros nodes ou endpoints
+    ],
+];
+```
+
+No exemplo acima, caso `validateMimeType` esteja ativado (`true`), o framework verificará se o tipo MIME do arquivo corresponde ao esperado para sua extensão.
+
+Por exemplo, se a configuração de tipos MIME especificar que um arquivo `.jpg` deve ter o tipo `image/jpg` ou `image/jpeg`, um arquivo `.exe` renomeado para `.jpg` será automaticamente bloqueado.
