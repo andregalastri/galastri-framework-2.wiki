@@ -382,7 +382,7 @@ private static function configureRouteProperties(): void
     self::setConfigIfExists('authFailMessage');
     self::setConfigIfExists('notFoundRedirect');
     self::setConfigIfExists('notFoundMessage');
-    self::setConfigIfExists('forceRedirect');
+    self::setConfigIfExists('forceRedirectTo');
 
     try {
         self::setConfigIfExists('namespace');

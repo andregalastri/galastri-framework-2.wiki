@@ -225,14 +225,14 @@ return [
 
 <br><br>________________
 
-### `offlineRedirect`
+### `offlineRedirectTo`
 
 - Tipo: `string`
 - Valor padrão: `''`
 
 <br>
 
-Define o endereço de redirecionamento para quando uma rota estiver offline. Caso a rota seja desativada com a configuração `offline` definida como `true`, o usuário será automaticamente redirecionado para o URL especificado em `offlineRedirect`.
+Define o endereço de redirecionamento para quando uma rota estiver offline. Caso a rota seja desativada com a configuração `offline` definida como `true`, o usuário será automaticamente redirecionado para o URL especificado em `offlineRedirectTo`.
 
 <br>
 
@@ -261,7 +261,7 @@ return [
 
         '/sobre-a-empresa' => [
             'offline' => true,  // Rota desativada
-            'offlineRedirect' => '/site-em-manutencao',  // Redirecionamento
+            'offlineRedirectTo' => '/site-em-manutencao',  // Redirecionamento
 
             '@main' => [
                 // Configuração da rota "sobre-a-empresa"
@@ -286,7 +286,7 @@ Neste exemplo, ao acessar qualquer página, a navegação segue normalmente, mas
 
 <br>
 
-Define uma mensagem que será exibida ao usuário caso a rota esteja offline e não haja um redirecionamento definido via `offlineRedirect`. Esta mensagem é apresentada diretamente ao usuário, informando-o sobre o estado da rota.
+Define uma mensagem que será exibida ao usuário caso a rota esteja offline e não haja um redirecionamento definido via `offlineRedirectTo`. Esta mensagem é apresentada diretamente ao usuário, informando-o sobre o estado da rota.
 
 <br>
 
@@ -382,7 +382,7 @@ No exemplo acima, se um usuário tentar acessar `www.dominio.com/area-do-usuario
 
 <br><br>________________
 
-### `authFailRedirect`
+### `authFailRedirectTo`
 
 - Tipo: `string`
 - Valor padrão: `''`
@@ -412,7 +412,7 @@ return [
 
         '/area-do-usuario' => [
             'authTag' => 'login-area-usuario',  // Tag de autenticação
-            'authFailRedirect' => '/login',  // Redirecionamento em caso de falha de autenticação
+            'authFailRedirectTo' => '/login',  // Redirecionamento em caso de falha de autenticação
 
             '@main' => [
                 // Configuração da rota "área do usuário"
@@ -445,7 +445,7 @@ No exemplo acima, se o usuário acessar `www.dominio.com/area-do-usuario` ou `ww
 
 <br>
 
-Define a mensagem de erro que será exibida caso a autenticação via `authTag` falhe e não haja um redirecionamento definido via `authFailRedirect`. Isso é útil para fornecer uma resposta personalizada ao usuário que não possui as credenciais necessárias.
+Define a mensagem de erro que será exibida caso a autenticação via `authTag` falhe e não haja um redirecionamento definido via `authFailRedirectTo`. Isso é útil para fornecer uma resposta personalizada ao usuário que não possui as credenciais necessárias.
 
 <br>
 
@@ -488,7 +488,7 @@ No exemplo acima, se o usuário acessar `www.dominio.com/area-do-usuario` ou `ww
 
 <br><br>________________
 
-### `notFoundRedirect`
+### `notFoundRedirectTo`
 
 - Tipo: `string`
 - Valor padrão: `''`
@@ -506,7 +506,7 @@ Define o endereço de redirecionamento para ser utilizado caso a rota solicitada
 
 return [
     '/' => [
-        'notFoundRedirect' => '/nao-encontrado',  // Rota de redirecionamento
+        'notFoundRedirectTo' => '/nao-encontrado',  // Rota de redirecionamento
 
         '@main' => [
             // Configuração do endpoint principal
@@ -539,7 +539,7 @@ No exemplo acima, caso o usuário acesse `www.dominio.com/produtos` a rota será
 
 <br>
 
-Define uma mensagem que será exibida ao usuário caso a rota solicitada seja inválida ou não encontrada e não haja um redirecionamento definido via `notFoundRedirect`. Esta mensagem é apresentada diretamente ao usuário, informando-o sobre o estado da rota.
+Define uma mensagem que será exibida ao usuário caso a rota solicitada seja inválida ou não encontrada e não haja um redirecionamento definido via `notFoundRedirectTo`. Esta mensagem é apresentada diretamente ao usuário, informando-o sobre o estado da rota.
 
 <br>
 
@@ -577,7 +577,7 @@ No exemplo acima, caso o usuário acesse `www.dominio.com/produtos` a rota será
 
 <br><br>________________
 
-### `forceRedirect`
+### `forceRedirectTo`
 
 - Tipo: `bool` ou `string`
 - Valor padrão: `false`
@@ -600,7 +600,7 @@ return [
         ],
 
         '/produtos' => [
-            'forceRedirect' => '/produtos-novo',  // Redireciona de "/produtos" para "/produtos-novo"
+            'forceRedirectTo' => '/produtos-novo',  // Redireciona de "/produtos" para "/produtos-novo"
         ],
 
         '/produtos-novo' => [
@@ -610,7 +610,7 @@ return [
         ],
 
         '/nosso-whatsapp' => [
-            'forceRedirect' => 'https://api.whatsapp.com/send?phone=0000000000000',  // Redireciona para uma URL externa
+            'forceRedirectTo' => 'https://api.whatsapp.com/send?phone=0000000000000',  // Redireciona para uma URL externa
         ],
 
         // Outros nodes ou endpoints
