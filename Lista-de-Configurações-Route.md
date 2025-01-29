@@ -151,7 +151,7 @@ return [
 
 <br>
 
-Define o fuso horário (*timezone*) a ser utilizado para configurações de data e hora no projeto.
+Define o fuso horário (*timezone*) em formato IANA a ser utilizado para configurações de data e hora no projeto.
 
 <br>
 

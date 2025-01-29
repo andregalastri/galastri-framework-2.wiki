@@ -3,6 +3,7 @@
 • [Estrutura de pastas](/andregalastri/galastri-framework-2/wiki/Estrutura-de-pastas)<br>
 • [Inicialização](/andregalastri/galastri-framework-2/wiki/Inicializacao)<br>
 • [Bootstrap](/andregalastri/galastri-framework-2/wiki/Bootstrap)<br>
+• [Fluxo de dados](/andregalastri/galastri-framework-2/wiki/Visão-Geral-Fluxo-de-dados)<br>
 
 # 2. Rotas
 • [Visão Geral](/andregalastri/galastri-framework-2/wiki/Visão-Geral-Rotas)<br>
@@ -11,14 +12,7 @@
 &ensp;&ensp;• [Contexto *node*](/andregalastri/galastri-framework-2/wiki/Lista-de-Configurações-Node)<br>
 &ensp;&ensp;• [Contexto *endpoint*](/andregalastri/galastri-framework-2/wiki/Lista-de-Configurações-Endpoint)<br>
 
-# 3. Fluxo de dados
-<!-- • [Visão Geral](/andregalastri/galastri-framework-2/wiki/Visão-Geral-Rotas)<br>
-• Lista de configurações<br>
-&ensp;&ensp;• [Contexto *route*](/andregalastri/galastri-framework-2/wiki/Lista-de-Configurações-Route)<br>
-&ensp;&ensp;• [Contexto *node*](/andregalastri/galastri-framework-2/wiki/Lista-de-Configurações-Node)<br>
-&ensp;&ensp;• [Contexto *endpoint*](/andregalastri/galastri-framework-2/wiki/Lista-de-Configurações-Endpoint)<br> -->
-
-# 4. Classes
+# 3. Classes
 • [Núcleo](/andregalastri/galastri-framework-2/wiki/Sobre-o-núcleo)<br>
 &ensp;&ensp; • [*ErrorHandler*](/andregalastri/galastri-framework-2/wiki/Classe-ErrorHandler)<br>
 &ensp;&ensp; • [*Config*](/andregalastri/galastri-framework-2/wiki/Classe-Config)<br>
@@ -33,6 +27,7 @@
 • [Módulos](/andregalastri/galastri-framework-2/wiki/Sobre-módulos)<br>
 &ensp;&ensp; • [*VarDump*](/andregalastri/galastri-framework-2/wiki/Classe-VarDump)<br>
 &ensp;&ensp; • [*Tools*](/andregalastri/galastri-framework-2/wiki/Classe-Tools)<br>
+&ensp;&ensp; • [*Controller*](/andregalastri/galastri-framework-2/wiki/Classe-Controller)<br>
 
 • Outros<br>
 &ensp;&ensp;• [*Message*](/andregalastri/galastri-framework-2/wiki/Classe-Message)<br>
