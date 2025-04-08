@@ -1,5 +1,9 @@
 ![Logo do Galastri Framework](https://user-images.githubusercontent.com/49572917/112453870-df5b8700-8d36-11eb-9c31-0c3a628e5178.png)
 
+
+
+
+
 # Fluxo de dados
 
 O fluxo de dados no **Galastri Framework** refere-se à ordem em que a requisição será processada, desde o momento em que ela é recebida pelo servidor até a resposta final.
@@ -7,14 +11,26 @@ O fluxo de dados no **Galastri Framework** refere-se à ordem em que a requisiç
 
 
 
+
 <br><hr><br>
+
+
+
+
 
 ## Recebimento da requisição
 
 Quando o servidor recebe a requisição, ela é direcionada para o arquivo `index.php`, que realiza a inicialização básica do framework, conforme explicado na seção de [Inicialização](/andregalastri/galastri-framework-2/wiki/Inicializacao).
 
 
+
+
+
 <br><hr><br>
+
+
+
+
 
 ## Processamento e configuração da rota
 
@@ -25,7 +41,15 @@ O próximo passo é processar a URL recebida, a fim de determinar a rota e organ
 
 O processo completo de configuração e organização das rotas é detalhado na seção de [Rotas](/andregalastri/galastri-framework-2/wiki/Visão-Geral-Rotas).
 
-_______________<br>
+
+
+
+
+<br><br>_______________
+
+
+
+
 
 Processo realizado por:
 
@@ -33,7 +57,14 @@ Processo realizado por:
 - **Router** (para roteamento)
 
 
+
+
+
 <br><hr><br>
+
+
+
+
 
 ## Processamento das configurações
 
@@ -46,7 +77,14 @@ Após definir a rota e suas configurações, o framework realiza diversas verifi
 Nesse ponto, os dados são repassados para o *controller*, e o método correspondente à rota é executado, incluindo o tratamento de métodos específicos para o tipo de requisição HTTP (quando houver).
 
 
+
+
+
 <br><hr><br>
+
+
+
+
 
 ## Execução da *controller*
 
@@ -67,14 +105,16 @@ O resultado final será uma array contendo todos os dados processados, prontos p
 
 
 
+
 <br><hr><br>
+
+
+
+
 
 ## Retorno dos dados
 
 O fluxo é finalizado com a execução da classe responsável pelo formato de saída, que pode ser uma das seguintes:
-
-
-
 
 | Nome | Descrição |
 | --- | --- |
@@ -82,6 +122,14 @@ O fluxo é finalizado com a execução da classe responsável pelo formato de sa
 | **Json** | Retorna os dados processados pela *controller* em formato JSON. |
 | **File** | Retorna um arquivo com base no caminho fornecido. Se uma *controller* for definida, ela é executada antes de retorná-lo, permitindo verificações adicionais a respeito do arquivo. Pode-se retornar um arquivo diretamente ou usar o caminho informado na URL para gerenciar ou até gerar um arquivo. |
 
+
+
+
+
 <br><hr><br>
+
+
+
+
 
 Esse é o fluxo básico dos dados através do **Galastri Framework**, desde o momento em que a requisição é recebida até o retorno da resposta final.

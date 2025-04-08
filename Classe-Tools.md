@@ -1,5 +1,9 @@
 ![Logo do Galastri Framework](https://user-images.githubusercontent.com/49572917/112453870-df5b8700-8d36-11eb-9c31-0c3a628e5178.png)
 
+
+
+
+
 # Classe `Tools`
 
 Localizado em `galastri/modules/Tools.php`.
@@ -7,7 +11,12 @@ Localizado em `galastri/modules/Tools.php`.
 - O módulo **Tools** é uma classe estática que contém métodos prontos para as mais diversas operações, visando facilitar a programação.
 
 
+
+
+
 <br><hr><br>
+
+
 
 
 
@@ -30,7 +39,10 @@ Localizado em `galastri/modules/Tools.php`.
 
 
 
+
 <br><hr><br>
+
+
 
 
 
@@ -40,7 +52,11 @@ Esta classe não possui propriedades.
 
 
 
+
+
 <br><hr><br>
+
+
 
 
 
@@ -59,7 +75,11 @@ A classe **Tools** é uma classe estática, portanto, seu método ***__construct
 
 
 
+
 <br><br>________________
+
+
+
 
 
 ### createDir()
@@ -123,8 +143,10 @@ Cria uma ou mais pastas no decorrer do caminho informado.
 
 
 
-
 <br><br>________________
+
+
+
 
 
 ### writeFile()
@@ -180,7 +202,12 @@ Abre um arquivo e insere dados nele. Caso o arquivo não exista, então ele é c
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### typeOf()
 
@@ -244,6 +271,10 @@ Testa qual a tipagem de um valor.
 
 
 <br><br>________________
+
+
+
+
 
 ### readableImplode()
 
@@ -331,6 +362,10 @@ Cria uma string a partir dos valores de um array, permitindo que se insira um se
 
 <br><br>________________
 
+
+
+
+
 ### flagReplace()
 
 ```php 
@@ -400,6 +435,10 @@ Permite usar strings que contém flags `%s`, informando os valores que substitui
 
 <br><br>________________
 
+
+
+
+
 ### chmod()
 
 ```php 
@@ -442,6 +481,10 @@ Um *wrapper* da função `chmod()` para garantir que o código de permissão sej
 
 
 <br><br>________________
+
+
+
+
 
 ### toCamelCase()
 
@@ -503,6 +546,10 @@ Converte uma string para camelCase.
 
 <br><br>________________
 
+
+
+
+
 ### toPascalCase()
 
 ```php 
@@ -554,7 +601,12 @@ Converte uma string para PascalCase.
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### validateChmodCode()
 
@@ -594,7 +646,12 @@ Valida se o código para ser usado no `chmod()` é válido, disparando uma exce�
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### deleteLastKey()
 
@@ -631,7 +688,12 @@ Remove o(s) último(s) elemento(s) do `array`. Se um valor para `$quantity` for 
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### deleteFirstKey()
 

@@ -1,5 +1,9 @@
 ![Logo do Galastri Framework](https://user-images.githubusercontent.com/49572917/112453870-df5b8700-8d36-11eb-9c31-0c3a628e5178.png)
 
+
+
+
+
 # Classe `Router`
 
 Localizado em `galastri/core/Router.php`.
@@ -17,7 +21,10 @@ A classe **Router** é responsável por:
 
 
 
+
 <br><hr><br>
+
+
 
 
 
@@ -35,7 +42,11 @@ private const APP_CONFIG_FILE_ROUTES = PROJECT_DIR.'/app/config/routes.php';
 
 
 
+
+
 <br><hr><br>
+
+
 
 
 
@@ -74,7 +85,10 @@ private static array $parameters = [];
 
 
 
+
 <br><hr><br>
+
+
 
 
 
@@ -94,7 +108,11 @@ A classe **Router** é uma classe estática, portanto, seu método ***__construc
 
 
 
+
 <br><br>________________
+
+
+
 
 
 ### run()
@@ -135,7 +153,12 @@ Inicia o processo de roteamento, chamando vários métodos para configurar e res
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### configureRootDir()
 
@@ -177,7 +200,11 @@ Define o valor de `rootDir`, lançando uma exceção caso o valor seja inválido
 
 
 
+
 <br><br>________________
+
+
+
 
 
 ### setUrlParts()
@@ -230,7 +257,12 @@ Divide a URL em suas partes fundamentais e armazena em um array.
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### resolveNodes()
 
@@ -317,7 +349,12 @@ Percorre a URL, verificando se as partes dela correspondem a um `node` configura
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### processNodeData()
 
@@ -363,7 +400,12 @@ Processa os dados do `node` encontrado e resolve as propriedades de configuraç�
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### configureRouteProperties()
 
@@ -460,7 +502,12 @@ Aplica os valores de configuração do contexto `route` encontrados no caminho d
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### configureNodeProperties()
 
@@ -496,7 +543,12 @@ Aplica os valores de configuração do contexto `node` encontrados no caminho da
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### configureEndpointProperties()
 
@@ -543,7 +595,6 @@ private static function configureEndpointProperties(): void
 
 Aplica os valores de configuração do contexto `endpoint` encontrados no caminho da rota.
 
-
 <br>
 
 - **PARÂMETROS**:
@@ -559,7 +610,12 @@ Aplica os valores de configuração do contexto `endpoint` encontrados no caminh
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### resolveEndpoints()
 
@@ -618,7 +674,12 @@ Determina o método da *controller* que será executado.
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### getInvalidValues()
 
@@ -660,7 +721,12 @@ Determina os parâmetros do `endpoint`, definindo que a rota é inválida, caso 
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### resolveNamespace()
 
@@ -706,7 +772,12 @@ Resolve o *namespace* da *controller* e remove o termo `Index` do *namespace*, s
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### removePrefixOnce()
 
@@ -741,7 +812,12 @@ Remove uma string do começo de outra string. Ao contrário de um `ltrim()`, a s
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### setConfigIfExists()
 
@@ -778,7 +854,12 @@ Aplica o valor de uma configuração caso ela exista na rota do arquivo de confi
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### getUrlParts()
 
@@ -803,7 +884,13 @@ public static function getUrlParts(): array
 
 
 
+
+
 <br><br>________________
+
+
+
+
 
 ### getControllerName()
 
@@ -829,7 +916,12 @@ public static function getControllerName(): string
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### getControllerNamespace()
 
@@ -855,7 +947,12 @@ public static function getControllerNamespace(): string
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### getDynamicNodeValues()
 
@@ -881,7 +978,12 @@ public static function getDynamicNodeValues(): array
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### getDynamicNode()
 
@@ -909,7 +1011,12 @@ public static function getDynamicNode(string $key): string
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### getMethodName()
 
@@ -935,7 +1042,12 @@ public static function getMethodName(): string
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### isValidRoute()
 
@@ -961,7 +1073,12 @@ public static function isValidRoute(): bool
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### getParameterValues()
 
@@ -987,7 +1104,12 @@ public static function getParameterValues(): array
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### getParameter()
 
@@ -1015,7 +1137,12 @@ public static function getParameter(string $key): string
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### getRootDir()
 

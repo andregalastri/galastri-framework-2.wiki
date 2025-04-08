@@ -1,12 +1,24 @@
 ![Logo do Galastri Framework](https://user-images.githubusercontent.com/49572917/112453870-df5b8700-8d36-11eb-9c31-0c3a628e5178.png)
 
+
+
+
+
 # Inicialização
 
 - O framework é iniciado através do arquivo `index.php`, localizado na pasta `public`.
 
 - Toda requisição feita ao servidor será redirecionada ao `index.php`, conforme definido no arquivo `.htaccess`. Desta forma, conseguiremos tratar a requisição através do framework e não pelo Apache.
 
+
+
+
+
 <br><hr><br>
+
+
+
+
 
 ## Arquivo `index.php`
 
@@ -15,7 +27,6 @@ Localizado em `public/index.php`.
 - Arquivo chamado em todas as requisições recebidas pelo servidor para iniciar o bootstrap do framework.
 
 <br>
-
 
 #### EXPLICAÇÃO
 
@@ -26,7 +37,3 @@ Localizado em `public/index.php`.
   - Não se preocupe em desativar estes parâmetros em produção, pois a exibição destes erros é completamente configurável no framework, portanto, mantenha-os sempre ativos.
 
 - É, por fim, incorporado o arquivo de bootstrap que fará as primeiras configurações e a execução do framework em si.
-
-
-
-<br><hr><br>

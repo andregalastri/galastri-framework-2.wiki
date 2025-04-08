@@ -3,7 +3,6 @@
 • [Estrutura de pastas](/andregalastri/galastri-framework-2/wiki/Estrutura-de-pastas)<br>
 • [Inicialização](/andregalastri/galastri-framework-2/wiki/Inicializacao)<br>
 • [Bootstrap](/andregalastri/galastri-framework-2/wiki/Bootstrap)<br>
-• [Fluxo de dados](/andregalastri/galastri-framework-2/wiki/Visão-Geral-Fluxo-de-dados)<br>
 
 # 2. Rotas
 • [Visão Geral](/andregalastri/galastri-framework-2/wiki/Visão-Geral-Rotas)<br>
@@ -11,6 +10,13 @@
 &ensp;&ensp;• [Contexto *route*](/andregalastri/galastri-framework-2/wiki/Lista-de-Configurações-Route)<br>
 &ensp;&ensp;• [Contexto *node*](/andregalastri/galastri-framework-2/wiki/Lista-de-Configurações-Node)<br>
 &ensp;&ensp;• [Contexto *endpoint*](/andregalastri/galastri-framework-2/wiki/Lista-de-Configurações-Endpoint)<br>
+
+# 3. Fluxo de dados
+• [Visão geral](/andregalastri/galastri-framework-2/wiki/Visão-Geral-Fluxo-de-dados)<br>
+• Formato de saída<br>
+&ensp;&ensp;• [View](/andregalastri/galastri-framework-2/wiki/Formato-de-saída-View)<br>
+&ensp;&ensp;• [File](/andregalastri/galastri-framework-2/wiki/Formato-de-saída-File)<br>
+&ensp;&ensp;• [Json](/andregalastri/galastri-framework-2/wiki/Formato-de-saída-Json)<br>
 
 # 3. Classes
 • [Núcleo](/andregalastri/galastri-framework-2/wiki/Sobre-o-núcleo)<br>

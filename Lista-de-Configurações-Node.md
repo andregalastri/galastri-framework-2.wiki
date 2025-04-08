@@ -1,12 +1,24 @@
 ![Logo do Galastri Framework](https://user-images.githubusercontent.com/49572917/112453870-df5b8700-8d36-11eb-9c31-0c3a628e5178.png)
 
+
+
+
+
 # Lista de configurações
 
 O framework é configurado por meio do arquivo de configuração de rotas, permitindo que cada rota tenha definições próprias de forma flexível.
 
 As configurações são organizadas em três contextos: `route`, `node` e `endpoint`. Cada um deles possui um escopo específico e afeta diferentes aspectos do funcionamento das rotas.
 
+
+
+
+
 <br><hr><br>
+
+
+
+
 
 ## Contexto `node`
 
@@ -17,7 +29,12 @@ As configurações dentro desse contexto são válidas apenas para o `node` em q
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### `controller`
 

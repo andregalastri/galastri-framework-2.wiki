@@ -1,5 +1,9 @@
 ![Logo do Galastri Framework](https://user-images.githubusercontent.com/49572917/112453870-df5b8700-8d36-11eb-9c31-0c3a628e5178.png)
 
+
+
+
+
 # Classe `Message`
 
 Localizado em `galastri/language/Message.php`.
@@ -12,7 +16,13 @@ Localizado em `galastri/language/Message.php`.
 
 - As mensagens de erro podem conter flags `%s`, de forma a serem substituídas por valores. Isso permite reaproveitar mensagens de erro em diversos contextos.
 
+
+
+
+
 <br><hr><br>
+
+
 
 
 
@@ -20,7 +30,13 @@ Localizado em `galastri/language/Message.php`.
 
 Todas as constantes desta classe são apenas mensagens de erros do framework, não havendo a necessidade de descrevê-las aqui.
 
+
+
+
+
 <br><hr><br>
+
+
 
 
 
@@ -28,7 +44,13 @@ Todas as constantes desta classe são apenas mensagens de erros do framework, n�
 
 Esta classe não possui propriedades.
 
+
+
+
+
 <br><hr><br>
+
+
 
 
 
@@ -47,7 +69,12 @@ A classe **Message** é uma classe estática, portanto, seu método ***__constru
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### get()
 
@@ -78,8 +105,3 @@ Retorna a mensagem e seu código de erro.
 - **RETORNO**:
 
   Este método retorna um `array` contendo o texto da mensagem e seu código.
-
-
-
-
-<br><br>________________

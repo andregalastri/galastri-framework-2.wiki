@@ -1,5 +1,9 @@
 ![Logo do Galastri Framework](https://user-images.githubusercontent.com/49572917/112453870-df5b8700-8d36-11eb-9c31-0c3a628e5178.png)
 
+
+
+
+
 # Classe `VarDump`
 
 Localizado em `galastri/modules/VarDump.php`.
@@ -7,7 +11,12 @@ Localizado em `galastri/modules/VarDump.php`.
 - O módulo **VarDump** é uma classe estática que contém métodos que reformatam as informações impressas pela função *var_dump()* padrão do PHP, tornando a análise das informações mais clara e compressível.
 
 
+
+
+
 <br><hr><br>
+
+
 
 
 
@@ -72,7 +81,11 @@ Localizado em `galastri/modules/VarDump.php`.
 
 
 
+
+
 <br><hr><br>
+
+
 
 
 
@@ -90,7 +103,11 @@ private static int $backTraceLevel = 0;
 
 
 
+
+
 <br><hr><br>
+
+
 
 
 
@@ -109,7 +126,11 @@ A classe **VarDump** é uma classe estática, portanto, seu método ***__constru
 
 
 
+
 <br><br>________________
+
+
+
 
 
 ### print()
@@ -185,7 +206,11 @@ Imprime os dados retornados pela função *var_dump()*, aplicando cores e melhor
 
 
 
+
 <br><br>________________
+
+
+
 
 
 ### raw()
@@ -220,7 +245,12 @@ Imprime o *var_dump()* precedido por uma tag HTML `<pre>`, apenas para estrutura
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### getValues()
 
@@ -280,7 +310,12 @@ Captura os dados impressos pelo *var_dump()* e os armazena em um array.
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### addBacktraceLevel()
 
@@ -310,7 +345,12 @@ Adiciona +1 ao índice que será retornado do `debug_backtrace()` quando necess�
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### getBacktraceLevel()
 

@@ -1,5 +1,9 @@
 ![Logo do Galastri Framework](https://user-images.githubusercontent.com/49572917/112453870-df5b8700-8d36-11eb-9c31-0c3a628e5178.png)
 
+
+
+
+
 # Bootstrap
 
 - O bootstrap do framework inicializa o gerenciador de erros e o framework em si.
@@ -7,7 +11,12 @@
 
 
 
+
 <br><hr><br>
+
+
+
+
 
 ## Arquivo `bootstrap.php`
 
@@ -20,7 +29,6 @@ Localizado em `galastri/bootstrap/bootstrap.php`.
 #### EXPLICAÇÃO
 
 - Ativa o buffer de saída do PHP através da função ***ob_start()***. Com ela, tudo o que for, digamos, "impresso" pelo PHP não será mostrado ao usuário imediatamente, ou seja, ele é armazenado em um buffer temporário que pode ser manipulado antes de ser mostrado.
-
 
     - Isso é especialmente útil para o gerenciador de erros, pois permite que consigamos formatar mensagens de erros antes de exibí-las ao usuário.
 
@@ -47,7 +55,12 @@ Localizado em `galastri/bootstrap/bootstrap.php`.
 
 
 
+
 <br><hr><br>
+
+
+
+
 
 ## Arquivo `constants.php`
 
@@ -72,7 +85,12 @@ Localizado em `galastri/bootstrap/constants.php`.
 
 
 
+
 <br><hr><br>
+
+
+
+
 
 ## Arquivo `functions.php`
 

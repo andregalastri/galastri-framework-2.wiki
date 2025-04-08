@@ -1,12 +1,24 @@
 ![Logo do Galastri Framework](https://user-images.githubusercontent.com/49572917/112453870-df5b8700-8d36-11eb-9c31-0c3a628e5178.png)
 
+
+
+
+
 # Lista de configurações
 
 O framework é configurado por meio do arquivo de configuração de rotas, permitindo que cada rota tenha definições próprias de forma flexível.
 
 As configurações são organizadas em três contextos: `route`, `node` e `endpoint`. Cada um deles possui um escopo específico e afeta diferentes aspectos do funcionamento das rotas.
 
+
+
+
+
 <br><hr><br>
+
+
+
+
 
 ## Contexto `route`
 
@@ -18,7 +30,13 @@ As configurações do contexto `route` podem ser aplicadas tanto a `nodes` quant
 
 
 
+
+
 <br><br>________________
+
+
+
+
 
 ### `projectName`
 
@@ -52,7 +70,12 @@ return [
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### `title`
 
@@ -88,7 +111,12 @@ return [
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### `output`
 
@@ -105,7 +133,6 @@ Define o formato da saída de dados da rota, determinando como a resposta será 
 | `view` | Passa o `array` de saída do método `endpoint` para um template PHP e/ou um arquivo *view* correspondente, retornando um HTML ao usuário.|
 | `json` | Converte o `array` de saída do método `endpoint` para formado JSON e retorna ao usuário. |
 | `file` | Se houver um *controller*, o `array` de saída do método `endpoint` será utilizado para criar ou apontar para um arquivo.<br><br>Caso contrário, URL será interpretada como um caminho direto para acessar arquivos. |
-
 
 <br>
 
@@ -142,7 +169,12 @@ return [
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### `timezone`
 
@@ -176,7 +208,12 @@ return [
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### `offline`
 
@@ -223,7 +260,12 @@ return [
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### `offlineRedirectTo`
 
@@ -277,7 +319,12 @@ Neste exemplo, ao acessar qualquer página, a navegação segue normalmente, mas
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### `offlineMessage`
 
@@ -326,7 +373,12 @@ No exemplo acima, ao acessar qualquer outra página, o funcionamento estará nor
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### `authTag`
 
@@ -380,7 +432,12 @@ No exemplo acima, se um usuário tentar acessar `www.dominio.com/area-do-usuario
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### `authFailRedirectTo`
 
@@ -438,6 +495,10 @@ No exemplo acima, se o usuário acessar `www.dominio.com/area-do-usuario` ou `ww
 
 <br><br>________________
 
+
+
+
+
 ### `authFailMessage`
 
 - Tipo: `string`
@@ -488,6 +549,10 @@ No exemplo acima, se o usuário acessar `www.dominio.com/area-do-usuario` ou `ww
 
 <br><br>________________
 
+
+
+
+
 ### `notFoundRedirectTo`
 
 - Tipo: `string`
@@ -532,6 +597,10 @@ No exemplo acima, caso o usuário acesse `www.dominio.com/produtos` a rota será
 
 <br><br>________________
 
+
+
+
+
 ### `notFoundMessage`
 
 - Tipo: `string`
@@ -574,8 +643,11 @@ No exemplo acima, caso o usuário acesse `www.dominio.com/produtos` a rota será
 
 
 
-
 <br><br>________________
+
+
+
+
 
 ### `forceRedirectTo`
 
@@ -631,6 +703,10 @@ No exemplo acima:
 
 <br><br>________________
 
+
+
+
+
 ### `namespace`
 
 - Tipo: `string`
@@ -677,7 +753,12 @@ No exemplo acima, o *namespace* padrão para a rota `www.dominio.com/empresa` se
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### `browserCache`
 
@@ -686,7 +767,12 @@ A ver.
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### `templateFile`
 
@@ -739,6 +825,10 @@ No exemplo acima, todas as rotas utilizam o template localizado em `/app/templat
 
 <br><br>________________
 
+
+
+
+
 ### `viewFolder`
 
 - Tipo: `string`
@@ -781,14 +871,18 @@ return [
 ];
 
 ```
+
 No exemplo acima, os `nodes` e `endpoints` irão acessar as *views* no diretório padrão, com exceção da rota `www.dominio.com/empresa`, onde as *views* serão localizadas na pasta `/app/views-empresa`.
 
 
 
 
 
-
 <br><br>________________
+
+
+
+
 
 ### `fileFolder`
 
@@ -833,7 +927,12 @@ Se houver um arquivo chamado `logo.jpg` em `/app/images/public/logo.jpg`, a URL 
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### `isDownloadableFile`
 
@@ -876,7 +975,12 @@ No exemplo acima, ao acessar um arquivo na rota `/images`, o arquivo não será 
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### `allowedFileExtensions`
 
@@ -920,7 +1024,12 @@ No exemplo acima, ao acessar um arquivo na rota `/images`, o framework irá veri
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### `permissionFailMessage`
 
@@ -976,6 +1085,10 @@ No exemplo acima, se o usuário tentar deletar pedidos na rota `/area-do-usuario
 
 
 <br><br>________________
+
+
+
+
 
 ### `validateMimeType`
 

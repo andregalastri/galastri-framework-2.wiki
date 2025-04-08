@@ -1,5 +1,9 @@
 ![Logo do Galastri Framework](https://user-images.githubusercontent.com/49572917/112453870-df5b8700-8d36-11eb-9c31-0c3a628e5178.png)
 
+
+
+
+
 # Classe `ErrorHandler`
 
 Localizado em `galastri/core/ErrorHandler.php`.
@@ -10,7 +14,11 @@ Localizado em `galastri/core/ErrorHandler.php`.
 
 
 
+
+
 <br><hr><br>
+
+
 
 
 
@@ -28,7 +36,11 @@ const PATH_LOG = PROJECT_DIR.'/logs/ErrorHandler-%s.log';
 
 
 
+
+
 <br><hr><br>
+
+
 
 
 
@@ -42,11 +54,15 @@ private static string $outputType = 'view';
 
 | Nome | Descrição |
 | --- | --- |
-| `outputType` | Define qual o formato de saída em que a mensagem de erro será retornada . <br><br> Seus valores podem ser: <ul><li> *view*: mensagem no formato HTML (padrão) <li> *json*: mensagem em formato JSON <li> *file*: mensagem em formato de arquivo (mais especificamente uma imagem)</ul> |
+| `outputType` | Define qual o formato de saída em que a mensagem de erro será retornada . <br><br> Seus valores podem ser: *view*: mensagem no formato HTML (padrão). *json*: mensagem em formato JSON. *file*: mensagem em formato de arquivo (mais especificamente uma imagem). |
+
+
 
 
 
 <br><hr><br>
+
+
 
 
 
@@ -66,7 +82,11 @@ A classe **ErrorHandler** é uma classe estática, portanto, seu método ***__co
 
 
 
+
 <br><br>________________
+
+
+
 
 
 ### run()
@@ -101,7 +121,11 @@ Esta função só pode ser chamada uma vez, devendo ocorrer antes da inicializa�
 
 
 
+
 <br><br>________________
+
+
+
 
 
 ### setErrorHandler()
@@ -159,7 +183,12 @@ Define um comportamento personalizado para lidar com erros de runtime do PHP.
 
 
 
+
+
 <br><br>________________
+
+
+
 
 
 ### setExceptionHandler()
@@ -227,7 +256,13 @@ Define um comportamento personalizado para lidar com exceções que não forem c
 
 
 
+
+
 <br><br>________________
+
+
+
+
 
 ### registerShutdownFunction()
 ```php
@@ -281,7 +316,13 @@ Registra uma função que será chamada ao final da execução. Se houver um err
 
 
 
+
+
 <br><br>________________
+
+
+
+
 
 ### getErrorCode()
 
@@ -332,7 +373,12 @@ Retorna o erro em formato de string ao invés de número, fazendo-o ser melhor c
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### getMessage()
 
@@ -366,7 +412,12 @@ Isso é importante pois mensagens completas podem apresentar dados sensíveis qu
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### getLine()
 
@@ -397,7 +448,13 @@ Faz o mesmo que o método ***getMessage()***, mas para o número da linha onde o
 
 
 
+
+
 <br><br>________________
+
+
+
+
 
 ### getFile()
 
@@ -431,7 +488,14 @@ Faz o mesmo que o método ***getMessage()***, mas para o nome do arquivo (inclui
 
 
 
+
+
 <br><br>________________
+
+
+
+
+
 
 ### getTrace()
 
@@ -466,7 +530,13 @@ Faz o mesmo que o método ***getMessage()***, mas para o traço contendo a orige
 
 
 
+
+
 <br><br>________________
+
+
+
+
 
 ### printError()
 
@@ -542,7 +612,12 @@ Organiza e chama o método que irá imprimir a mensagem de erro de acordo com o 
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### printErrorJson()
 
@@ -575,7 +650,12 @@ Imprime o erro em formato JSON.
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### printErrorView()
 
@@ -614,7 +694,13 @@ Imprime o erro em formato HTML.
 
 
 
+
+
 <br><br>________________
+
+
+
+
 
 ### printErrorFile()
 
@@ -692,7 +778,14 @@ Imprime o erro em formato de arquivo, mais especificamente uma imagem contendo a
   Este método não retorna dados.
 
 
+
+
+
 <br><br>________________
+
+
+
+
 
 ### createLogFile()
 

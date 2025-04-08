@@ -1,5 +1,9 @@
 ![Logo do Galastri Framework](https://user-images.githubusercontent.com/49572917/112453870-df5b8700-8d36-11eb-9c31-0c3a628e5178.png)
 
+
+
+
+
 # Classe `Controller`
 
 Localizado em `galastri/modules/Controller.php`.
@@ -9,7 +13,12 @@ Localizado em `galastri/modules/Controller.php`.
 - A classe deve ser estendida pela classe *controller* associada à rota, disponibilizando ao usuário os dados da rota bem como ferramentas para auxiliar no processamento e retorno dos dados.
 
 
+
+
+
 <br><hr><br>
+
+
 
 
 
@@ -20,7 +29,12 @@ Esta classe não possui constantes.
 
 
 
+
 <br><hr><br>
+
+
+
+
 
 ## Propriedades
 
@@ -40,11 +54,15 @@ private array $fileContents = [];
 | **`$controllerMethodData`** |  `array` | Armazena os dados retornados pelo método da rota, associado ao `endpoint`.  |
 | **`$controllerHttpMethodData`** |  `array` | Armazena os dados retornados pelo método de requisição da rota (como GET, POST, etc.). Método executado apenas quando for definido nas configurações da rota.  |
 | **`$response`** |  `array` | Armazena a combinação dos dados de todos os métodos executados para serem repassados ao formato de saída.  |
-| **`$fileContents`** |  `array` | Armazena os dados do arquivo que será enviado para o formato de saída **File**. A array contém três valores:<table><tr><td>**`[0]`**<td width="250">O conteúdo do arquivo em formato binário ou texto.<tr><td>**`[1]`**<td>O nome do arquivo, incluindo sua extensão.<tr><td>**`[2]`**<td>O tipo MIME do arquivo (por exemplo `application/pdf`, `image/png`, etc.).</table>  |
+| **`$fileContents`** |  `array` | Armazena os dados do arquivo que será enviado para o formato de saída **File**. A array contém três valores: **`[0]`**: O conteúdo do arquivo em formato binário ou texto. **`[1]`**: O nome do arquivo, incluindo sua extensão. **`[2]`**: O tipo MIME do arquivo (por exemplo `application/pdf`, `image/png`, etc.). |
+
+
 
 
 
 <br><hr><br>
+
+
 
 
 
@@ -67,7 +85,6 @@ final public function __construct()
     }
 }
 ```
-
 
 <br>
 
@@ -99,8 +116,11 @@ Executa os métodos na ordem adequada quando a classe *controller* é instanciad
 
 
 
-
 <br><br>________________
+
+
+
+
 
 ### main()
 
@@ -108,12 +128,9 @@ Executa os métodos na ordem adequada quando a classe *controller* é instanciad
 abstract protected function main(): array;
 ```
 
-
 <br>
 
 Método abstrato que deve ser implementado na *controller* herdeira. Ele será executado quando a URL acessada não corresponder a nenhum `endpoint` específico nas configurações de rota.
-
-
 
 <br>
 
@@ -131,8 +148,11 @@ Método abstrato que deve ser implementado na *controller* herdeira. Ele será e
 
 
 
-
 <br><br>________________
+
+
+
+
 
 ### callControllerMethod()
 
@@ -144,7 +164,6 @@ private function callControllerMethod(): void
     $this->controllerMethodData = $this->$controllerMethodName();
 }
 ```
-
 
 <br>
 
@@ -166,8 +185,11 @@ Executa o método da rota e armazena os dados retornados.
 
 
 
-
 <br><br>________________
+
+
+
+
 
 ### callHttpMethod()
 
@@ -181,7 +203,6 @@ private function callHttpMethod(): void
     }
 }
 ```
-
 
 <br>
 
@@ -203,8 +224,11 @@ Executa o método de requisição HTTP da rota, quando estiver configurado, e ar
 
 
 
-
 <br><br>________________
+
+
+
+
 
 ### mergeReturns()
 
@@ -222,7 +246,6 @@ private function mergeReturns(): void
     );
 }
 ```
-
 
 <br>
 
@@ -244,8 +267,11 @@ Combina o resultado de todos os métodos executados em uma única array. Também
 
 
 
-
 <br><br>________________
+
+
+
+
 
 ### setProjectName()
 
@@ -255,7 +281,6 @@ final protected function setProjectName(string $value): void
     Config::set('projectName', $value);
 }
 ```
-
 
 <br>
 
@@ -279,8 +304,11 @@ Define o nome do projeto na configuração.
 
 
 
-
 <br><br>________________
+
+
+
+
 
 ### getProjectName()
 
@@ -307,8 +335,11 @@ final protected function getProjectName(): string
 
 
 
-
 <br><br>________________
+
+
+
+
 
 ### setTitle()
 
@@ -318,7 +349,6 @@ final protected function setTitle(string $value): void
     Config::set('title', $value);
 }
 ```
-
 
 <br>
 
@@ -342,8 +372,11 @@ Define o título da rota na configuração.
 
 
 
-
 <br><br>________________
+
+
+
+
 
 ### getTitle()
 
@@ -370,8 +403,11 @@ final protected function getTitle(): string
 
 
 
-
 <br><br>________________
+
+
+
+
 
 ### setOutput()
 
@@ -381,7 +417,6 @@ final protected function setOutput(string $value): void
     Config::set('output', $value);
 }
 ```
-
 
 <br>
 
@@ -405,8 +440,11 @@ Define o formato de saída na configuração.
 
 
 
-
 <br><br>________________
+
+
+
+
 
 ### getOutput()
 
@@ -433,8 +471,11 @@ final protected function getOutput(): string
 
 
 
-
 <br><br>________________
+
+
+
+
 
 ### setOutput()
 
@@ -444,7 +485,6 @@ final protected function setOutput(string $value): void
     Config::set('output', $value);
 }
 ```
-
 
 <br>
 
@@ -468,8 +508,11 @@ Define o formato de saída na configuração.
 
 
 
-
 <br><br>________________
+
+
+
+
 
 ### getOutput()
 
@@ -496,8 +539,11 @@ final protected function getOutput(): string
 
 
 
-
 <br><br>________________
+
+
+
+
 
 ### setTimezone()
 
@@ -507,7 +553,6 @@ final protected function setTimezone(string $value): void
     Config::set('timezone', $value);
 }
 ```
-
 
 <br>
 
@@ -526,9 +571,6 @@ Define o fuso horário (*timezone*).
 - **RETORNO**:
 
   Este método não retorna dados.
-
-
-
 
 
 
@@ -559,8 +601,11 @@ final protected function getTimezone(): string
 
 
 
-
 <br><br>________________
+
+
+
+
 
 ### setTemplateFile()
 
@@ -570,7 +615,6 @@ final protected function setTemplateFile(string $value): void
     Config::set('templateFile', $value);
 }
 ```
-
 
 <br>
 
@@ -594,8 +638,11 @@ Define o caminho do arquivo de template que será utilizado para retornar a *vie
 
 
 
-
 <br><br>________________
+
+
+
+
 
 ### getTemplateFile()
 
@@ -622,8 +669,11 @@ final protected function getTemplateFile(): string
 
 
 
-
 <br><br>________________
+
+
+
+
 
 ### setViewFolder()
 
@@ -633,7 +683,6 @@ final protected function setViewFolder(string $value): void
     Config::set('viewFolder', $value);
 }
 ```
-
 
 <br>
 
@@ -657,8 +706,11 @@ Define o diretório onde os arquivos de *view* (HTML) estão localizados.
 
 
 
-
 <br><br>________________
+
+
+
+
 
 ### getViewFolder()
 
@@ -685,8 +737,11 @@ final protected function getViewFolder(): string
 
 
 
-
 <br><br>________________
+
+
+
+
 
 ### setViewFolder()
 
@@ -696,7 +751,6 @@ final protected function setViewFolder(string $value): void
     Config::set('viewFolder', $value);
 }
 ```
-
 
 <br>
 
@@ -720,8 +774,11 @@ Define o diretório onde os arquivos de *view* (HTML) estão localizados.
 
 
 
-
 <br><br>________________
+
+
+
+
 
 ### getViewFolder()
 
@@ -748,8 +805,11 @@ final protected function getViewFolder(): string
 
 
 
-
 <br><br>________________
+
+
+
+
 
 ### setFileFolder()
 
@@ -759,7 +819,6 @@ final protected function setFileFolder(string $value): void
     Config::set('fileFolder', $value);
 }
 ```
-
 
 <br>
 
@@ -783,8 +842,11 @@ Define o diretório onde os arquivos diversos estão localizados para serem exib
 
 
 
-
 <br><br>________________
+
+
+
+
 
 ### getFileFolder()
 
@@ -811,8 +873,11 @@ final protected function getFileFolder(): string
 
 
 
-
 <br><br>________________
+
+
+
+
 
 ### setFileContents()
 
@@ -822,7 +887,6 @@ final protected function setFileContents(string $contents, string $fileName, str
     $this->fileContents = [$contents, $fileName, $mimeType];
 }
 ```
-
 
 <br>
 
@@ -848,8 +912,11 @@ Define a composição de um arquivo que será renderizado pelo formato de saída
 
 
 
-
 <br><br>________________
+
+
+
+
 
 ### getFileContents()
 
@@ -876,8 +943,11 @@ final public function getFileContents(): array
 
 
 
-
 <br><br>________________
+
+
+
+
 
 ### isDownloadableFile()
 
@@ -920,8 +990,11 @@ Define ou retorna se o arquivo será baixável ou não.
 
 
 
-
 <br><br>________________
+
+
+
+
 
 ### getResponse()
 
@@ -948,8 +1021,11 @@ final public function getResponse(): array
 
 
 
-
 <br><br>________________
+
+
+
+
 
 ### getParameterValues()
 
@@ -976,8 +1052,11 @@ final protected function getParameterValues(): array
 
 
 
-
 <br><br>________________
+
+
+
+
 
 ### getParameter()
 
@@ -1010,8 +1089,11 @@ final protected function getParameter(string $key): bool|null|string
 
 
 
-
 <br><br>________________
+
+
+
+
 
 ### getDynamicNodeValues()
 
@@ -1038,8 +1120,11 @@ final protected function getDynamicNodeValues(): array
 
 
 
-
 <br><br>________________
+
+
+
+
 
 ### getDynamicNode()
 

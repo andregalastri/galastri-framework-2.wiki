@@ -1,5 +1,9 @@
 ![Logo do Galastri Framework](https://user-images.githubusercontent.com/49572917/112453870-df5b8700-8d36-11eb-9c31-0c3a628e5178.png)
 
+
+
+
+
 # Classe `Exception`
 
 Localizado em `galastri/extensions/Exception.php`.
@@ -17,7 +21,12 @@ Localizado em `galastri/extensions/Exception.php`.
 
 
 
+
 <br><hr><br>
+
+
+
+
 
 ## Exemplos de uso
 
@@ -41,7 +50,15 @@ Localizado em `galastri/extensions/Exception.php`.
   ```
   Lança a exceção informando a mensagem e o código (obrigatório), sendo que as flags %s da mensagem serão substituídas pelos valores informados no parâmetro 3, seguido dos dados adicionais (opcionais).
 
----
+
+
+
+
+<br><hr><br>
+
+
+
+
 
 - Os dados adicionais podem ser acessados no `catch` desde que ele seja informado na chave `data`:
 
@@ -75,6 +92,10 @@ Localizado em `galastri/extensions/Exception.php`.
 
 <br><hr><br>
 
+
+
+
+
 ## Constantes
 
 Esta classe não possui constantes.
@@ -82,7 +103,10 @@ Esta classe não possui constantes.
 
 
 
+
 <br><hr><br>
+
+
 
 
 
@@ -101,7 +125,10 @@ protected array $data = [];
 
 
 
+
 <br><hr><br>
+
+
 
 
 
@@ -144,6 +171,9 @@ public function __construct()
 
 
 <br><br>________________
+
+
+
 
 
 ### __overload()
@@ -218,7 +248,11 @@ Este método simula o recurso de *method overloading*, que não é disponibiliza
 
 
 
+
 <br><br>________________
+
+
+
 
 
 ### processArrayWithFlags()
@@ -244,7 +278,7 @@ Serve para permitir que arrays contendo a mensagem e o código de erro sejam usa
 
   | Nome | Tipo | Descrição |
   | --- | --- | --- |
-  | **`$data`** | `array` | Array contendo obrigatoriamente:<table><tr><td>**`[0]`**<td width="250">A mensagem de erro. Deve, obrigatóriamente, conter flags de substitução (como **`%s`**).<tr><td>**`[1]`**<td>Código do erro.</table> |
+  | **`$data`** | `array` | Array contendo obrigatoriamente:**`[0]`**: A mensagem de erro. Deve, obrigatóriamente, conter flags de substitução (como **`%s`**). **`[1]`**: Código do erro. |
   | **`$printFArgs`** | `array` | Array contendo os valores que irão substituir as flags, na ordem em que elas aparecem. |
   | **`$additionalData`** | `array` `null` | Array contendo dados adicionais que poderão ser acessados no *catch*. |
 
@@ -257,7 +291,11 @@ Serve para permitir que arrays contendo a mensagem e o código de erro sejam usa
 
 
 
+
 <br><br>________________
+
+
+
 
 
 ### processSimpleArray()
@@ -283,7 +321,7 @@ Serve para permitir que arrays contendo a mensagem e o código de erro sejam usa
 
   | Nome | Tipo | Descrição |
   | --- | --- | --- |
-  | **`$data`** | `array` | Array contendo obrigatoriamente:<table><tr><td>**`[0]`**<td width="250">A mensagem de erro.<tr><td>**`[1]`**<td>O código do erro.</table> |
+  | **`$data`** | `array` | Array contendo obrigatoriamente: **`[0]`**: A mensagem de erro. **`[1]`**: O código do erro. |
   | **`$additionalData`** | `array` `null` | Array contendo dados adicionais que poderão ser acessados no *catch*. |
 
 <br>
@@ -295,7 +333,11 @@ Serve para permitir que arrays contendo a mensagem e o código de erro sejam usa
 
 
 
+
 <br><br>________________
+
+
+
 
 
 ### processStringWithFlags()
@@ -342,7 +384,11 @@ Este método armazena a mensagem substituindo as flags contidas na mensagem pelo
 
 
 
+
 <br><br>________________
+
+
+
 
 
 ### processSimpleString()
@@ -389,7 +435,11 @@ Este método armazena a mensagem, o código (quando fornecido) e os dados adicio
 
 
 
+
 <br><br>________________
+
+
+
 
 
 ### setMessage()
@@ -422,7 +472,11 @@ Armazena a mensagem de erro.
 
 
 
+
 <br><br>________________
+
+
+
 
 
 ### setCode()
@@ -459,7 +513,11 @@ Armazena o código de erro.
 
 
 
+
 <br><br>________________
+
+
+
 
 
 ### setAdditionalData()
@@ -490,7 +548,7 @@ Armazena dados adicionais que podem ser repassados para o *catch* do block *try/
 
   | Nome | Tipo | Descrição |
   | --- | --- | --- |
-  | **`$additionalData`** | `array` `null` | Array contendo opcionalmente:<table><tr><td>**`['data']`**<td width="250">Dados adicionais para repassar ao *catch*. Pode ser apenas uma `string` ou `array` para múltiplos dados.<tr><td>**`['line']`**<td>A linha onde o erro<tr><td>**`['file']`**<td>O caminho do arquivo onde ocorreu o erro.</table> |
+  | **`$additionalData`** | `array` `null` | Array contendo opcionalmente: **`['data']`**: Dados adicionais para repassar ao *catch*. Pode ser apenas uma `string` ou `array` para múltiplos dados. **`['line']`**: A linha onde o erro. **`['file']`**: O caminho do arquivo onde ocorreu o erro. |
 
 <br>
 
@@ -501,7 +559,11 @@ Armazena dados adicionais que podem ser repassados para o *catch* do block *try/
 
 
 
+
 <br><br>________________
+
+
+
 
 
 ### setLine()
@@ -534,7 +596,11 @@ Armazena o número da linha.
 
 
 
+
 <br><br>________________
+
+
+
 
 
 ### setFile()
@@ -567,7 +633,11 @@ Armazena o caminho do arquivo contendo o erro.
 
 
 
+
 <br><br>________________
+
+
+
 
 
 ### setData()
@@ -600,7 +670,11 @@ Armazena os dados adicionais repassados ao *catch*.
 
 
 
+
 <br><br>________________
+
+
+
 
 
 ### getData()

@@ -1,5 +1,9 @@
 ![Logo do Galastri Framework](https://user-images.githubusercontent.com/49572917/112453870-df5b8700-8d36-11eb-9c31-0c3a628e5178.png)
 
+
+
+
+
 # Rotas
 
 Uma rota nada mais é do que o caminho de uma URL. No framework, este caminho deve, via de regra, apontar para uma classe *controller* e definir qual método desta classe será executado.
@@ -13,6 +17,10 @@ Esse comportamento é configurado no arquivo de rotas, localizado em `app/config
 
 
 <br><hr><br>
+
+
+
+
 
 ## Partes de uma URL
 
@@ -81,7 +89,15 @@ O framework processa a URL da seguinte forma:
 
 Esse mecanismo permite um roteamento flexível e organizado, facilitando a estruturação das rotas dentro do framework.
 
-<br>
+
+
+
+
+<br><hr><br>
+
+
+
+
 
 ## Partes adicionais
 
@@ -134,7 +150,15 @@ O framework irá processar a URL da mesma forma do primeiro exemplo, mas com uma
 
     - A terceira parte da URL é `todos`. Dentro do `endpoint` `@listar`, está definida a configuração chamada `parameters`, cujo valor é `/exibicao`. O framework irá armazenar o valor `todos` dentro do parâmetro `exibicao`, que poderá ser usado dentro do método `listar`.
 
-<br>
+
+
+
+
+<br><hr><br>
+
+
+
+
 
 ## Parâmetros obrigatórios e opcionais
 
@@ -206,7 +230,12 @@ Já se `todos` for omitido, a rota será invalidada, pois `tipo` é um parâmetr
 
 
 
+
 <br><hr><br>
+
+
+
+
 
 ## `Nodes` dinâmicos
 
@@ -284,6 +313,10 @@ Esse mecanismo permite que a segunda parte da URL aceite valores variados, torna
 
 <br><hr><br>
 
+
+
+
+
 ## URLs sem `endpoint` definido
 
 Nem sempre as URLs irão declarar explicitamente um `endpoint`. Em alguns casos, a URL pode terminar em um `node`, sem especificar qual método da classe *controller* deve ser executado.
@@ -331,7 +364,15 @@ return [
 
 O framework processa a URL e identifica que `produtos` corresponde a um `node`. No entanto, como não há um `endpoint` especificado, o framework assume que o `endpoint` é `main` e prossegue com o processamento chamando o método **`main()`** da classe *controller* correspondente.
 
-<br>
+
+
+
+
+<br><hr><br>
+
+
+
+
 
 ## Parâmetros em URLs sem `endpoint` definido
 
@@ -382,7 +423,12 @@ Neste caso, `id` é armazenado no parâmetro `tipo`, e `123` no parâmetro `codi
 
 
 
+
 <br><hr><br>
+
+
+
+
 
 ## Organização dos *controllers*
 
@@ -422,6 +468,7 @@ return [
     ],
 ];
 ```
+
 <br>
 
 A classe correspondente estará em `app/controllers/Produtos.php` contendo o seguinte código:

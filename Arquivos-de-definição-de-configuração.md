@@ -1,8 +1,22 @@
+![Logo do Galastri Framework](https://user-images.githubusercontent.com/49572917/112453870-df5b8700-8d36-11eb-9c31-0c3a628e5178.png)
+
+
+
+
+
 # Arquivos de definição de configuração
 
 O framework precisa disponibilizar ao usuário diversas opções de configuração e por isso é necessário lidar com o problema de validar se tais configurações foram preenchidas corretamente. A solução para isso foi a criação de definições que especificam o funcionamento destas configurações.
 
+
+
+
+
 <br><hr><br>
+
+
+
+
 
 ## Localização dos arquivos de definição
 
@@ -15,7 +29,12 @@ Tais definições ficam armazenadas nos chamados **arquivos de definição de co
 
 
 
+
 <br><hr><br>
+
+
+
+
 
 ## Diretrizes para o arquivo de configuração.
 
@@ -56,7 +75,12 @@ Os arquivos de definição de configuração devem:
 
 
 
+
 <br><hr><br>
+
+
+
+
 
 ## Detalhamento das configurações
 

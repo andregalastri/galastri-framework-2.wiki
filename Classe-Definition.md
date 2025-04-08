@@ -1,5 +1,9 @@
 ![Logo do Galastri Framework](https://user-images.githubusercontent.com/49572917/112453870-df5b8700-8d36-11eb-9c31-0c3a628e5178.png)
 
+
+
+
+
 # Classe `Definition`
 
 Localizado em `galastri/core/config/Definition.php`.
@@ -15,7 +19,12 @@ Localizado em `galastri/core/config/Definition.php`.
 
 
 
+
 <br><hr><br>
+
+
+
+
 
 ## Exemplos de uso
 
@@ -32,7 +41,11 @@ Localizado em `galastri/core/config/Definition.php`.
 
 
 
+
+
 <br><hr><br>
+
+
 
 
 
@@ -50,7 +63,11 @@ private const ALLOWED_CONFIG_CONTEXT = ['debug', 'route', 'node', 'endpoint'];
 
 
 
+
+
 <br><hr><br>
+
+
 
 
 
@@ -85,7 +102,10 @@ private string $context;
 
 
 
+
 <br><hr><br>
+
+
 
 
 
@@ -102,7 +122,14 @@ private string $context;
   - **`setInvalidRegex()`**
   - **`setContext()`**
 
+
+
+
+
 <br><br>________________
+
+
+
 
 
 ### __construct()
@@ -144,7 +171,11 @@ Inicializa a classe já informando todos os dados necessários para armazenar as
 
 
 
+
 <br><br>________________
+
+
+
 
 
 ### setName()
@@ -188,7 +219,12 @@ Verifica se o nome da configuração é um nome válido e o armazena.
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### getName()
 
@@ -214,7 +250,11 @@ public function getName(): string
 
 
 
+
 <br><br>________________
+
+
+
 
 
 ### setValidTypes()
@@ -273,7 +313,12 @@ Define a tipagem do valor que a configuração pode armazenar.
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### getValidTypes()
 ```php
@@ -298,7 +343,12 @@ public function getValidTypes(): array
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### setInvalidTypes()
 
@@ -356,7 +406,12 @@ Define a tipagem do valor que a configuração não pode armazenar.
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### getInvalidTypes()
 
@@ -382,7 +437,12 @@ public function getInvalidTypes(): array
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### setValidValues()
 
@@ -426,7 +486,12 @@ Especifica os valores que a configuração pode armazenar.
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### getValidValues()
 
@@ -452,7 +517,12 @@ public function getValidValues(): array
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### setInvalidValues()
 
@@ -496,7 +566,12 @@ Especifica os valores que a configuração não pode armazenar.
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### getInvalidValues()
 
@@ -522,7 +597,12 @@ public function getInvalidValues(): array
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### setValidRegex()
 
@@ -566,7 +646,12 @@ Especifica uma expressão regular para validar a configuração.
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### getValidRegex()
 
@@ -592,7 +677,12 @@ public function getValidRegex(): string
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### setInvalidRegex()
 
@@ -636,7 +726,12 @@ Especifica uma expressão regular que invalida a configuração.
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### getInvalidRegex()
 
@@ -662,7 +757,12 @@ public function getInvalidRegex(): string
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### setContext()
 
@@ -718,7 +818,13 @@ Armazena o contexto da configuração.
 
 
 
+
 <br><br>________________
+
+
+
+
+
 
 ### getContext()
 
@@ -744,7 +850,12 @@ public function getContext(): string
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### setValue()
 
@@ -884,7 +995,12 @@ Armazena o valor da configuração garantindo que ela tenha sido validada.
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### getValue()
 
@@ -910,7 +1026,12 @@ public function getValue(): mixed
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### isOfType()
 

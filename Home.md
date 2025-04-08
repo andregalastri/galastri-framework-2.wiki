@@ -1,7 +1,14 @@
 ![Logo do Galastri Framework](https://user-images.githubusercontent.com/49572917/112453870-df5b8700-8d36-11eb-9c31-0c3a628e5178.png)
 
+
+
+
+
 # Galastri Framework
 [![Licença MIT](https://img.shields.io/badge/Licença-MIT-yellow.svg)](https://github.com/andregalastri/galastri-framework/blob/master/galastri/LICENSE) [![Static Badge](https://img.shields.io/badge/Documentação-Wiki-09f)](https://github.com/andregalastri/galastri-framework-2/wiki)
+
+
+
 
 
 ## Sobre
@@ -13,6 +20,9 @@ Atualmente o framework visa ser uma maneira mais simples de se iniciar em progra
 
 **Aviso**<br>
 Este é um projeto em desenvolvimento inicial. Isso significa que posso mudar drasticamente a forma como o framework funciona entre cada commit e sem qualquer aviso.
+
+
+
 
 
 ## Recursos

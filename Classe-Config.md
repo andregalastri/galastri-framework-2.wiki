@@ -1,5 +1,9 @@
 ![Logo do Galastri Framework](https://user-images.githubusercontent.com/49572917/112453870-df5b8700-8d36-11eb-9c31-0c3a628e5178.png)
 
+
+
+
+
 # Classe `Config`
 
 Localizado em `galastri/core/config/Config.php`.
@@ -10,7 +14,15 @@ Localizado em `galastri/core/config/Config.php`.
 
 - O usuário do framework pode criar suas próprias configurações para serem implementadas em seu projeto, desde que ele siga as diretrizes de criação de configurações.
 
+
+
+
+
 <br><hr><br>
+
+
+
+
 
 ## Exemplos de uso
 
@@ -26,7 +38,11 @@ Localizado em `galastri/core/config/Config.php`.
 
 
 
+
+
 <br><hr><br>
+
+
 
 
 
@@ -52,7 +68,11 @@ private const APP_CONFIG_FILE_DEBUG = PROJECT_DIR.'/app/config/debug.php';
 
 
 
+
+
 <br><hr><br>
+
+
 
 
 
@@ -70,7 +90,11 @@ private static array $parameters = [];
 
 
 
+
+
 <br><hr><br>
+
+
 
 
 
@@ -84,13 +108,16 @@ private function __construct() {}
 
 <br>
 
-
 A classe **Config** é uma classe estática, portanto, seu método ***__construct()*** é vazio e possui a visibilidade *private*.
 
 
 
 
+
 <br><br>________________
+
+
+
 
 
 ### run()
@@ -207,7 +234,12 @@ Verifica se as definições de configurações do framework estão conforme o es
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### create()
 
@@ -262,7 +294,12 @@ Cria um objeto que irá armazenar a configuração com base nas definições.
 
 
 
+
+
 <br><br>________________
+
+
+
 
 
 ### set()
@@ -297,7 +334,12 @@ Define o valor de uma configuração.
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### get()
 ```php
@@ -329,7 +371,7 @@ Retorna o valor de uma configuração.
 
   | Nome | Tipo | Descrição  |
   | --- | --- | --- |
-  | **`$parameters`** |  `array` | Armazena parâmetros variáveis, podendo ser:<table><tr><td>**`[0]`**<td width="250">Nome da configuração.<tr><td>**`[1]`**<td>Valor a ser retornado caso a configuração não exista</table>. |
+  | **`$parameters`** |  `array` | Armazena parâmetros variáveis, podendo ser: **`[0]`**: Nome da configuração. **`[1]`**: Valor a ser retornado caso a configuração não exista. |
 
 <br>
 
@@ -350,7 +392,12 @@ Retorna o valor de uma configuração.
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### list()
 
@@ -376,7 +423,12 @@ public static function list(): array
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### listValues()
 
@@ -408,7 +460,12 @@ public static function listValues(): array
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### checkPropertyExists()
 
@@ -447,7 +504,12 @@ Verifica se uma configuração existe. Caso não, lança uma exceção.
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### importConfig()
 

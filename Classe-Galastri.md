@@ -1,5 +1,9 @@
 ![Logo do Galastri Framework](https://user-images.githubusercontent.com/49572917/112453870-df5b8700-8d36-11eb-9c31-0c3a628e5178.png)
 
+
+
+
+
 # Classe `Galastri`
 
 Localizado em `galastri/core/Galastri.php`.
@@ -10,7 +14,11 @@ Localizado em `galastri/core/Galastri.php`.
 
 
 
+
+
 <br><hr><br>
+
+
 
 
 
@@ -30,7 +38,11 @@ private const OUTPUT_NAMESPACE = 'galastri\core\output';
 
 
 
+
+
 <br><hr><br>
+
+
 
 
 
@@ -62,7 +74,11 @@ private static ?object $controller = null;
 
 
 
+
+
 <br><hr><br>
+
+
 
 
 
@@ -76,13 +92,16 @@ private function __construct() {}
 
 <br>
 
-
 A classe **Galastri** é uma classe estática, portanto, seu método ***__construct()*** é vazio e possui a visibilidade *private*.
 
 
 
 
+
 <br><br>________________
+
+
+
 
 
 ### run()
@@ -147,7 +166,12 @@ Caso haja alguma inconsistência, o método pode redirecionar a execução ou ex
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### checkForceRedirectTo()
 
@@ -181,7 +205,11 @@ Verifica se a configuração `forceRedirectTo` está vazia. Caso não, a execuç
 
 
 
+
 <br><br>________________
+
+
+
 
 
 ### checkOffline()
@@ -232,7 +260,12 @@ Verifica se a aplicação está em modo offline. Caso a configuração `offline`
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### isValidRoute()
 ```php
@@ -265,6 +298,10 @@ Verifica se a rota é válida conforme as definições da classe **Router**. Cas
 
 
 <br><br>________________
+
+
+
+
 
 ### notFound()
 
@@ -314,7 +351,12 @@ Este método é chamado quando a execução precisa retornar um erro *404 - Not 
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### checkAuthentication()
 
@@ -375,7 +417,12 @@ Verifica se uma `authTag` foi definida. Caso sim, então é verificado se o usu�
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### setOutputClass()
 
@@ -414,7 +461,12 @@ Define o nome da classe referente ao formato de saída, concatenado ao *namespac
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### setControllerNamespace()
 
@@ -477,7 +529,12 @@ Este método define o *namespace* e a classe que será usada como *controller* d
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### setMethodName()
 
@@ -533,7 +590,12 @@ Este método define o nome do método da *controller* que será executado, com b
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### setHttpMethodName()
 
@@ -594,7 +656,12 @@ Este método define o nome do método da *controller* que será executado com ba
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### executeController()
 
@@ -624,7 +691,12 @@ Cria a instância da controller (que irá executar os métodos logo que for esta
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### controllerExists()
 
@@ -650,7 +722,12 @@ public static function controllerExists(): bool
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### methodExists()
 
@@ -676,7 +753,12 @@ public static function methodExists(): bool
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### httpMethodExists()
 
@@ -702,7 +784,12 @@ public static function httpMethodExists(): bool
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### getControllerResponse()
 
@@ -728,7 +815,12 @@ public static function getControllerResponse(): array
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### getControllerFileContents()
 
@@ -754,7 +846,12 @@ public static function getControllerFileContents(): array
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### executeOutput()
 
@@ -784,7 +881,12 @@ Executa o método principal do formato de saída.
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### getControllerNamespace()
 
@@ -810,7 +912,12 @@ public static function getControllerNamespace(): string
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### getControllerMethodName()
 
@@ -836,7 +943,12 @@ public static function getControllerMethodName(): string
 
 
 
+
 <br><br>________________
+
+
+
+
 
 ### getControllerHttpMethodName()
 

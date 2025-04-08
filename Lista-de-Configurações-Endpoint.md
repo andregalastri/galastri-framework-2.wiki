@@ -1,12 +1,24 @@
 ![Logo do Galastri Framework](https://user-images.githubusercontent.com/49572917/112453870-df5b8700-8d36-11eb-9c31-0c3a628e5178.png)
 
+
+
+
+
 # Lista de configurações
 
 O framework é configurado por meio do arquivo de configuração de rotas, permitindo que cada rota tenha definições próprias de forma flexível.
 
 As configurações são organizadas em três contextos: `route`, `node` e `endpoint`. Cada um deles possui um escopo específico e afeta diferentes aspectos do funcionamento das rotas.
 
+
+
+
+
 <br><hr><br>
+
+
+
+
 
 ## Contexto `endpoint`
 
@@ -17,6 +29,10 @@ Este contexto abrange configurações específicas aplicadas a um `endpoint` det
 
 
 <br><br>________________
+
+
+
+
 
 ### `method`
 
@@ -70,6 +86,10 @@ Assim, ao acessar a rota, o framework executará o método **`exibirProdutos()`*
 
 <br><br>________________
 
+
+
+
+
 ### `parameters`
 
 - Tipo: `string`
@@ -121,9 +141,6 @@ return [
 ];
 ```
 
-Dada a URL a seguir:<br>
-
-
 Na URL **`www.dominio.com/produtos/listar/todos/decrescente`**, `todos` e `decrescente` são parâmetros. O primeiro é armazenado em `tipo`, enquanto o segundo é armazenado em `ordem`.
 
 Se a URL não incluir `decrescente`, a rota continuará válida, pois `ordem` é um parâmetro opcional.
@@ -144,6 +161,10 @@ Já se `todos` for omitido, a rota será invalidada, pois `tipo` é um parâmetr
 
 
 <br><br>________________
+
+
+
+
 
 ### `httpMethod`
 
@@ -212,6 +233,10 @@ Isso é útil pois permite uma execução prévia antes do método da requisiç�
 
 
 <br><br>________________
+
+
+
+
 
 ### `viewFile`
 
