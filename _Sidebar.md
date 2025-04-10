@@ -10,6 +10,7 @@
 &ensp;&ensp;• [Contexto *route*](/andregalastri/galastri-framework-2/wiki/Lista-de-Configurações-Route)<br>
 &ensp;&ensp;• [Contexto *node*](/andregalastri/galastri-framework-2/wiki/Lista-de-Configurações-Node)<br>
 &ensp;&ensp;• [Contexto *endpoint*](/andregalastri/galastri-framework-2/wiki/Lista-de-Configurações-Endpoint)<br>
+&ensp;&ensp;• [Contexto *debug*](/andregalastri/galastri-framework-2/wiki/Lista-de-Configurações-Debug)<br>
 
 # 3. Fluxo de dados
 • [Visão geral](/andregalastri/galastri-framework-2/wiki/Visão-Geral-Fluxo-de-dados)<br>
@@ -18,7 +19,7 @@
 &ensp;&ensp;• [File](/andregalastri/galastri-framework-2/wiki/Formato-de-saída-File)<br>
 &ensp;&ensp;• [Json](/andregalastri/galastri-framework-2/wiki/Formato-de-saída-Json)<br>
 
-# 3. Classes
+# 4. Classes
 • [Núcleo](/andregalastri/galastri-framework-2/wiki/Sobre-o-núcleo)<br>
 &ensp;&ensp; • [*ErrorHandler*](/andregalastri/galastri-framework-2/wiki/Classe-ErrorHandler)<br>
 &ensp;&ensp; • [*Config*](/andregalastri/galastri-framework-2/wiki/Classe-Config)<br>

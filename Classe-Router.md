@@ -128,8 +128,6 @@ public static function run(): void
     self::configureNodeProperties();
     self::resolveEndpoints();
     self::resolveParameters();
-
-    // self::setUrlParts();
 }
 
 ```
@@ -412,6 +410,13 @@ Processa os dados do `node` encontrado e resolve as propriedades de configuraç�
 ```php
 private static function configureRouteProperties(): void
 {
+    self::setConfigIfExists('displayErrors', false);
+    self::setConfigIfExists('stopOnWarnings', true);
+    self::setConfigIfExists('useErrorHandler', true);
+    self::setConfigIfExists('showTrace', false);
+    self::setConfigIfExists('performanceAnalysis', false);
+    self::setConfigIfExists('createLogsOnError', true);
+
     self::setConfigIfExists('projectName');
     self::setConfigIfExists('title');
     self::setConfigIfExists('output');
@@ -827,6 +832,9 @@ private static function setConfigIfExists(string $configName): bool
     if (isset(self::$routeData[$configName])) {
         Config::set($configName, self::$routeData[$configName]);
         return true;
+    } elseif (isset(func_get_args()[1])) {
+        Config::set($configName, func_get_args()[1]);
+        return true;
     }
 
     return false;
@@ -844,12 +852,13 @@ Aplica o valor de uma configuração caso ela exista na rota do arquivo de confi
   | Nome | Tipo | Descrição  |
   | --- | --- | --- |
   | **`$configName`** | `string` | O nome da configuração. |
+  | **`func_get_args()[1]`** | `mixed` | Parâmetro oculto. Permite adicionar um valor padrão caso a configuração não exista. |
 
 <br>
 
 - **RETORNO**:
 
-  Retorna `true` caso a configuração exista ou `false` caso não.
+  Retorna `true` caso a configuração tenha sido definida ou `false` caso não.
 
 
 

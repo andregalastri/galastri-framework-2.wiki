@@ -377,7 +377,8 @@ Retorna o erro em formato de string ao invés de número, fazendo-o ser melhor c
 ```php 
 private static function getMessage(string $message): string
 {
-    return Config::get('displayErrors', true) ? $message : Message::get("ERROR_MESSAGE");
+    return Config::get('displayErrors', true) ? $message : Message::get("DEFAULT_ERROR_MESSAGE")[0];
+
 }
 ```
 

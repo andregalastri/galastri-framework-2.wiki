@@ -8,7 +8,7 @@
 
 O framework é configurado por meio do arquivo de configuração de rotas, permitindo que cada rota tenha definições próprias de forma flexível.
 
-As configurações são organizadas em três contextos: `route`, `node` e `endpoint`. Cada um deles possui um escopo específico e afeta diferentes aspectos do funcionamento das rotas.
+As configurações são organizadas em quatro contextos: `route`, `node` e `endpoint`, que controlam o roteamento e o processamento de requisições, e `debug`, voltado para configurações de depuração.
 
 
 
