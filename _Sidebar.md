@@ -26,6 +26,12 @@
 &ensp;&ensp;&ensp;&ensp;─ [Definição de configuração](/andregalastri/galastri-framework-2/wiki/Arquivos-de-definição-de-configuração)<br>
 &ensp;&ensp; • [*Router*](/andregalastri/galastri-framework-2/wiki/Classe-Router)<br>
 &ensp;&ensp; • [*Galastri*](/andregalastri/galastri-framework-2/wiki/Classe-Galastri)<br>
+&ensp;&ensp; • Formato de saída<br>
+&ensp;&ensp;&ensp;&ensp;─ [View](/andregalastri/galastri-framework-2/wiki/Classe-View)<br>
+&ensp;&ensp;&ensp;&ensp;─ [File](/andregalastri/galastri-framework-2/wiki/Classe-File)<br>
+&ensp;&ensp;&ensp;&ensp;─ [Json](/andregalastri/galastri-framework-2/wiki/Classe-Json)<br>
+&ensp;&ensp; • Template Engine<br>
+&ensp;&ensp;&ensp;&ensp;─ [PhpEngine](/andregalastri/galastri-framework-2/wiki/Classe-PhpEngine)<br>
 
 • [Extensões](/andregalastri/galastri-framework-2/wiki/Sobre-extensões)<br>
 &ensp;&ensp; • [*Exception*](/andregalastri/galastri-framework-2/wiki/Classe-Exception)<br>

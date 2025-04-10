@@ -46,15 +46,7 @@ const PATH_LOG = PROJECT_DIR.'/logs/ErrorHandler-%s.log';
 
 ## Propriedades
 
-```php
-private static string $outputType = 'view';
-```
-
-<br>
-
-| Nome | Descrição |
-| --- | --- |
-| `outputType` | Define qual o formato de saída em que a mensagem de erro será retornada . <br><br> Seus valores podem ser: *view*: mensagem no formato HTML (padrão). *json*: mensagem em formato JSON. *file*: mensagem em formato de arquivo (mais especificamente uma imagem). |
+Esta classe não possui propriedades.
 
 
 

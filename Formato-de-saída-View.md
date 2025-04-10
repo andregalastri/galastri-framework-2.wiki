@@ -32,7 +32,7 @@ A *view* é um formato de saída que exige um *controller*. Os dados acessados p
 
 
 
-## Confirmação dos arquivos
+## Composição dos arquivos
 
 ### Arquivo *view*
 
@@ -46,6 +46,8 @@ Dada a URL:<br>
 Com um *controller* `Produtos` e método `lista`, espera-se a *view* `lista.php` em `/app/views/Produtos/lista.php`.
 
 Este é o comportamento padrão, mas configurações de rota podem modificar esse comportamento.
+
+<br>
 
 ### Arquivo de *template* (Opcional)
 Um arquivo *template* pode ser usado como estrutura básica do *layout*, onde a *view* da rota é incluída.
