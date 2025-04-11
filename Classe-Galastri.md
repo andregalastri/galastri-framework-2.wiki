@@ -181,7 +181,7 @@ private static function checkForceRedirectTo(): void
     $forceRedirectTo = Config::get('forceRedirectTo');
 
     if ($forceRedirectTo !== '') {
-        // Redirect::to($forceRedirectTo);
+        Redirect::to($forceRedirectTo);
     }
 }
 ```
@@ -224,7 +224,7 @@ private static function checkOffline(): void
     if ($offline) {
 
         if ($offlineRedirectTo !== '') {
-            // Redirect::to($offlineRedirectTo);
+            Redirect::to($offlineRedirectTo);
         }
 
         throw new Exception(
@@ -313,8 +313,7 @@ public static function notFound(): void
     $notFoundMessage = Config::get('notFoundMessage');
 
     if ($notFoundRedirectTo !== '' and $output != 'json') {
-        exit(header('Location: '.$notFoundRedirectTo));
-        // Redirect::to($notFoundRedirectTo));
+        Redirect::to($notFoundRedirectTo));
     }
 
     header("HTTP/1.0 404 Not Found");
@@ -373,7 +372,7 @@ private static function checkAuthentication(): void
 
 
             if ($authFailRedirectTo !== '' and $output != 'json') {
-                // Redirect::to($authFailRedirectTo);
+                Redirect::to($authFailRedirectTo);
             }
 
             throw new Exception(

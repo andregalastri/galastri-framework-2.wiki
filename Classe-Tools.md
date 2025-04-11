@@ -726,3 +726,62 @@ Remove o(s) primeiro(s) elemento(s) do `array`. Se um valor para `$quantity` for
 - **RETORNO**:
 
   Retorna um novo `array` sem os elementos removidos.
+
+
+
+
+
+<br><br>________________
+
+
+
+
+
+### arrayAt()
+
+```php 
+public static function arrayAt(array &$array, int $index, bool $remove = false): mixed
+{
+    if ($index < 0) {
+        $index = count($array) + $index;
+    }
+
+    $keys = array_keys($array);
+
+    if (isset($keys[$index])) {
+        $key = $keys[$index];
+        $value = $array[$key];
+
+        if ($remove) {
+            unset($array[$key]);
+        }
+
+        return $value;
+    }
+
+    return null;
+}
+```
+
+<br>
+
+Retorna o valor contido em um índice de uma array, podendo, inclusive, receber índices negativos para retornar valores do último índice em direção ao primeiro.
+
+<br>
+
+- **PARÂMETROS**:
+
+  | Nome | Tipo | Descrição |
+  | --- | --- | --- |
+  | **`&$array`** | `array` | O array que contém o valor que será retornado. <br><br> **Note que este é parâmetro de referência**, ou seja, precisa vir de uma variável, não podendo ser uma array inline. Isso permite que a variável possa ser alterada pelo método. |
+  | **`$index`** | `int` | O índice que será buscado, podendo ser índices negativos. neste caso, a chave será buscada de trás pra frente. |
+  | **`$remove`** | `bool` | Define se o índice deverá ser removido após ter seu valor recuperado. |
+
+<br>
+
+- **RETORNO**:
+
+  Retorna valores mistos, podendo ser:
+
+  - `null`, caso o índice não exista
+  - De qualquer tipo, contendo o valor encontrado.
