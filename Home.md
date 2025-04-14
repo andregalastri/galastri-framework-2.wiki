@@ -30,7 +30,7 @@ Este é um projeto em desenvolvimento inicial. Isso significa que posso mudar dr
 - Controle de **roteamento de URL** fácil com múltiplos parâmetros e configurações;
 - Forma fácil de retornar dados apenas configurando qual *output* será usado (HTML, JSON ou Arquivo);
 - Classe **`Redirect`** para redirecionamentos simplificados
-- Classe **`Fetch`** que resolve os problemas de compatibilidade com as variáveis globais $_POST ou $_GET ao usar chamadas *Javascript Promise*;
+- Classe **`HttpData`** que resolve os problemas de compatibilidade com as variáveis globais $_POST ou $_GET ao usar chamadas *Javascript Promise*;
 - Classe **`Authentication`** para proteção de rotas;
 - Classe **`Permission`** para controle de permissões;
 - Poderosas classes de **tipo**, com múltiplos métodos para formatar, validar e armazenar dados;

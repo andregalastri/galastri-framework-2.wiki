@@ -36,7 +36,7 @@ Quando o servidor recebe a requisição, ela é direcionada para o arquivo `inde
 
 O próximo passo é processar a URL recebida, a fim de determinar a rota e organizar suas partes. A definição da rota e suas configurações determinam onde e como o processamento dos dados será realizado.
 
-- A URL é dividida em parâmetros e `nodes` dinâmicos. Dados recebidos via **POST** não são organizados aqui, já que existe o módulo `Fetch`, responsável por capturá-los e organizá-los.
+- A URL é dividida em parâmetros e `nodes` dinâmicos. Dados recebidos via **POST** não são organizados aqui, já que existe o módulo `HttpData`, responsável por capturá-los e organizá-los.
 
 
 O processo completo de configuração e organização das rotas é detalhado na seção de [Rotas](/andregalastri/galastri-framework-2/wiki/Visão-Geral-Rotas).

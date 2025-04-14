@@ -180,7 +180,7 @@ private static function checkForceRedirectTo(): void
 {
     $forceRedirectTo = Config::get('forceRedirectTo');
 
-    if ($forceRedirectTo !== '') {
+    if ($forceRedirectTo !== false && $forceRedirectTo !== '') {
         Redirect::to($forceRedirectTo);
     }
 }
@@ -271,7 +271,7 @@ Verifica se a aplicação está em modo offline. Caso a configuração `offline`
 ```php
 private static function isValidRoute(): void
 {
-    if (!Router::isValidRoute() and self::$output::requiresController()) {
+    if (!Router::isValidRoute() && self::$output::requiresController()) {
         self::notFound();
     }
 }
@@ -312,8 +312,8 @@ public static function notFound(): void
     $notFoundRedirectTo = Config::get('notFoundRedirectTo');
     $notFoundMessage = Config::get('notFoundMessage');
 
-    if ($notFoundRedirectTo !== '' and $output != 'json') {
-        Redirect::to($notFoundRedirectTo));
+    if ($notFoundRedirectTo !== '' && $output != 'json') {
+        Redirect::to($notFoundRedirectTo);
     }
 
     header("HTTP/1.0 404 Not Found");
@@ -360,23 +360,27 @@ Este método é chamado quando a execução precisa retornar um erro *404 - Not 
 ### checkAuthentication()
 
 ```php 
-private static function checkAuthentication(): void
+private static function setHttpMethodName(): void
 {
-    $authTag = Config::get('authTag');
-    $authFailRedirectTo = Config::get('authFailRedirectTo');
-    $authFailMessage = Config::get('authFailMessage');
-    $output = Config::get('output');
+    if (!self::controllerExists()) {
+        return;
+    }
 
-    if ($authTag !== '') {
-        if (/*Authentication::validate($authTag) === */false) {
+    $httpMethodList = Config::get('httpMethod');
+    $serverHttpMethod = mb_strtolower($_SERVER['REQUEST_METHOD']);
 
+    if (!empty($httpMethodList) && array_key_exists($serverHttpMethod, $httpMethodList)) {
 
-            if ($authFailRedirectTo !== '' and $output != 'json') {
-                Redirect::to($authFailRedirectTo);
-            }
+        self::$controllerHttpMethodName = $httpMethodList[$serverHttpMethod];
+        self::$controllerHttpMethodExists = true;
 
+        if(!method_exists(self::$controllerNamespace, self::$controllerHttpMethodName)) {
             throw new Exception(
-                $authFailMessage
+                Message::get("CONTROLLER_METHOD_NOT_FOUND"),
+                [
+                    self::$controllerNamespace,
+                    self::$controllerHttpMethodName.'()',
+                ]
             );
         }
     }

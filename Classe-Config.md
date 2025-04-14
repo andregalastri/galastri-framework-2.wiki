@@ -298,7 +298,7 @@ Cria um objeto que irá armazenar a configuração com base nas definições.
 ```php
 public static function set(string $name, mixed $value): void
 {
-    self::checkPropertyExists($name);
+    self::exists($name, true);
     self::$config[$name]->setValue($value);
 }
 ```
@@ -339,7 +339,7 @@ public static function get(...$parameters): mixed
     try {
         $name = $parameters[0];
 
-        self::checkPropertyExists($name);
+        self::exists($name, true);
         return self::$config[$name]->getValue();
 
     } catch (Exception $e) {
@@ -458,12 +458,16 @@ public static function listValues(): array
 
 
 
-### checkPropertyExists()
+### exists()
 
 ```php 
-private static function checkPropertyExists(string $name): void
+public static function exists(string $name, bool $throwException = false): bool
 {
-    if (!array_key_exists($name, self::list())) {
+    if (array_key_exists($name, self::list())) {
+        return true;
+    }
+
+    if ($throwException) {
         throw new Exception(
             Message::get("CONFIG_DOESNT_EXIST"),
             [
@@ -471,12 +475,14 @@ private static function checkPropertyExists(string $name): void
             ]
         );
     }
+
+    return false;
 }
 ```
 
 <br>
 
-Verifica se uma configuração existe. Caso não, lança uma exceção.
+Verifica se uma configuração existe, com a opção de retornar `false` ou lançar uma exceção caso não exista.
 
 <br>
 
@@ -484,13 +490,71 @@ Verifica se uma configuração existe. Caso não, lança uma exceção.
 
   | Nome | Tipo | Descrição  |
   | --- | --- | --- |
-  | **`$name`** |  `string` | O nome da configuração.  |
+  | **`$name`** |  `string` | O nome da configuração. |
+  | **`$throwException`** |  `bool` | Habilita ou desabilita o lançamento de uma exceção caso a configuração não exista. |
 
 <br>
 
 - **RETORNO**:
 
-  Este método não retorna dados.
+  Retorna `true` caso a configuração exista, ou `false` caso não.
+  
+  - Caso `$throwException` seja `true`, então não retorna `false`, apenas lança uma exceção.
+
+
+
+
+
+<br><br>________________
+
+
+
+
+
+### notExists()
+
+```php 
+public static function notExists(string $name, bool $throwException = false): bool
+{
+    if (!array_key_exists($name, self::list())) {
+        return true;
+    }
+
+    if ($throwException) {
+        throw new Exception(
+            Message::get("CONFIG_EXISTS"),
+            [
+                $name,
+            ]
+        );
+    }
+
+    return false;
+}
+```
+
+<br>
+
+Funciona de forma contrária ao método **`exists()`**.
+
+Verifica se uma configuração não existe, com a opção de retornar `false` ou lançar uma exceção caso exista.
+
+<br>
+
+- **PARÂMETROS**:
+
+  | Nome | Tipo | Descrição  |
+  | --- | --- | --- |
+  | **`$name`** |  `string` | O nome da configuração. |
+  | **`$throwException`** |  `bool` | Habilita ou desabilita o lançamento de uma exceção caso a configuração exista. |
+
+<br>
+
+- **RETORNO**:
+
+  Retorna `true` caso a configuração não exista, ou `false` caso sim.
+  
+  - Caso `$throwException` seja `true`, então não retorna `false`, apenas lança uma exceção.
 
 
 

@@ -383,7 +383,7 @@ Define o título da rota na configuração.
 ```php
 final protected function getTitle(): string
 {
-    return Config::get('projectName');
+    return Config::get('title');
 }
 ```
 
@@ -398,74 +398,6 @@ final protected function getTitle(): string
 - **RETORNO**:
 
   Retorna uma `string` contendo o título da rota.
-
-
-
-
-
-<br><br>________________
-
-
-
-
-
-### setOutput()
-
-```php
-final protected function setOutput(string $value): void
-{
-    Config::set('output', $value);
-}
-```
-
-<br>
-
-Define o formato de saída na configuração.
-
-<br>
-
-- **PARÂMETROS**:
-
-  | Nome | Tipo | Descrição  |
-  | --- | --- | --- |
-  | **`$value`** | `string` | O nome do formato de saída, podendo ser `view`, `json` ou `file`. |
-
-<br>
-
-- **RETORNO**:
-
-  Este método não retorna dados.
-
-
-
-
-
-<br><br>________________
-
-
-
-
-
-### getOutput()
-
-```php
-final protected function getOutput(): string
-{
-    return Config::get('output');
-}
-```
-
-<br>
-
-- **PARÂMETROS**:
-
-  Este método não possui parâmetros.
-
-<br>
-
-- **RETORNO**:
-
-  Retorna uma `string` contendo o nome do formato de saída.
 
 
 

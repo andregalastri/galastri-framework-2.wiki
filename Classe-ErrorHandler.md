@@ -378,7 +378,6 @@ Retorna o erro em formato de string ao invés de número, fazendo-o ser melhor c
 private static function getMessage(string $message): string
 {
     return Config::get('displayErrors', true) ? $message : Message::get("DEFAULT_ERROR_MESSAGE")[0];
-
 }
 ```
 
@@ -495,7 +494,7 @@ Faz o mesmo que o método ***getMessage()***, mas para o nome do arquivo (inclui
 ```php 
 private static function getTrace(array $trace): array
 {
-    if (Config::get('displayErrors', true) and Config::get('showTrace', false)) {
+    if (Config::get('displayErrors', true) && Config::get('showTrace', false)) {
         return $trace;
     }
 
@@ -568,7 +567,7 @@ private static function printError(int|string $code, string $message, string $fi
         self::createLogFile($code, $message, $file, $line, $trace, $currentDate, $currentTime);
     }
 
-    if (Config::get('stopOnWarnings', true) or (Config::get('stopOnWarnings', true) and !in_array($code, ['E_WARNING', 'E_CORE_WARNING', 'E_COMPILE_WARNING', 'E_USER_WARNING']))) {
+    if (Config::get('stopOnWarnings', true) || (Config::get('stopOnWarnings', true) && !in_array($code, ['E_WARNING', 'E_CORE_WARNING', 'E_COMPILE_WARNING', 'E_USER_WARNING']))) {
         exit;
     }
 }
