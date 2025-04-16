@@ -360,29 +360,21 @@ Este método é chamado quando a execução precisa retornar um erro *404 - Not 
 ### checkAuthentication()
 
 ```php 
-private static function setHttpMethodName(): void
+private static function checkAuthentication(): void
 {
-    if (!self::controllerExists()) {
-        return;
-    }
+    $authTag = Config::get('authTag');
+    $authFailRedirectTo = Config::get('authFailRedirectTo');
+    $authFailMessage = Config::get('authFailMessage');
+    $output = Config::get('output');
 
-    $httpMethodList = Config::get('httpMethod');
-    $serverHttpMethod = mb_strtolower($_SERVER['REQUEST_METHOD']);
-
-    if (!empty($httpMethodList) && array_key_exists($serverHttpMethod, $httpMethodList)) {
-
-        self::$controllerHttpMethodName = $httpMethodList[$serverHttpMethod];
-        self::$controllerHttpMethodExists = true;
-
-        if(!method_exists(self::$controllerNamespace, self::$controllerHttpMethodName)) {
-            throw new Exception(
-                Message::get("CONTROLLER_METHOD_NOT_FOUND"),
-                [
-                    self::$controllerNamespace,
-                    self::$controllerHttpMethodName.'()',
-                ]
-            );
+    if (!empty($authTag) && !Authentication::validate($authTag)) {
+        if ($authFailRedirectTo !== '' && $output != 'json') {
+            Redirect::to($authFailRedirectTo);
         }
+
+        throw new Exception(
+            $authFailMessage
+        );
     }
 }
 ```
