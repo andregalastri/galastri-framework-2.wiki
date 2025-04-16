@@ -21,16 +21,16 @@
 
 # 4. Classes
 • [Núcleo](/andregalastri/galastri-framework-2/wiki/Sobre-o-núcleo)<br>
-&ensp;&ensp; • [*ErrorHandler*](/andregalastri/galastri-framework-2/wiki/Classe-ErrorHandler)<br>
 &ensp;&ensp; • [*Config*](/andregalastri/galastri-framework-2/wiki/Classe-Config)<br>
 &ensp;&ensp; • [*Definition*](/andregalastri/galastri-framework-2/wiki/Classe-Definition)<br>
 &ensp;&ensp;&ensp;&ensp;─ [Definição de configuração](/andregalastri/galastri-framework-2/wiki/Arquivos-de-definição-de-configuração)<br>
-&ensp;&ensp; • [*Router*](/andregalastri/galastri-framework-2/wiki/Classe-Router)<br>
-&ensp;&ensp; • [*Galastri*](/andregalastri/galastri-framework-2/wiki/Classe-Galastri)<br>
+&ensp;&ensp; • [*ErrorHandler*](/andregalastri/galastri-framework-2/wiki/Classe-ErrorHandler)<br>
 &ensp;&ensp; • Formato de saída<br>
 &ensp;&ensp;&ensp;&ensp;─ [View](/andregalastri/galastri-framework-2/wiki/Classe-View)<br>
 &ensp;&ensp;&ensp;&ensp;─ [File](/andregalastri/galastri-framework-2/wiki/Classe-File)<br>
 &ensp;&ensp;&ensp;&ensp;─ [Json](/andregalastri/galastri-framework-2/wiki/Classe-Json)<br>
+&ensp;&ensp; • [*Galastri*](/andregalastri/galastri-framework-2/wiki/Classe-Galastri)<br>
+&ensp;&ensp; • [*Router*](/andregalastri/galastri-framework-2/wiki/Classe-Router)<br>
 &ensp;&ensp; • Template Engine<br>
 &ensp;&ensp;&ensp;&ensp;─ [PhpEngine](/andregalastri/galastri-framework-2/wiki/Classe-PhpEngine)<br>
 
@@ -38,9 +38,12 @@
 &ensp;&ensp; • [*Exception*](/andregalastri/galastri-framework-2/wiki/Classe-Exception)<br>
 
 • [Módulos](/andregalastri/galastri-framework-2/wiki/Sobre-módulos)<br>
-&ensp;&ensp; • [*VarDump*](/andregalastri/galastri-framework-2/wiki/Classe-VarDump)<br>
-&ensp;&ensp; • [*Tools*](/andregalastri/galastri-framework-2/wiki/Classe-Tools)<br>
+&ensp;&ensp; • [*Authentication*](/andregalastri/galastri-framework-2/wiki/Classe-Authentication)<br>
 &ensp;&ensp; • [*Controller*](/andregalastri/galastri-framework-2/wiki/Classe-Controller)<br>
+&ensp;&ensp; • [*HttpData*](/andregalastri/galastri-framework-2/wiki/Classe-HttpData)<br>
+&ensp;&ensp; • [*Redirect*](/andregalastri/galastri-framework-2/wiki/Classe-Redirect)<br>
+&ensp;&ensp; • [*Tools*](/andregalastri/galastri-framework-2/wiki/Classe-Tools)<br>
+&ensp;&ensp; • [*VarDump*](/andregalastri/galastri-framework-2/wiki/Classe-VarDump)<br>
 
 • Outros<br>
 &ensp;&ensp;• [*Message*](/andregalastri/galastri-framework-2/wiki/Classe-Message)<br>
