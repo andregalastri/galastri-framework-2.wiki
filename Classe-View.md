@@ -319,3 +319,15 @@ Define se o formato de saída requer ou não um *controller*. Isso é usado pela
 - **RETORNO**:
 
   Retorna sempre *true*.
+
+
+
+
+
+<br><br><br>
+
+
+
+
+
+![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)

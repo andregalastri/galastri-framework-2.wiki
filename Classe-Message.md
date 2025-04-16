@@ -105,3 +105,15 @@ Retorna a mensagem e seu código de erro.
 - **RETORNO**:
 
   Este método retorna um `array` contendo o texto da mensagem e seu código.
+
+
+
+
+
+<br><br><br>
+
+
+
+
+
+![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)

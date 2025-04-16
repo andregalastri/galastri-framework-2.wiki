@@ -37,3 +37,15 @@ Atualmente os módulos são:
 
 - **`VarDump.php`**<br>
   Classe que permite gerar um relatório mais legível do `var_dump()`.
+
+
+
+
+
+<br><br><br>
+
+
+
+
+
+![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)

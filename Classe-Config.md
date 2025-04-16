@@ -601,3 +601,15 @@ Importa os arquivos de configuração do app para definir as configurações con
 - **RETORNO**:
 
   Retorna um `array` contendo as configurações.
+
+
+
+
+
+<br><br><br>
+
+
+
+
+
+![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)

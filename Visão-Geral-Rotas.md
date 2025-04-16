@@ -562,3 +562,15 @@ class NossaEmpresa extends Controller
 ```
 
 Essa organização garante um roteamento intuitivo e eficiente dentro do framework.
+
+
+
+
+
+<br><br><br>
+
+
+
+
+
+![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)

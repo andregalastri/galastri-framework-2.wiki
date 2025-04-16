@@ -81,3 +81,15 @@ Motores de *templating* como **Twig** e **Latte** podem ser futuramente adiciona
 
 
 Esse é o fluxo básico de processamento de uma *view* no **Galastri Framework**.
+
+
+
+
+
+<br><br><br>
+
+
+
+
+
+![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)

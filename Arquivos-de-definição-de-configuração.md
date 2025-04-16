@@ -91,3 +91,15 @@ Os arquivos de definição de configuração devem:
 | **`configFile`** | `string` | Especifica o local onde a configuração será preenchida pelo usuário. Esta definição serve mais para poder informar ao usuário onde a configuração está em caso de mensagem de erro. |
 | **`configContext`** | `string` | Especifica o contexto da configuração. Existem 4 contextos possíveis:<br><br> **`route`**: A configuração funciona no contexto de rota, sendo aplicada a partir de um *node* e herdado pelos *nodes* subsequentes. <br> **`node`**: A configuração opera em contexto de rota, especificamente sobre um *node*, sem ser herdado pelos *nodes* subsequentes. <br> **`endpoint`**: A configuração opera sobre o contexto de rota, especificamente sobre um *endpoint*. <br>**`debug`**: Contexto especial que opera do mesmo modo que o contexto `route`, usado como parâmetro de depuração. |
 | **`execute`** | `string` | Especifica uma função que será executada dependendo de situações em que é necessário fazer um processamento de dados.<br><br>Para não especificar nenhuma função, basta informar `null`. |
+
+
+
+
+
+<br><br><br>
+
+
+
+
+
+![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)

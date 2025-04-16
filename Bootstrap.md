@@ -102,3 +102,15 @@ Localizado em `galastri/bootstrap/functions.php`.
 | Nome | Descrição |
 | --- | --- |
 | `vardump()` | É um *wrapper* para a chamada `\VarDump::print()`. |
+
+
+
+
+
+<br><br><br>
+
+
+
+
+
+![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)

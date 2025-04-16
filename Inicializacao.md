@@ -37,3 +37,15 @@ Localizado em `public/index.php`.
   - Não se preocupe em desativar estes parâmetros em produção, pois a exibição destes erros é completamente configurável no framework, portanto, mantenha-os sempre ativos.
 
 - É, por fim, incorporado o arquivo de bootstrap que fará as primeiras configurações e a execução do framework em si.
+
+
+
+
+
+<br><br><br>
+
+
+
+
+
+![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)

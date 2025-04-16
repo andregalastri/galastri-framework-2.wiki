@@ -825,3 +825,15 @@ Cria um arquivo `.log` contendo as informações do erro.
 - **RETORNO**:
 
   Este método não retorna dados.
+
+
+
+
+
+<br><br><br>
+
+
+
+
+
+![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)

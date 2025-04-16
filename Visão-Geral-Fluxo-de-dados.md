@@ -133,3 +133,15 @@ O fluxo é finalizado com a execução da classe responsável pelo formato de sa
 
 
 Esse é o fluxo básico dos dados através do **Galastri Framework**, desde o momento em que a requisição é recebida até o retorno da resposta final.
+
+
+
+
+
+<br><br><br>
+
+
+
+
+
+![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)

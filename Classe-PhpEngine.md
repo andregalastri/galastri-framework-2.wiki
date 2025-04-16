@@ -202,3 +202,15 @@ Inclui o arquivo **`.php`** informado. Caso informado o termo *"view"*, então i
 - **RETORNO**:
 
   Retorna **`true`**, quando o arquivo for incluído ou **`null`**, quando não.
+
+
+
+
+
+<br><br><br>
+
+
+
+
+
+![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)

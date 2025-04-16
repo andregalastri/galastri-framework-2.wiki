@@ -371,3 +371,15 @@ Reseta os dados da instância para o estado padrão.
 - **RETORNO**:
   
   Retorna o próprio objeto, permitindo o encadeamento de métodos.
+
+
+
+
+
+<br><br><br>
+
+
+
+
+
+![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)

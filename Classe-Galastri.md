@@ -965,3 +965,15 @@ public static function getControllerHttpMethodName(): string
 - **RETORNO**:
 
   Retorna uma `string` contendo o nome do método da requisição HTTP da *controller*.
+
+
+
+
+
+<br><br><br>
+
+
+
+
+
+![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)

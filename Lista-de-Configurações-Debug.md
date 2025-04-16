@@ -317,3 +317,15 @@ return [
 ```
 
 Supondo que a URL **`www.dominio.com/listar`** esteja com algum erro, o exemplo acima irá salvar um arquivo de log apenas para erros desta rota.
+
+
+
+
+
+<br><br><br>
+
+
+
+
+
+![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)

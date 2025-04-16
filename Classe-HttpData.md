@@ -262,3 +262,15 @@ Método interno que retorna os dados da requisição conforme o método HTTP uti
 - **RETORNO**:
 
   Retorna um `array` com os dados da requisição.
+
+
+
+
+
+<br><br><br>
+
+
+
+
+
+![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)

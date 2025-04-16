@@ -83,3 +83,15 @@ No exemplo acima, o *controller* padrão para a rota `www.dominio.com/empresa` s
 Porém, para a rota `www.dominio.com/empresa/contato`, o *controller* padrão permanece como sendo o mesmo nome da parte `/contato`, ou seja, **Contato**.
 
 Lembre-se de que a configuração `controller`, não altera o padrão do *namespace* das classes posteriores. Ele altera apenas o nome da classe *controller* (e consequentemente o nome do arquivo contendo a classe), mas as demais rotas permanecem conforme o padrão.
+
+
+
+
+
+<br><br><br>
+
+
+
+
+
+![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)

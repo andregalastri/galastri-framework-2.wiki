@@ -380,3 +380,15 @@ public static function getBacktraceLevel(bool $reset = KEEP_BACKTRACE_LEVEL): in
 - **RETORNO**:
 
   Retorna um `int` que é o índice que será retornado do `debug_backtrace()`.
+
+
+
+
+
+<br><br><br>
+
+
+
+
+
+![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)

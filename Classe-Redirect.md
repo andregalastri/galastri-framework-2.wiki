@@ -316,3 +316,15 @@ Limpa as extremidades da string que armazena a URL para onde a requisição ser�
 - **RETORNO**:
 
   Retorna uma `string` sem caracteres especiais e espaços nas extremidades.
+
+
+
+
+
+<br><br><br>
+
+
+
+
+
+![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)

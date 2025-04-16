@@ -77,3 +77,15 @@ Utiliza-se de uma variação da programação OOP chamada de programação orien
   - Cada arquivo deve conter apenas uma classe.
 
   - Importar usando `use` seguido do `namespace`e da `classe`. Minimizar ao máximo a importação usando `require` ou `include`.
+
+
+
+
+
+<br><br><br>
+
+
+
+
+
+![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)

@@ -53,3 +53,15 @@ Atualmente o núcleo é formado pelos seguintes arquivos:
 
 - **`config/Define.php`**<br>
   Classe que faz composição com a `Config`, definindo as configurações.
+
+
+
+
+
+<br><br><br>
+
+
+
+
+
+![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)

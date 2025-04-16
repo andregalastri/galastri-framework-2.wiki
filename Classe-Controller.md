@@ -1084,3 +1084,15 @@ final protected function getDynamicNode(string $key): bool|null|string
   - **Um valor `null`**: Quando o `node` dinâmico existe mas não possui valor.
   - **Uma `string`**: Quando o `node` dinâmico existe e possui um valor armazenado.
   - **Um valor `false`**: Quando o nome do `node` dinâmico não existe.
+
+
+
+
+
+<br><br><br>
+
+
+
+
+
+![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)

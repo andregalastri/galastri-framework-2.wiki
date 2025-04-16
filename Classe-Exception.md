@@ -703,3 +703,15 @@ Recupera os dados adicionais. Ao informar a chave do array, retorna apenas aquel
 - **RETORNO**:
 
   Pode retornar qualquer valor que estiver no `array`, quando se informa a chave, ou um `array`contendo todos os dados adicionais.
+
+
+
+
+
+<br><br><br>
+
+
+
+
+
+![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)

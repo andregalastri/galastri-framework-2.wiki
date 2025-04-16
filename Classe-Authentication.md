@@ -567,3 +567,15 @@ Caso a sessão não tenha dados mas o cookie ainda seja válido, recria a sessã
 - **RETORNO**:
 
   Retorna `true`, caso o cookie seja válido, ou `false`, caso não.
+
+
+
+
+
+<br><br><br>
+
+
+
+
+
+![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)

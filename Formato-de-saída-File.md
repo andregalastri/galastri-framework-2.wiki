@@ -105,3 +105,15 @@ Neste caso, antes do arquivo ser procurado, a rota passa por um *controller*. Is
 Quando o conteúdo do arquivo já vem definido do *controller* ele já passa diretamente para a etapa de finalização em que se define se o arquivo será do tipo baixável ou se seu conteúdo será enviado de volta ao *client*.
 
 Antes, porém, é necessário entender que há um fluxo de dados que ocorre caso o conteúdo não venha de um *controller*.
+
+
+
+
+
+<br><br><br>
+
+
+
+
+
+![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)

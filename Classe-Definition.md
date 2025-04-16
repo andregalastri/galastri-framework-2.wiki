@@ -1071,3 +1071,15 @@ Verifica se o valor condiz com o tipo esperado.
 - **RETORNO**:
 
   Este método retorna `true` caso o valor é de um tipo válido ou `false` caso seja inválido.
+
+
+
+
+
+<br><br><br>
+
+
+
+
+
+![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)

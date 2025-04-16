@@ -147,3 +147,15 @@ Basicamente, onde estará a **index** do site/app.
 ## Pasta `vendor`
 
 Criada e gerenciada pelo `composer`.
+
+
+
+
+
+<br><br><br>
+
+
+
+
+
+![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)

@@ -40,3 +40,15 @@ Atualmente as extensões são:
 
 - **`Exception.php`**<br>
   Classe altera o funcionamento da classe `Exception` padrão do PHP e implementa melhorias.
+
+
+
+
+
+<br><br><br>
+
+
+
+
+
+![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)

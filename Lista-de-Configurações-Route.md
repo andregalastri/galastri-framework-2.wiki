@@ -1130,3 +1130,15 @@ return [
 No exemplo acima, caso `validateMimeType` esteja ativado (`true`), o framework verificará se o tipo MIME do arquivo corresponde ao esperado para sua extensão.
 
 Por exemplo, se a configuração de tipos MIME especificar que um arquivo `.jpg` deve ter o tipo `image/jpg` ou `image/jpeg`, um arquivo `.exe` renomeado para `.jpg` será automaticamente bloqueado.
+
+
+
+
+
+<br><br><br>
+
+
+
+
+
+![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)

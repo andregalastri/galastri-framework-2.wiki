@@ -1175,3 +1175,15 @@ public static function getRootDir(): string
 - **RETORNO**:
 
   Retorna um `string` contendo o valor do parâmetro do `endpoint`.
+
+
+
+
+
+<br><br><br>
+
+
+
+
+
+![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)

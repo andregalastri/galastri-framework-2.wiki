@@ -34,3 +34,15 @@ Este é um projeto em desenvolvimento inicial. Isso significa que posso mudar dr
 - Classe **`Authentication`** para proteção de rotas;
 - Classe **`Permission`** para controle de permissões;
 - Poderosas classes de **tipo**, com múltiplos métodos para formatar, validar e armazenar dados;
+
+
+
+
+
+<br><br><br>
+
+
+
+
+
+![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)

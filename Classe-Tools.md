@@ -828,3 +828,15 @@ Transforma um `array` multidimensional e um `array` simples. Chaves de `arrays` 
 - **RETORNO**:
 
   Retorna uma `array` simples, com apenas uma dimensão.
+
+
+
+
+
+<br><br><br>
+
+
+
+
+
+![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)

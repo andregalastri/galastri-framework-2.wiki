@@ -281,3 +281,15 @@ return [
 No exemplo acima, o `endpoint` `vendas` utilizará o arquivo de visualização definido em *viewFile* (`/app/viewsCustoms/venda.php`).
 
 Caso `viewFile` não fosse definido, o framework buscaria a *view* no caminho padrão `/app/views/Index/vendas.php`.
+
+
+
+
+
+<br><br><br>
+
+
+
+
+
+![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)
