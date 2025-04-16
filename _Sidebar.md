@@ -41,6 +41,7 @@
 &ensp;&ensp; • [*Authentication*](/andregalastri/galastri-framework-2/wiki/Classe-Authentication)<br>
 &ensp;&ensp; • [*Controller*](/andregalastri/galastri-framework-2/wiki/Classe-Controller)<br>
 &ensp;&ensp; • [*HttpData*](/andregalastri/galastri-framework-2/wiki/Classe-HttpData)<br>
+&ensp;&ensp; • [*Permission*](/andregalastri/galastri-framework-2/wiki/Classe-Permission)<br>
 &ensp;&ensp; • [*Redirect*](/andregalastri/galastri-framework-2/wiki/Classe-Redirect)<br>
 &ensp;&ensp; • [*Tools*](/andregalastri/galastri-framework-2/wiki/Classe-Tools)<br>
 &ensp;&ensp; • [*VarDump*](/andregalastri/galastri-framework-2/wiki/Classe-VarDump)<br>

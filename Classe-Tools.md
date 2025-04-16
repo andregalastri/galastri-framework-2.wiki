@@ -785,3 +785,46 @@ Retorna o valor contido em um índice de uma array, podendo, inclusive, receber 
 
   - `null`, caso o índice não exista
   - De qualquer tipo, contendo o valor encontrado.
+
+
+
+
+
+<br><br>________________
+
+
+
+
+
+### arrayFlatten()
+
+```php 
+public static function arrayFlatten(array $list): array
+{
+    $result = [];
+
+    array_walk_recursive($list, function ($item) use (&$result) {
+        $result[] = $item;
+    });
+
+    return $result;
+}
+```
+
+<br>
+
+Transforma um `array` multidimensional e um `array` simples. Chaves de `arrays` associativos são perdidos neste processo. 
+
+<br>
+
+- **PARÂMETROS**:
+
+  | Nome | Tipo | Descrição |
+  | --- | --- | --- |
+  | **`$list`** | `array` | A array que será processada. |
+
+<br>
+
+- **RETORNO**:
+
+  Retorna uma `array` simples, com apenas uma dimensão.
