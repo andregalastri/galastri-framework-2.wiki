@@ -18,7 +18,7 @@ O framework inicialmente era uma forma de estudar a linguagem PHP. Ao longo do d
 
 Atualmente o framework visa ser uma maneira mais simples de se iniciar em programação PHP ao mesmo tempo que se mostra uma boa alternativa para projetos reais.
 
-**Aviso**<br>
+**Importante**<br>
 Este é um projeto em desenvolvimento inicial. Isso significa que posso mudar drasticamente a forma como o framework funciona entre cada commit e sem qualquer aviso.
 
 
