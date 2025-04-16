@@ -12,7 +12,7 @@
 
 
 ## Sobre
-Este é um simple microframework PHP 8 criado como um estudo de caso para desenvolver webapps e websites.
+Este é um simples microframework PHP 8 criado como um estudo de caso para desenvolver webapps e websites.
 
 O framework inicialmente era uma forma de estudar a linguagem PHP. Ao longo do desenvolvimento, o framework foi se mostrando viável para o desenvolvimento de sistemas web, APIs e sites em geral.
 
