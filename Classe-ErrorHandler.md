@@ -377,7 +377,7 @@ Retorna o erro em formato de string ao invés de número, fazendo-o ser melhor c
 ```php 
 private static function getMessage(string $message): string
 {
-    return Config::get('displayErrors', true) ? $message : Message::get("DEFAULT_ERROR_MESSAGE")[0];
+    return Config::get('displayErrors', true) || Validation::$displayError ? $message : Message::get("DEFAULT_ERROR_MESSAGE")[0];
 }
 ```
 
@@ -386,6 +386,8 @@ private static function getMessage(string $message): string
 Processa a mensagem de erro, tomando o cuidado de verificar, antes, se a configuração `displayErrors` foi definida para permitir ver a mensagem completa.
 
 Isso é importante pois mensagens completas podem apresentar dados sensíveis que não poderiam aparecer ao usuário final do site/app.
+
+As mensagens de erro da classe **Validação**, porém, são sempre exibidas.
 
 <br>
 

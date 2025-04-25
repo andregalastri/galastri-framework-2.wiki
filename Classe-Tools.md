@@ -23,18 +23,20 @@ Localizado em `galastri/modules/Tools.php`.
 ## Constantes
 
 ```php
-  const FLAG_REPLACER_REGEX = '/(?<!%)%s/m';
-  const FLAG_REPLACER_ESCAPE = '%%s';
-  const FLAG_REPLACER_REPLACE_TAG = '%s';
+const FLAG_REPLACER_REGEX_SEQUENTIAL = '/(?<!%)%s(?!\d)/';
+const FLAG_REPLACER_REGEX_POSITIONAL = '/(?<!%)%(\d+)/';
+const FLAG_REPLACER_ESCAPE = '%%';
+const FLAG_REPLACER_ESCAPE_REPLACE_TAG = '%';
 ```
 
 <br>
 
 | Nome | Descrição |
 | --- | --- |
-| `FLAG_REPLACER_REGEX` | Expressão regular usada pelo método flagReplace para substituir *flags* em strings. |
+| `FLAG_REPLACER_REGEX_SEQUENTIAL` | Expressão regular usada pelo método `flagReplace` para substituir flags `%s` em strings de maneira sequencial. |
+| `FLAG_REPLACER_REGEX_POSITIONAL` | Expressão regular usada pelo método `flagReplace` para substituir flags `%1`, `%2`, etc. em strings de maneira posicional. |
 | `FLAG_REPLACER_ESCAPE` | String para representar a *flag* quando é necessário expressá-la sem haver substituição. |
-| `FLAG_REPLACER_REPLACE_TAG` | O termo que será detectado como *flag*. |
+| `FLAG_REPLACER_ESCAPE_REPLACE_TAG` | O termo que será detectado como *flag*. |
 
 
 
@@ -371,29 +373,39 @@ Cria uma string a partir dos valores de um array, permitindo que se insira um se
 ```php 
 public static function flagReplace(string $message, array $args): string
 {
-    preg_match_all(self::FLAG_REPLACER_REGEX, $message, $match);
+    preg_match_all(self::FLAG_REPLACER_REGEX_SEQUENTIAL, $message, $matchSequential);
+    preg_match_all(self::FLAG_REPLACER_REGEX_POSITIONAL, $message, $matchPositional);
 
-    if (count($match[0]) > count($args)) {
+    if (count($matchSequential[0]) + count($matchPositional[0]) > count($args)) {
         throw new Exception(
             Message::get("TOOLS_NUM_OF_FLAGS_UNMATCH_STRING_FLAGS"),
             [
-                (string)substr_count($message, self::FLAG_REPLACER_REPLACE_TAG),
-                (string)count($args),
+                count($matchSequential[0]) + count($matchPositional[0]),
+                count($args),
             ],
         );
     }
 
-    foreach( $args as $arg ) {
-        $message = preg_replace(self::FLAG_REPLACER_REGEX, $arg, $message, 1);
+    foreach($matchPositional[0] as $key => $flag) {
+        $index = $matchPositional[1][$key] - 1;
+        
+        if (isset($args[$index])) {
+            $message = str_replace($flag, $args[$index], $message);
+            unset($args[$index]);
+        }
     }
 
-    return str_replace(self::FLAG_REPLACER_ESCAPE, self::FLAG_REPLACER_REPLACE_TAG, $message);
+    foreach($args as $arg) {
+        $message = preg_replace(self::FLAG_REPLACER_REGEX_SEQUENTIAL, $arg, $message, 1);
+    }
+
+    return str_replace(self::FLAG_REPLACER_ESCAPE, self::FLAG_REPLACER_ESCAPE_REPLACE_TAG, $message);
 }
 ```
 
 <br>
 
-Permite usar strings que contém flags `%s`, informando os valores que substituirão tais flags. Isso permite fazer o reaproveitamento de strings, principalmente mensagens informativas que são as mesmas, mas com valores variáveis.
+Permite usar strings que contém flags `%s` (substituição sequencial) ou `%1`, `%2`, etc (substituição posicional), informando os valores que substituirão tais flags. Isso permite fazer o reaproveitamento de strings, principalmente mensagens informativas que são as mesmas, mas com valores variáveis.
 
 <br>
 
@@ -401,7 +413,7 @@ Permite usar strings que contém flags `%s`, informando os valores que substitui
 
   | Nome | Tipo | Descrição |
   | --- | --- | --- |
-  | **`$message`** | `string` | A string contendo flags `%s`. |
+  | **`$message`** | `string` | A string contendo flags `%s` (substituição sequencial) ou `%1`, `%2`, etc (substituição posicional). |
   | **`$args`** | `array` | Os valores que substituirão as flags, na ordem em que elas aparecem. |
 
 <br>
@@ -415,7 +427,7 @@ Permite usar strings que contém flags `%s`, informando os valores que substitui
 - **EXEMPLO DE USO**
 
   ```php
-  $mensagemErro = 'O valor %s é inválido para o parâmetro '%s'.';
+  $mensagemErro = 'O valor %s é inválido para o parâmetro "%s".';
 
   echo Tools::flagReplace($mensagemErro, ['Valor A', 'teste'])
   echo Tools::flagReplace($mensagemErro, [150, 'idade'])

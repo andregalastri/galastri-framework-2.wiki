@@ -187,13 +187,13 @@ private function __overload(array $parameters): void
                 throw new Exception(Message::get("EXCEPTION_INVALID_ARRAY"));
             }
 
-            if (preg_match(Tools::FLAG_REPLACER_REGEX, $parameters[0][0])) {
+            if (preg_match(Tools::FLAG_REPLACER_REGEX_SEQUENTIAL, $parameters[0][0]) || preg_match(Tools::FLAG_REPLACER_REGEX_POSITIONAL, $parameters[0][0])) {
                 $this->processArrayWithFlags($parameters[0], $parameters[1] ?? [], $parameters[2] ?? null);
             } else {
                 $this->processSimpleArray($parameters[0], $parameters[1] ?? null);
             }
         } else {
-            if (preg_match(Tools::FLAG_REPLACER_REGEX, $parameters[0])) {
+            if (preg_match(Tools::FLAG_REPLACER_REGEX_SEQUENTIAL, $parameters[0][0]) || preg_match(Tools::FLAG_REPLACER_REGEX_POSITIONAL, $parameters[0][0])) {
                 $this->processStringWithFlags($parameters[0], $parameters[1] ?? [], $parameters[2] ?? null, $parameters[3] ?? null);
             } else {
                 $this->processSimpleString($parameters[0], $parameters[1] ?? null, $parameters[2] ?? null);
@@ -239,7 +239,7 @@ Este método simula o recurso de *method overloading*, que não é disponibiliza
 
     - Caso sim, então será obrigatório que o array do índice [0] possua duas chaves. O motivo é que neste caso a primeira chave deverá conter a mensagem de erro e a segunda chave terá o código do erro.
 
-      - Por fim, é verificado se a mensagem possui flags (como `%s`, por exemplo), o que significa que se trata de uma mensagem que irá usar alguma função de substituição, como *printf()*.
+      - Por fim, é verificado se a mensagem possui flags `%s` (para substituição sequencial) ou `%1`, `%2`, etc (para substituição por posição), que permitem substituir um trecho na mensagem por valores repassados.
 
       - Isso definirá se a exceção será processada pelo método **`processArrayWithFlags()`** (quando há flags) ou **`processSimpleArray()`** (quando não há flags).
 
