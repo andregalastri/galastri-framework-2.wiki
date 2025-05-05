@@ -301,7 +301,7 @@ private static function cleanLocation(string $string): string
 
 <br>
 
-Limpa as extremidades da string que armazena a URL para onde a requisição será redirecionada, removendo espaços e caracteres especiais que podem atrapalhar o processo de redirecionamento.
+Limpa as extremidades da  *`string`*  que armazena a URL para onde a requisição será redirecionada, removendo espaços e caracteres especiais que podem atrapalhar o processo de redirecionamento.
 
 <br>
 

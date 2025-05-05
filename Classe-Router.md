@@ -798,7 +798,7 @@ private static function removePrefixOnce(string $string, string $prefix): string
 }
 ```
 
-Remove uma string do começo de outra string. Ao contrário de um `ltrim()`, a substring é removida apenas uma vez.
+Remove uma  *`string`*  do começo de outra string. Ao contrário de um `ltrim()`, a substring é removida apenas uma vez.
 
 <br>
 
@@ -806,14 +806,14 @@ Remove uma string do começo de outra string. Ao contrário de um `ltrim()`, a s
 
   | Nome | Tipo | Descrição  |
   | --- | --- | --- |
-  | **`$string`** | `string` | A string que será processada. |
-  | **`$prefix`** | `string` | A string que será removida do começo da `$string`. |
+  | **`$string`** | `string` | A  *`string`*  que será processada. |
+  | **`$prefix`** | `string` | A  *`string`*  que será removida do começo da `$string`. |
 
 <br>
 
 - **RETORNO**:
 
-  Retorna uma `string` sem o prefixo que estava no começo da string informada.
+  Retorna uma `string` sem o prefixo que estava no começo da  *`string`*  informada.
 
 
 

@@ -343,7 +343,7 @@ private static function getErrorCode(bool|int $errorLevel, mixed $default = fals
 
 <br>
 
-Retorna o erro em formato de string ao invés de número, fazendo-o ser melhor compreendido ao ser exibido. Por padrão, ele retornará `false` caso não coincida com nenhum dos códigos de erros esperados.
+Retorna o erro em formato de  *`string`*  ao invés de número, fazendo-o ser melhor compreendido ao ser exibido. Por padrão, ele retornará `false` caso não coincida com nenhum dos códigos de erros esperados.
 
 <br>
 

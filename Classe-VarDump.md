@@ -71,8 +71,8 @@ Localizado em `galastri/modules/VarDump.php`.
 | `OBJECT_HTML` | Formatação HTML dos dados do tipo object. |
 | `OBJECT_REGEX` | Expressão regular que identifica os dados do tipo object. |
 | `STRING_HTML` | Formatação HTML dos dados do tipo string. |
-| `STRING_REGEX_1` | Expressão regular que identifica os dados do tipo string que estejam fora de arrays ou objetos. |
-| `STRING_REGEX_2` | Expressão regular que identifica os dados do tipo string que estejam dentro de arrays ou objetos. |
+| `STRING_REGEX_1` | Expressão regular que identifica os dados do tipo  *`string`*  que estejam fora de arrays ou objetos. |
+| `STRING_REGEX_2` | Expressão regular que identifica os dados do tipo  *`string`*  que estejam dentro de arrays ou objetos. |
 | `TRUE_HTML` | Formatação HTML do dado booleano true. |
 | `TRUE_REGEX` | Expressão regular que identifica os dados booleanos true. |
 | `VISIBILITY_HTML` | Formatação HTML do trecho que contém as informações sobre a visibilidade das propriedades de um objeto, ou seja, se ele é private, protected ou public. |

@@ -35,7 +35,7 @@ const FLAG_REPLACER_ESCAPE_REPLACE_TAG = '%';
 | --- | --- |
 | `FLAG_REPLACER_REGEX_SEQUENTIAL` | Expressão regular usada pelo método `flagReplace` para substituir flags `%s` em strings de maneira sequencial. |
 | `FLAG_REPLACER_REGEX_POSITIONAL` | Expressão regular usada pelo método `flagReplace` para substituir flags `%1`, `%2`, etc. em strings de maneira posicional. |
-| `FLAG_REPLACER_ESCAPE` | String para representar a *flag* quando é necessário expressá-la sem haver substituição. |
+| `FLAG_REPLACER_ESCAPE` |  *`string`*  para representar a *flag* quando é necessário expressá-la sem haver substituição. |
 | `FLAG_REPLACER_ESCAPE_REPLACE_TAG` | O termo que será detectado como *flag*. |
 
 
@@ -302,7 +302,7 @@ public static function readableImplode(string $separator, string $lastSeparator,
 
 <br>
 
-Cria uma string a partir dos valores de um array, permitindo que se insira um separador adicional para o último item do array.
+Cria uma  *`string`*  a partir dos valores de um array, permitindo que se insira um separador adicional para o último item do array.
 
 <br>
 
@@ -413,7 +413,7 @@ Permite usar strings que contém flags `%s` (substituição sequencial) ou `%1`,
 
   | Nome | Tipo | Descrição |
   | --- | --- | --- |
-  | **`$message`** | `string` | A string contendo flags `%s` (substituição sequencial) ou `%1`, `%2`, etc (substituição posicional). |
+  | **`$message`** | `string` | A  *`string`*  contendo flags `%s` (substituição sequencial) ou `%1`, `%2`, etc (substituição posicional). |
   | **`$args`** | `array` | Os valores que substituirão as flags, na ordem em que elas aparecem. |
 
 <br>
@@ -439,7 +439,7 @@ Permite usar strings que contém flags `%s` (substituição sequencial) ou `%1`,
 
   <br>
 
-  Perceba que a string foi reaproveitada para ambas mensagens pois as flags `%s` foram substituídas pelos valores informados.
+  Perceba que a  *`string`*  foi reaproveitada para ambas mensagens pois as flags `%s` foram substituídas pelos valores informados.
 
 
 
@@ -515,7 +515,7 @@ public static function toCamelCase(string $string): string
 
 <br>
 
-Converte uma string para camelCase.
+Converte uma  *`string`*  para camelCase.
 
 <br>
 
@@ -523,7 +523,7 @@ Converte uma string para camelCase.
 
   | Nome | Tipo | Descrição |
   | --- | --- | --- |
-  | **`$string`** | `string` | A string que será convertida. |
+  | **`$string`** | `string` | A  *`string`*  que será convertida. |
 
 <br>
 
@@ -573,7 +573,7 @@ public static function toPascalCase(string $string): string
 
 <br>
 
-Converte uma string para PascalCase.
+Converte uma  *`string`*  para PascalCase.
 
 <br>
 
@@ -581,7 +581,7 @@ Converte uma string para PascalCase.
 
   | Nome | Tipo | Descrição |
   | --- | --- | --- |
-  | **`$string`** | `string` | A string que será convertida. |
+  | **`$string`** | `string` | A  *`string`*  que será convertida. |
 
 <br>
 
