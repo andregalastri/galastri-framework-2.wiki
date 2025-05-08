@@ -214,7 +214,7 @@ Abre um arquivo e insere dados nele. Caso o arquivo não exista, então ele é c
 ### typeOf()
 
 ```php 
-public static function typeOf(mixed $value): string
+public static function typeOf(mixed $value, bool $getClassForObjects = false): string
 {
     $types = [
         'boolean' => 'bool',
@@ -230,7 +230,7 @@ public static function typeOf(mixed $value): string
 
     $type = gettype($value);
 
-    if ($type === 'object') {
+    if ($getClassForObjects && $type === 'object') {
         return get_class($value);
     }
 

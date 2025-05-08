@@ -210,3 +210,15 @@ Método interno que abstrai o lançamento de exceções.
     - Desta forma, a mensagem de erro definida pelo usuário é mostrada.
 
     - Esta sobreposição, porém, só tem efeito sobre a mensagem, as demais informações regidas pela configuração de rota `displayError` não são sobrepostas.
+
+
+
+
+
+<br><br><br>
+
+
+
+
+
+![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)

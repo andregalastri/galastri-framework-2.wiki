@@ -23,7 +23,7 @@ Localizado em `galastri/modules/validation/NumericValidation.php`.
 ## Traits
 
 ```php
-use traits\ValidationCore;
+use traits\CoreValidation;
 use traits\EmptyValidation;
 use traits\ListValidation;
 ```
@@ -32,7 +32,7 @@ use traits\ListValidation;
 
 | Nome | Descrição |
 | --- | --- |
-| **`$ValidationCore`** | Importa os métodos básicos para o funcionamento da classe de validação. |
+| **`$CoreValidation`** | Importa os métodos básicos para o funcionamento da classe de validação. |
 | **`$EmptyValidation`** | Contém os métodos que validam se o valor é vazio. |
 | **`$ListValidation`** | Contém os métodos que validam se o valor faz parte de uma lista de valores possíveis. |
 
@@ -412,3 +412,15 @@ Testa se o número é menor do que zero. Caso seja, então uma exceção é lan�
     | Flag por posição | Descrição |
     | --- | --- |
     | `%1` | O valor testado. |
+
+
+
+
+
+<br><br><br>
+
+
+
+
+
+![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)

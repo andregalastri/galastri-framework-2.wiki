@@ -23,8 +23,8 @@ Localizado em `galastri/modules/validation/DateTimeValidation.php`.
 ## Traits
 
 ```php
-use traits\ValidationCore {
-    traits\ValidationCore::validate as private parentValidate;
+use traits\CoreValidation {
+    traits\CoreValidation::validate as private parentValidate;
 }
 use traits\EmptyValidation;
 use traits\ListValidation;
@@ -34,7 +34,7 @@ use traits\ListValidation;
 
 | Nome | Descrição |
 | --- | --- |
-| **`$ValidationCore`** | Importa os métodos básicos para o funcionamento da classe de validação.<br><br> O método *validate()* da trait **ValidationCore** precisa ser modificado, por isso, ele é renomeado para *parentValidate()* e um novo método *validate()* é criado para ser chamado em seu lugar. |
+| **`$CoreValidation`** | Importa os métodos básicos para o funcionamento da classe de validação.<br><br> O método *validate()* da trait **CoreValidation** precisa ser modificado, por isso, ele é renomeado para *parentValidate()* e um novo método *validate()* é criado para ser chamado em seu lugar. |
 | **`$EmptyValidation`** | Contém os métodos que validam se o valor é vazio. |
 | **`$ListValidation`** | Contém os métodos que validam se o valor faz parte de uma lista de valores possíveis. |
 
@@ -367,7 +367,7 @@ public function validate(DateTime|string $value, string $format = 'Y-m-d H:i:s')
 
 <br>
 
-Sobreposição ao método *validate()* da trait **ValidationCore** que permite informar o formato da data/hora. Porteriormente chama o método *validate()* original através do nome *parentValidate()*.
+Sobreposição ao método *validate()* da trait **CoreValidation** que permite informar o formato da data/hora. Porteriormente chama o método *validate()* original através do nome *parentValidate()*.
 
 <br>
 
@@ -383,3 +383,15 @@ Sobreposição ao método *validate()* da trait **ValidationCore** que permite i
 - **RETORNO**:
 
   Este método não retorna dados.
+
+
+
+
+
+<br><br><br>
+
+
+
+
+
+![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)

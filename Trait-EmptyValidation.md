@@ -123,3 +123,15 @@ Testa se o valor é estritamente `null`, uma *`string`* estritamente vazia ou um
 - **FLAGS DO withMessage()**:
 
   - Nenhum valor é repassado para ser capturado por flags `%`
+
+
+
+
+
+<br><br><br>
+
+
+
+
+
+![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)

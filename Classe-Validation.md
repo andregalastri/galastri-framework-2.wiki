@@ -183,3 +183,15 @@ Cria uma instância da classe **DateTimeValidation**, usada para validar data/ho
 - **RETORNO**:
 
   Retorna um objeto da classe **DateTimeValidation**.
+
+
+
+
+
+<br><br><br>
+
+
+
+
+
+![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)

@@ -23,7 +23,7 @@ Localizado em `galastri/modules/validation/StringValidation.php`.
 ## Traits
 
 ```php
-use traits\ValidationCore;
+use traits\CoreValidation;
 use traits\EmptyValidation;
 use traits\ListValidation;
 ```
@@ -32,7 +32,7 @@ use traits\ListValidation;
 
 | Nome | Descrição |
 | --- | --- |
-| **`$ValidationCore`** | Importa os métodos básicos para o funcionamento da classe de validação. |
+| **`$CoreValidation`** | Importa os métodos básicos para o funcionamento da classe de validação. |
 | **`$EmptyValidation`** | Contém os métodos que validam se o valor é vazio. |
 | **`$ListValidation`** | Contém os métodos que validam se o valor faz parte de uma lista de valores possíveis. |
 
@@ -1249,3 +1249,15 @@ Método interno responsável por centralizar o teste de caracteres maiúsculos e
   - Aplica preg_quote() nas REGEX para garantir que os caracteres sejam passados corretamente.
 
   - Testa se houve correspondência ao REGEX definido pelo modo. Caso sim, lança uma exceção.
+
+
+
+
+
+<br><br><br>
+
+
+
+
+
+![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)

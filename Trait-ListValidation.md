@@ -87,3 +87,15 @@ Testa se o valor faz parte de uma lista de valores permitidos. Caso não seja, u
     | --- | --- |
     | `%1` | O valor testado. |
     | `%2` | A lista de valores permitidos. |
+
+
+
+
+
+<br><br><br>
+
+
+
+
+
+![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)
