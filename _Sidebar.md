@@ -29,6 +29,8 @@
 &ensp;&ensp;&ensp;&ensp;─ [*View*](/andregalastri/galastri-framework-2/wiki/Classe-View)<br>
 &ensp;&ensp;&ensp;&ensp;─ [*File*](/andregalastri/galastri-framework-2/wiki/Classe-File)<br>
 &ensp;&ensp;&ensp;&ensp;─ [*Json*](/andregalastri/galastri-framework-2/wiki/Classe-Json)<br>
+&ensp;&ensp;&ensp;&ensp; • Traits<br>
+&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;─ [*BrowserCache*](/andregalastri/galastri-framework-2/wiki/Trait-BrowserCache)<br>
 &ensp;&ensp; • [*Galastri*](/andregalastri/galastri-framework-2/wiki/Classe-Galastri)<br>
 &ensp;&ensp; • [*Router*](/andregalastri/galastri-framework-2/wiki/Classe-Router)<br>
 &ensp;&ensp; • Template Engine<br>
