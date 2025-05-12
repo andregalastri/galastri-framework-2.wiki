@@ -762,7 +762,82 @@ No exemplo acima, o *namespace* padrão para a rota `www.dominio.com/empresa` se
 
 ### `browserCache`
 
-A ver.
+- Tipo: `array`
+- Valor padrão: `[]`
+
+<br>
+
+Define se o conteúdo a ser retornado será armazenado em cache no navegador do usuário. Funciona apenas para saídas *view* e *file*.
+
+<br>
+
+**Configuração dos índices**
+
+  | Índice | Tipo | Descrição |
+  | --- | --- | --- |
+  | **`[0]`** | `int` | A duração do cache em milissegundos. |
+  | **`[1]`** | `string` | Opcional: As definições do cabeçalho Cache-Control. |
+
+<br>
+
+**Exemplo:**
+
+```php
+<?php
+
+return [
+    '/' => [
+        'browserCache' => [4000, 'immutable, private'],  // Define que o cache terá a duração de 4000ms e será 'immutable, private'.
+
+        '@main' => [
+            // Configuração do endpoint principal
+        ],
+
+        '/produtos' => [
+            '@main' => [
+                // Configuração da rota para produtos
+            ],
+        ],
+
+        '/empresa' => [
+            'browserCache' => [],  // Desabilita o cache para a rota "/empresa"
+
+            '@main' => [
+                // Configuração da rota para a empresa
+            ],
+        ],
+
+        // Outros nodes ou endpoints
+    ],
+];
+```
+
+<br>
+
+No exemplo acima, todos os endpoints das rotas serão armazenados em cache no navegador do usuário por *4000 ms*, com as propriedades `'immutable, private'`, exceto para a rota `www.dominio.com/empresa`, que teve o `browserCache` desabilitado (vazio).
+
+<br>
+
+
+```php
+<?php
+
+return [
+    '/' => [
+        'browserCache' => [4000],  // Define que o cache terá a duração de 4000ms e será 'immutable, private'.
+
+        '@main' => [
+            // Configuração do endpoint principal
+        ],
+
+        // Outros nodes ou endpoints
+    ],
+];
+```
+
+<br>
+
+No exemplo acima, todos os endpoints das rotas serão armazenados em cache no navegador do usuário por *4000 ms*. Como o segundo índice foi omitido, então ele automaticamente irá definir como `'public'`
 
 
 

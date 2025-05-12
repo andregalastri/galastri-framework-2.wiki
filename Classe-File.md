@@ -24,6 +24,28 @@ Localizado em `galastri/core/output/File.php`.
 
 
 
+## Traits
+
+```php
+use traits\BrowserCache;
+```
+
+<br>
+
+| Nome | Descrição |
+| --- | --- |
+| **`$BrowserCache`** | Importa o método de verificação e armazenamento de arquivos e páginas no cache do navegador. |
+
+
+
+
+
+<br><hr><br>
+
+
+
+
+
 ## Constantes
 
 Esta classe não possui constantes.
@@ -444,6 +466,10 @@ Estando tudo corretamente definido nas verificações anteriores, a propriedade 
 ```php
 private static function render(): void
 {
+    if (self::checkBrowserCache((string) self::$contents[0].self::$contents[1])) {
+        return;
+    }
+
     header('Content-type: '.self::$contents[2]);
     @print(self::$contents[0]);
 }
@@ -464,6 +490,16 @@ Imprime o conteúdo do arquivo que será retornado ao navegador.
 - **RETORNO**:
 
   Este método não retorna dados.
+
+<br>
+
+- **EXPLICAÇÃO**:
+
+  - Antes de imprimir o resultado, é verificado se o conteúdo é o mesmo que o usuário possui no cache de seu navegador.
+
+    - Esta comparação só é feita se a configuração de rota `browserCache` estiver ativa.
+
+    - Se a comparação retornar `true`, então o conteúdo em cache será mostrado. Caso `false`, então o conteúdo do servidor será mostrado.
 
 
 

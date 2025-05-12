@@ -22,6 +22,28 @@ Localizado em `galastri/core/output/View.php`.
 
 
 
+## Traits
+
+```php
+use traits\BrowserCache;
+```
+
+<br>
+
+| Nome | Descrição |
+| --- | --- |
+| **`$BrowserCache`** | Importa o método de verificação e armazenamento de arquivos e páginas no cache do navegador. |
+
+
+
+
+
+<br><hr><br>
+
+
+
+
+
 ## Constantes
 
 Esta classe não possui constantes.
@@ -248,16 +270,26 @@ Faz uma série de verificações para garantir que o arquivo de *template* exist
 ### render()
 
 ```php
-private static function render()
+private static function render(): void
 {
+    ob_start();
+
     /**
      * Está assim pois futuramente pretendo inserir a possibilidade de usar
      * template engines alternativas.
      */
     $phpEngine = 'galastri\core\output\engines\PhpEngine';
     $g = new $phpEngine();
-    
-    require(self::$templatePath == '' ? self::$viewPath : self::$templatePath);
+
+    require(self::$templatePath === '' ? self::$viewPath : self::$templatePath);
+
+    $renderedContent = ob_get_clean();
+
+    if (self::checkBrowserCache($renderedContent)) {
+        return;
+    }
+
+    @print($renderedContent);
 }
 ```
 
@@ -284,6 +316,14 @@ Importa o arquivo de *view* ou de *template*, criando um HTML. Uma instância da
   - De momento, o HTML é criado utilizando apenas PHP puro (por isso o nome da *engine* ser **PhpEngine**). Porém, futuramente, é fácil aplicar *template engines* bastando definir o caminho para a classe principal da *engine* no lugar do **PhpEngine**.
 
   - A prioridade é sempre para o arquivo de *template*. Caso ele não seja informado, então apenas a *view* é chamada.
+
+  - O resultado é armazenado em buffer na variável `$renderedContent`.
+
+    - O objetivo é permitir que se faça a comparação do conteúdo no servidor com o conteúdo no cache do navegador do usuário.
+
+    - Esta comparação só é feita se a configuração de rota `browserCache` estiver ativa.
+
+    - Se a comparação retornar `true`, então o conteúdo em cache será mostrado. Caso `false`, então o conteúdo do servidor será mostrado.
 
 
 
