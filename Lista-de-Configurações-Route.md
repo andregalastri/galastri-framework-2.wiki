@@ -1210,6 +1210,57 @@ Por exemplo, se a configuração de tipos MIME especificar que um arquivo `.jpg`
 
 
 
+<br><br>________________
+
+
+
+
+
+### `forceMimeType`
+
+- Tipo: `array`
+- Valor padrão: `[]`
+
+<br>
+
+Faz com que o framework ignore a auto detecção do tipo MIME de uma extensão, aplicando um tipo MIME forçadamente.
+
+Esta configuração faz com que a configuração `validateMimeType` seja ignorada.
+
+<br>
+
+**Exemplo:**
+
+```php
+<?php
+
+return [
+    '/' => [
+        'output' => 'view',
+
+        '@main' => [
+            // Configuração do endpoint principal
+        ],
+
+        '/images' => [
+            'output' => 'file',  // Define que o tipo de saída será 'file'
+            'fileFolder' => '/app/images/public',  // Pasta onde os arquivos estão localizados
+            'forceMimeType' => [
+                'js' => 'text/javascript' // Define um tipo MIME pra uma extensão.
+            ],
+        ],
+
+        // Outros nodes ou endpoints
+    ],
+];
+```
+
+No exemplo acima, a configuração `forceMimeType` irá aplicar o tipo MIME `text/javascript` para todos os arquivos com extensão `.js`, mesmo que a auto detecção do PHP identifique o arquivo com outro tipo MIME.
+
+
+
+
+
 <br><br><br>
 
 
