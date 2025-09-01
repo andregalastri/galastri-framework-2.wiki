@@ -60,22 +60,20 @@ Localizado em `galastri/extensions/Exception.php`.
 
 
 
-- Os dados adicionais podem ser acessados no `catch` desde que ele seja informado na chave `data`:
+- Os dados adicionais podem ser acessados no `catch` desde que ele seja informado dentro de uma `array`:
 
   - ```php
     throw new Exception(
       "Mensagem de erro",
       "ERRO 01",
       [
-        'data' => [
-          'meuDado1' => 'Dado adicional 1',
-          'meuDado2' => 'Dado adicional 2',
-        ]
+        'meuDado1' => 'Dado adicional 1',
+        'meuDado2' => 'Dado adicional 2',
       ]
     );
     ```
 
-    Desta forma, tudo o que estiver dentro de `data` será armazenado e repassado ao `catch`, sendo que cada índice fica disponível para ser acessado fácilmente:
+    Desta forma, tudo o que estiver dentro da array será armazenado e repassado ao `catch`, sendo que cada índice fica disponível para ser acessado fácilmente:
 
     ```php
     try {
@@ -114,6 +112,8 @@ Esta classe não possui constantes.
 
 ```php
 protected array $data = [];
+private static string $testedMessage = '';
+private static bool $testedHasFlags = false;
 ```
 
 <br>
@@ -121,6 +121,8 @@ protected array $data = [];
 | Nome | Tipo | Descrição |
 | --- | --- | --- |
 | **`$data`** | `array` | Armazena dados que podem ser repassados ao *catch* quando uma exceção for lançada. |
+| **`$testedMessage`** | `string` | Armazena a mensagem quando ela for testada pelo método `hasFlags()`, para evitar a chamada do método em duplicidade na hora das verificações do `__overload()` quando mensagens com o mesmo conteúdo são repassadas ao `Exception`. |
+| **`$testedHasFlags`** | `bool` | Armazena o resultado do teste retornado pelo método `hasFlags()`, para evitar refazer o mesmo teste em duplicidade, economizando processamento. |
 
 
 
@@ -165,6 +167,48 @@ public function __construct()
     - A função *func_get_args()* armazena parâmetros repassados ao *__construct()* mesmo que este método não esteja esperando nenhum. É por isso que não foram definidos parâmetros aqui.
 
     - **Importante:** O método ***__overload*** não faz parte do PHP. Apesar do nome começar com `__`, trata-se de um método comum.
+
+
+
+
+
+<br><br>________________
+
+
+
+
+
+### hasFlags()
+
+```php
+public static function hasFlags(string $message): bool
+{
+    self::$testedMessage = $message;
+    self::$testedHasFlags = preg_match(Tools::FLAG_REPLACER_REGEX_SEQUENTIAL, $message) || preg_match(Tools::FLAG_REPLACER_REGEX_POSITIONAL, $message);
+
+    return self::$testedHasFlags;
+}
+```
+
+<br>
+
+Este método estático permite testar se uma mensagem possui flags estilo printf (`%s`, `%1`, etc).
+
+<br>
+
+- **PARÂMETROS**:
+
+  | Nome | Tipo | Descrição |
+  | --- | --- | --- |
+  | **`$message`** | `string` | A mensagem que será testada. |
+
+<br>
+
+- **RETORNO**:
+
+  Retorna `true` caso a mensagem possua flags. Caso contrário, retorna `false`. 
+
+<br>
 
 
 
@@ -524,17 +568,17 @@ Armazena o código de erro.
 
 ```php
 private function setAdditionalData(?array $additionalData){
-    if (($additionalData['data'] ?? false) !== false) {
-        $this->setData($additionalData['data']);
-    }
-
     if (($additionalData['line'] ?? false) !== false) {
         $this->setLine($additionalData['line']);
+        unset($additionalData['line']);
     }
-
+    
     if (($additionalData['file'] ?? false) !== false) {
         $this->setFile($additionalData['file']);
+        unset($additionalData['file']);
     }
+
+    $this->setData($additionalData ?? []);
 }
 ```
 
@@ -548,7 +592,7 @@ Armazena dados adicionais que podem ser repassados para o *catch* do block *try/
 
   | Nome | Tipo | Descrição |
   | --- | --- | --- |
-  | **`$additionalData`** | `array` `null` | Array contendo opcionalmente: **`['data']`**: Dados adicionais para repassar ao *catch*. Pode ser apenas uma `string` ou `array` para múltiplos dados. **`['line']`**: A linha onde o erro. **`['file']`**: O caminho do arquivo onde ocorreu o erro. |
+  | **`$additionalData`** | `array` `null` | Array que pode conter as chaves<br>**`['line']`**: A linha onde o erro.<br>**`['file']`**: O caminho do arquivo onde ocorreu o erro.<br><br>Todas as demais chaves são armazenadas como sendo dados adicionais que serão repassadas ao *catch*. |
 
 <br>
 

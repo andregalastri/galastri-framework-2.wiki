@@ -99,7 +99,7 @@ public function minDateTime(DateTime|string $minDateTime, ?string $format = null
         $minDateTime = self::createDateTimeFromString($minDateTime, $minFormat);
 
         if ($value < $minDateTime) {
-            $this->messageData = [$value->format($valueFormat), $minDateTime->format($valueFormat)];
+            $this->messageFlagValues = [$value->format($valueFormat), $minDateTime->format($valueFormat)];
             $this->throwError();
         }
     };
@@ -163,7 +163,7 @@ public function maxDateTime(DateTime|string $maxDateTime, ?string $format = null
         $maxDateTime = self::createDateTimeFromString($maxDateTime, $maxFormat);
         
         if ($value > $maxDateTime) {
-            $this->messageData = [$value->format($valueFormat), $maxDateTime->format($valueFormat)];
+            $this->messageFlagValues = [$value->format($valueFormat), $maxDateTime->format($valueFormat)];
             $this->throwError();
         }
     };
@@ -228,7 +228,7 @@ public function dateTimeRange(DateTime|string $minDateTime, DateTime|string $max
         $maxDateTime = self::createDateTimeFromString($maxDateTime, $rangeFormat);
         
         if ($value < $minDateTime || $value > $maxDateTime) {
-            $this->messageData = [$value->format($valueFormat), $minDateTime->format($valueFormat), $maxDateTime->format($valueFormat)];
+            $this->messageFlagValues = [$value->format($valueFormat), $minDateTime->format($valueFormat), $maxDateTime->format($valueFormat)];
             $this->throwError();
         }
     };
@@ -306,7 +306,7 @@ private function createDateTimeFromString(DateTime|string $value, ?string $forma
         }
     }
 
-    $this->messageData = [$value, $format];
+    $this->messageFlagValues = [$value, $format];
     $this->failMessage = Message::get('VALIDATION_INVALID_DATETIME');
     $this->throwError();
 }

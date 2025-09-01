@@ -85,7 +85,7 @@ public function minValue(float|int $minValue): self
         $value = $this->value;
 
         if ($value < $minValue) {
-            $this->messageData = [$value, $minValue];
+            $this->messageFlagValues = [$value, $minValue];
             $this->throwError();
         }
     };
@@ -144,7 +144,7 @@ public function maxValue(float|int $maxValue): self
         $value = $this->value;
         
         if ($value > $maxValue) {
-            $this->messageData = [$value, $maxValue];
+            $this->messageFlagValues = [$value, $maxValue];
             $this->throwError();
         }
     };
@@ -203,7 +203,7 @@ public function valueRange(int $minValue, int $maxValue): self
         $value = $this->value;
         
         if ($value < $minValue || $value > $maxValue) {
-            $this->messageData = [$value, $minValue, $maxValue];
+            $this->messageFlagValues = [$value, $minValue, $maxValue];
             $this->throwError();
         }
     };
@@ -264,7 +264,7 @@ public function denyFloat(): self
         $value = $this->value;
 
         if (is_float($value)) {
-            $this->messageData = [$value];
+            $this->messageFlagValues = [$value];
             $this->throwError();
         }
     };
@@ -320,7 +320,7 @@ public function denyZero(): self
         $value = (int)$this->value;
 
         if ($value === 0) {
-            $this->messageData = [$value];
+            $this->messageFlagValues = [$value];
             $this->throwError();
         }
     };
@@ -376,7 +376,7 @@ public function denyNegative(): self
         $value = (int)$this->value;
 
         if ($value < 0) {
-            $this->messageData = [$value];
+            $this->messageFlagValues = [$value];
             $this->throwError();
         }
     };

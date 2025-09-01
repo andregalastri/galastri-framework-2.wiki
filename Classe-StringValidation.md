@@ -121,7 +121,7 @@ public function minLength(int $length): self
         $value = $this->value;
 
         if (mb_strlen($value) < $length) {
-            $this->messageData = [$value, $length, mb_strlen($value)];
+            $this->messageFlagValues = [$value, $length, mb_strlen($value)];
             $this->throwError();
         }
     };
@@ -181,7 +181,7 @@ public function maxLength(int $length): self
         $value = $this->value;
         
         if (mb_strlen($value) > $length) {
-            $this->messageData = [$value, $length, mb_strlen($value)];
+            $this->messageFlagValues = [$value, $length, mb_strlen($value)];
             $this->throwError();
         }
     };
@@ -241,7 +241,7 @@ public function lengthRange(int $minLength, int $maxLength): self
         $value = $this->value;
         
         if (mb_strlen($value) < $minLength || mb_strlen($value) > $maxLength) {
-            $this->messageData = [$value, $minLength, $maxLength, mb_strlen($value)];
+            $this->messageFlagValues = [$value, $minLength, $maxLength, mb_strlen($value)];
             $this->throwError();
         }
     };
@@ -529,7 +529,7 @@ public function requiredChars(mixed ...$charGroups): self
             $count = count($matches[0] ?? []);
 
             if ($count < $minimum) {
-                $this->messageData = [$value, $dataset, $minimum, $count];
+                $this->messageFlagValues = [$value, $dataset, $minimum, $count];
                 $this->throwError();
             }
         }
@@ -725,14 +725,14 @@ public function isCpf(): self
         $isNumericOnly = preg_match('/^\d{11}$/', $value);
 
         if (!$isFormatted && !$isNumericOnly) {
-            $this->messageData = [$value];
+            $this->messageFlagValues = [$value];
             $this->throwError();
         }
 
         $digits = preg_replace('/\D/', '', $value);
 
         if (preg_match('/^(\d)\1{10}$/', $digits)) {
-            $this->messageData = [$value];
+            $this->messageFlagValues = [$value];
             $this->throwError();
         }
 
@@ -748,7 +748,7 @@ public function isCpf(): self
             $digit = $digit % 10;
 
             if ((int) $digits[$position] !== $digit) {
-                $this->messageData = [$value];
+                $this->messageFlagValues = [$value];
                 $this->throwError();
             }
         }
@@ -824,14 +824,14 @@ public function isCnpj(): self
         $isNumericOnly = preg_match('/^\d{14}$/', $value);
 
         if (!$isFormatted && !$isNumericOnly) {
-            $this->messageData = [$value];
+            $this->messageFlagValues = [$value];
             $this->throwError();
         }
 
         $digits = preg_replace('/\D/', '', $value);
 
         if (preg_match('/^(\d)\1{13}$/', $digits)) {
-            $this->messageData = [$value];
+            $this->messageFlagValues = [$value];
             $this->throwError();
         }
 
@@ -851,7 +851,7 @@ public function isCnpj(): self
             $digit = ($sum % 11 < 2) ? 0 : 11 - ($sum % 11);
 
             if ((int) $digits[$limit] !== $digit) {
-                $this->messageData = [$value];
+                $this->messageFlagValues = [$value];
                 $this->throwError();
             }
         }
@@ -924,7 +924,7 @@ public function isEmail(): self
         $value = $this->value;
 
         if (!is_string($value) || !filter_var($value, FILTER_VALIDATE_EMAIL)) {
-            $this->messageData = [$value];
+            $this->messageFlagValues = [$value];
             $this->throwError();
         }
     };
@@ -986,7 +986,7 @@ public function isPhone(): self
         $value = $this->value;
 
         if (!is_string($value)) {
-            $this->messageData = [$value];
+            $this->messageFlagValues = [$value];
             $this->throwError();
         }
 
@@ -1006,7 +1006,7 @@ public function isPhone(): self
         }
 
         if (!$valid) {
-            $this->messageData = [$value];
+            $this->messageFlagValues = [$value];
             $this->throwError();
         }
     };
@@ -1107,7 +1107,7 @@ private function validateCharset(string $mode, string ...$datasets): self
         preg_match_all($modeList[$mode], $value, $matches);
 
         if (!empty($matches[0])) {
-            $this->messageData = [$value, implode(', ', array_unique($matches[0]))];
+            $this->messageFlagValues = [$value, implode(', ', array_unique($matches[0]))];
             $this->throwError();
         }
     };
@@ -1200,7 +1200,7 @@ private function validateCase(string $mode): self
         preg_match_all($modeList[$mode], implode($allLetters[0]), $unmatches);
 
         if (!empty($unmatches[0])) {
-            $this->messageData = [$value, implode(', ', array_unique($unmatches[0]))];
+            $this->messageFlagValues = [$value, implode(', ', array_unique($unmatches[0]))];
             $this->throwError();
         }
     };

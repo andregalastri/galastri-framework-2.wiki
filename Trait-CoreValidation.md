@@ -28,7 +28,8 @@ Localizado em `galastri/modules/validation/traits/CoreValidation.php`.
 private array $validationChain = [];
 private mixed $value = null;
 private array $failMessage;
-private array $messageData = [];
+private array $messageFlagValues = [];
+private array $additionalData = [];
 ```
 
 <br>
@@ -38,7 +39,8 @@ private array $messageData = [];
 | **`$validationChain`** |  `array` | O conjunto de validações e mensagens armazenados em **Closures** e em sequência. |
 | **`$value`** |  `mixed` | O valor que será testado. |
 | **`$failMessage`** |  `array` | A mensagem de erro usado pelo método `withMessage()`, formado pelas chaves:<br> [0]: A mensagem de texto.<br>[1]: O código do erro (opcional) |
-| **`$messageData`** |  `array` | Dados que serão repassados ao método `withMessage()` para que eles substituam flags `%` que a mensagem opcionalmente contiver. |
+| **`$messageFlagValues`** |  `array` | Dados que serão repassados ao método `withMessage()` para que eles substituam flags `%` que a mensagem opcionalmente contiver. |
+| **`$additionalData`** |  `array` | Dados que serão repassados ao método `withMessage()` para que sejam repassados ao `Exception`, podendo ser recuperados através do método `getData()` dentro do `catch`. |
 
 
 
@@ -84,9 +86,10 @@ Inicializa o objeto já definindo uma mensagem de erro padrão.
 ### withMessage()
 
 ```php
-public function withMessage(string $message, int|null|string $code = null): self
+public function withMessage(string $message, int|null|string $code = null, $additionalData = []): self
 {
-    $this->validationChain[] = function () use ($message, $code) {
+    $this->validationChain[] = function () use ($message, $code, $additionalData) {
+        $this->additionalData = $additionalData;
         $this->failMessage = [$message, $code ?? $this->failMessage[1]];
     };
 
@@ -106,6 +109,7 @@ Cria um **Closure** que define uma mensagem de erro para caso o teste de valida�
   | --- | --- | --- |
   | `$message` | `string` | A mensagem de erro. |
   | `$code` | `int` `null` `string` | O código do erro. |
+  | `$additionalData` | `array` | Valores a serem repassados ao `catch` do `Exception`. |
 
 <br>
 
@@ -177,8 +181,14 @@ private function throwError(): void
 {
     Validation::$displayError = true;
 
+    if (Exception::hasFlags($this->failMessage[0])) {
+        throw new Exception(
+            $this->failMessage, $this->messageFlagValues, $this->additionalData
+        );
+    }
+    
     throw new Exception(
-        $this->failMessage, $this->messageData
+        $this->failMessage, $this->additionalData
     );
 }
 ```
