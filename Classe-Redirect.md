@@ -111,7 +111,8 @@ public static function to(string $location, string ...$printfData): void
         }
     }
 
-    exit(header('Location: '.vsprintf($location, $printfData), true, self::$statusCode));
+    header('Location: '.vsprintf($location, $printfData), true, self::$statusCode);
+    exit();
 }
 ```
 

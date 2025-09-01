@@ -32,9 +32,9 @@ use traits\ListValidation;
 
 | Nome | Descrição |
 | --- | --- |
-| **`$CoreValidation`** | Importa os métodos básicos para o funcionamento da classe de validação. |
-| **`$EmptyValidation`** | Contém os métodos que validam se o valor é vazio. |
-| **`$ListValidation`** | Contém os métodos que validam se o valor faz parte de uma lista de valores possíveis. |
+| **`CoreValidation`** | Importa os métodos básicos para o funcionamento da classe de validação. |
+| **`EmptyValidation`** | Contém os métodos que validam se o valor é vazio. |
+| **`ListValidation`** | Contém os métodos que validam se o valor faz parte de uma lista de valores possíveis. |
 
 
 

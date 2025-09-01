@@ -34,9 +34,9 @@ use traits\ListValidation;
 
 | Nome | Descrição |
 | --- | --- |
-| **`$CoreValidation`** | Importa os métodos básicos para o funcionamento da classe de validação.<br><br> O método *validate()* da trait **CoreValidation** precisa ser modificado, por isso, ele é renomeado para *parentValidate()* e um novo método *validate()* é criado para ser chamado em seu lugar. |
-| **`$EmptyValidation`** | Contém os métodos que validam se o valor é vazio. |
-| **`$ListValidation`** | Contém os métodos que validam se o valor faz parte de uma lista de valores possíveis. |
+| **`CoreValidation`** | Importa os métodos básicos para o funcionamento da classe de validação.<br><br> O método *validate()* da trait **CoreValidation** precisa ser modificado, por isso, ele é renomeado para *parentValidate()* e um novo método *validate()* é criado para ser chamado em seu lugar. |
+| **`EmptyValidation`** | Contém os métodos que validam se o valor é vazio. |
+| **`ListValidation`** | Contém os métodos que validam se o valor faz parte de uma lista de valores possíveis. |
 
 
 

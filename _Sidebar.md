@@ -52,12 +52,9 @@
 &ensp;&ensp;&ensp;&ensp;&ensp;&ensp; ─ [*NumericValidation*](/andregalastri/galastri-framework-2/wiki/Classe-NumericValidation)<br>
 &ensp;&ensp;&ensp;&ensp;&ensp;&ensp; ─ [*StringValidation*](/andregalastri/galastri-framework-2/wiki/Classe-StringValidation)<br>
 &ensp;&ensp;&ensp;&ensp;&ensp;• Traits<br>
-&ensp;&ensp;&ensp;&ensp;&ensp;&ensp; ─ [*Base*](/andregalastri/galastri-framework-2/wiki/Trait-Base)<br>
-&ensp;&ensp;&ensp;&ensp;&ensp;&ensp; ─ [*DateTimeValues*](/andregalastri/galastri-framework-2/wiki/Trait-DateTimeValues)<br>
-&ensp;&ensp;&ensp;&ensp;&ensp;&ensp; ─ [*EmptyValues*](/andregalastri/galastri-framework-2/wiki/Trait-EmptyValues)<br>
-&ensp;&ensp;&ensp;&ensp;&ensp;&ensp; ─ [*Lists*](/andregalastri/galastri-framework-2/wiki/Trait-Lists)<br>
-&ensp;&ensp;&ensp;&ensp;&ensp;&ensp; ─ [*NumericValues*](/andregalastri/galastri-framework-2/wiki/Trait-NumericValues)<br>
-&ensp;&ensp;&ensp;&ensp;&ensp;&ensp; ─ [*StringValues*](/andregalastri/galastri-framework-2/wiki/Trait-StringValues)<br>
+&ensp;&ensp;&ensp;&ensp;&ensp;&ensp; ─ [*CoreValidation*](/andregalastri/galastri-framework-2/wiki/Trait-CoreValidation)<br>
+&ensp;&ensp;&ensp;&ensp;&ensp;&ensp; ─ [*EmptyValidation*](/andregalastri/galastri-framework-2/wiki/Trait-EmptyValidation)<br>
+&ensp;&ensp;&ensp;&ensp;&ensp;&ensp; ─ [*ListValidation*](/andregalastri/galastri-framework-2/wiki/Trait-ListValidation)<br>
 &ensp;&ensp; • [*Database*](/andregalastri/galastri-framework-2/wiki/Classe-Database)<br>
 &ensp;&ensp;&ensp;&ensp;&ensp;• Composição<br>
 &ensp;&ensp;&ensp;&ensp;&ensp;&ensp; ─ [*MySqlDatabase*](/andregalastri/galastri-framework-2/wiki/Classe-MySqlDatabase)<br>
