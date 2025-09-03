@@ -82,7 +82,7 @@ A classe **Database** é uma classe estática, portanto, seu método ***__constr
 ### mysql()
 
 ```php
-public static function mysql(?string $dbConfigName = null): MySqlDatabase
+public static function createMysql(?string $dbConfigName = null): MySqlDatabase
 {
     return new MySqlDatabase($dbConfigName);
 }
@@ -119,7 +119,7 @@ Cria uma instância da classe **MySqlDatabase**, usada para conectar-se à banco
 ### sqlite()
 
 ```php
-public static function sqlite(?string $dbConfigName = null): SqliteDatabase
+public static function createSqlite(?string $dbConfigName = null): SqliteDatabase
 {
     return new SqliteDatabase($dbConfigName);
 }
