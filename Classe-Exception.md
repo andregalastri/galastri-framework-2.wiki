@@ -206,7 +206,7 @@ Este método estático permite testar se uma mensagem possui flags estilo printf
 
 - **RETORNO**:
 
-  Retorna `true` caso a mensagem possua flags. Caso contrário, retorna `false`. 
+  Retorna `true` caso a mensagem possua flags ou `false`, caso contrário. 
 
 <br>
 
@@ -231,13 +231,14 @@ private function __overload(array $parameters): void
                 throw new Exception(Message::get("EXCEPTION_INVALID_ARRAY"));
             }
 
-            if (preg_match(Tools::FLAG_REPLACER_REGEX_SEQUENTIAL, $parameters[0][0]) || preg_match(Tools::FLAG_REPLACER_REGEX_POSITIONAL, $parameters[0][0])) {
+            if (self::$testedMessage == $parameters[0][0] && self::$testedHasFlags || self::hasFlags($parameters[0][0])) {
+                $this->processArrayWithFlags($parameters[0], $parameters[1] ?? [], $parameters[2] ?? null);
                 $this->processArrayWithFlags($parameters[0], $parameters[1] ?? [], $parameters[2] ?? null);
             } else {
                 $this->processSimpleArray($parameters[0], $parameters[1] ?? null);
             }
         } else {
-            if (preg_match(Tools::FLAG_REPLACER_REGEX_SEQUENTIAL, $parameters[0][0]) || preg_match(Tools::FLAG_REPLACER_REGEX_POSITIONAL, $parameters[0][0])) {
+            if (self::$testedMessage == $parameters[0] && self::$testedHasFlags || self::hasFlags($parameters[0])) {
                 $this->processStringWithFlags($parameters[0], $parameters[1] ?? [], $parameters[2] ?? null, $parameters[3] ?? null);
             } else {
                 $this->processSimpleString($parameters[0], $parameters[1] ?? null, $parameters[2] ?? null);
@@ -724,15 +725,15 @@ Armazena os dados adicionais repassados ao *catch*.
 ### getData()
 
 ```php
-public function getData(int|null|string $key = null) // : mixed
+public function getData(int|null|string $key = null): mixed
 {
-    return $key === null ? $this->data : $this->data[$key];
+    return $key === null ? $this->data : $this->data[$key] ?? null;
 }
 ```
 
 <br>
 
-Recupera os dados adicionais. Ao informar a chave do array, retorna apenas aquele dado da chave, do contrário, retorna tudo.
+Recupera os dados adicionais repassados ao **`catch`**.
 
 <br>
 
@@ -746,7 +747,9 @@ Recupera os dados adicionais. Ao informar a chave do array, retorna apenas aquel
 
 - **RETORNO**:
 
-  Pode retornar qualquer valor que estiver no `array`, quando se informa a chave, ou um `array`contendo todos os dados adicionais.
+  - Retorna um valor de qualquer tipo, quando a chave for informada.
+  - Retorna `null` caso a chave não exista.
+  - Retorna um `array` com todos os dados, quando a chave não for informada.
 
 
 
