@@ -26,14 +26,17 @@ Este é um projeto em desenvolvimento inicial. Isso significa que posso mudar dr
 
 
 ## Recursos
-- Classe **`Database`** para banco de Dados MySQL, PostgreSQL e SQLite de fácil configuração e uso;
-- Controle de **roteamento de URL** fácil com múltiplos parâmetros e configurações;
-- Forma fácil de retornar dados apenas configurando qual *output* será usado (HTML, JSON ou Arquivo);
-- Classe **`Redirect`** para redirecionamentos simplificados
-- Classe **`HttpData`** que resolve os problemas de compatibilidade com as variáveis globais $_POST ou $_GET ao usar chamadas *Javascript Promise*;
+- Classe **`Database`** para banco de Dados MySQL e SQLite de fácil configuração e uso;
+- Controle de **roteamento de URL** fácilitado com múltiplos parâmetros e configurações;
+- Definição simplificada para retorno dados apenas configurando qual *output* será usado (HTML, JSON ou Arquivo);
+- Classe **`Redirect`** para redirecionamentos simplificados;
+- Classe **`HttpData`** que resolve os problemas de compatibilidade com as variáveis globais `$_POST` ou `$_GET` ao usar chamadas *Javascript Promise*;
 - Classe **`Authentication`** para proteção de rotas;
 - Classe **`Permission`** para controle de permissões;
-- Poderosas classes de **tipo**, com múltiplos métodos para formatar, validar e armazenar dados;
+- Classe **`Validation`** para validação de dados de forma segura.
+
+## Próximos
+- Classes de **tipo**, com múltiplos métodos para formatar, validar e armazenar dados diretamente pelo objeto.
 
 
 
