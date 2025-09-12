@@ -73,16 +73,16 @@ A classe **HttpData** é uma classe estática, portanto, seu método ***__constr
 ### getValue()
 
 ```php
-public static function getValue(string $key, ?string $requestMethod = null): mixed
+public static function getValue(string $key): mixed
 {
-    $data = self::getRequestData($requestMethod);
+    $data = self::getRequestData();
     return $data[$key] ?? null;
 }
 ```
 
 <br>
 
-Obtém o valor de uma chave específica da requisição HTTP, de acordo com o método especificado ou o método da requisição atual.
+Obtém o valor de uma chave específica da requisição HTTP.
 
 <br>
 
@@ -91,7 +91,6 @@ Obtém o valor de uma chave específica da requisição HTTP, de acordo com o m�
   | Nome | Tipo | Descrição |
   | --- | --- | --- |
   | **`$key`** | `string` | A chave do dado da requisição a ser recuperado. |
-  | **`$requestMethod`** | `null` `string` | O método da requisição (get, post, put etc). Se não informado, será detectado automaticamente. |
 
 <br>
 
@@ -112,29 +111,27 @@ Obtém o valor de uma chave específica da requisição HTTP, de acordo com o m�
 ### getAll()
 
 ```php
-public static function getAll(?string $requestMethod = null): array
+public static function getAll(): array
 {
-    return self::getRequestData($requestMethod);
+    return self::getRequestData();
 }
 ```
 
 <br>
 
-Retorna todos os dados recebidos na requisição HTTP, considerando o método especificado ou o método da requisição atual.
+Retorna todos os dados recebidos na requisição HTTP.
 
 <br>
 
 - **PARÂMETROS**:
 
-  | Nome | Tipo | Descrição |
-  | --- | --- | --- |
-  | **`$requestMethod`** | `null` `string` | O método da requisição (get, post, put etc). Se não informado, será detectado automaticamente. |
+  Este método não possui parâmetros.
 
 <br>
 
 - **RETORNO**:
 
-  Retorna um `array` com todos os dados da requisição.
+  Retorna um `array` com todos os dados da requisição ou um `array` vazio, quando não há dados recebidos.
 
 
 
@@ -149,9 +146,9 @@ Retorna todos os dados recebidos na requisição HTTP, considerando o método es
 ### has()
 
 ```php
-public static function has(string $key, ?string $requestMethod = null): bool
+public static function has(string $key): bool
 {
-    return array_key_exists($key, self::getRequestData($requestMethod));
+    return array_key_exists($key, self::getRequestData());
 }
 ```
 
@@ -166,7 +163,6 @@ Verifica se a chave especificada existe entre os dados da requisição HTTP.
   | Nome | Tipo | Descrição |
   | --- | --- | --- |
   | **`$key`** | `string` | A chave a ser verificada. |
-  | **`$requestMethod`** | `null` `string` | O método da requisição (get, post, put etc). Se não informado, será detectado automaticamente. |
 
 <br>
 
@@ -187,9 +183,9 @@ Verifica se a chave especificada existe entre os dados da requisição HTTP.
 ### getKeys()
 
 ```php
-public static function getKeys(?string $requestMethod = null): array
+public static function getKeys(): array
 {
-    return array_keys(self::getRequestData($requestMethod));
+    return array_keys(self::getRequestData());
 }
 ```
 
@@ -201,15 +197,13 @@ Retorna todas as chaves dos dados recebidos na requisição HTTP.
 
 - **PARÂMETROS**:
 
-  | Nome | Tipo | Descrição |
-  | --- | --- | --- |
-  | **`$requestMethod`** | `null` `string` | O método da requisição (get, post, put etc). Se não informado, será detectado automaticamente. |
+  Este método não possui parâmetros.
 
 <br>
 
 - **RETORNO**:
 
-  Retorna um `array` com todas as chaves presentes nos dados da requisição.
+  Retorna um `array` com todas as chaves presentes nos dados da requisição ou um `array` vazio, quando não há dados recebidos.
 
 
 
@@ -224,23 +218,14 @@ Retorna todas as chaves dos dados recebidos na requisição HTTP.
 ### getRequestData()
 
 ```php
-private static function getRequestData(?string $requestMethod = null): array
+private static function getRequestData(): array
 {
-    if (empty($requestMethod)) {
-        $requestMethod = $_SERVER['REQUEST_METHOD'];
-    }
-
-    $requestMethod = mb_strtolower($requestMethod);
-
-    switch ($requestMethod) {
-        case 'post':
-            return $_POST;
-
-        case 'get':
-            return $_GET;
-
-        default:
-            return json_decode(file_get_contents('php://input'), true) ?? [];
+    if(!empty($_GET)) {
+        return $_GET;
+    } elseif (!empty($_POST)) {
+        return $_POST;
+    } else {
+        return json_decode(file_get_contents('php://input'), true) ?? [];
     }
 }
 ```
@@ -253,15 +238,13 @@ Método interno que retorna os dados da requisição conforme o método HTTP uti
 
 - **PARÂMETROS**:
 
-  | Nome | Tipo | Descrição |
-  | --- | --- | --- |
-  | **`$requestMethod`** | `null` `string` | O método da requisição (get, post, put etc). Se não informado, será detectado automaticamente. |
+  Este método não possui parâmetros.
 
 <br>
 
 - **RETORNO**:
 
-  Retorna um `array` com os dados da requisição.
+  Retorna um `array` com os dados da requisição ou um `array` vazio, quando não há dados recebidos.
 
 
 

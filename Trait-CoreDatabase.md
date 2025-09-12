@@ -40,6 +40,11 @@ private string $password = '';
 private array $options = [];
 private string $location = '';
 private array $queryChain = [];
+private array $errorChain = [];
+private array $additionalData = [];
+private array $failMessage;
+private array $messageFlagValues = [];
+private bool $displayError = false;
 ```
 
 <br>
@@ -60,6 +65,11 @@ private array $queryChain = [];
 | **`$options`** |  `array` | Opções da classe PDO. |
 | **`$location`** |  `string` | O caminho onde o arquivo do banco de dados está (usado em bancos de dados como SQLite). |
 | **`$queryChain`** |  `array` | O conjunto de requisições e *binds* armazenados em **Closures** que serão executados em sequência. |
+| **`$errorChain`** |  `array` | O conjunto de mensagens de erro armazenados em **Closures** que serão executados em sequência quando houver um erro. |
+| **`$additionalData`** |  `array` | Dados adicionais que serão repassados ao `catch` quando uma exceção ocorrer. |
+| **`$failMessage`** |  `array` | Mensagem de erro e o respectivo código que serão repassados ao `catch` quando uma exceção ocorrer. |
+| **`$messageFlagValues`** |  `array` | Valores que substituirão flags estilo `printf` (`%s`) da mensagem. |
+| **`$displayError`** |  `bool` | Permite alterar o status do parâmetro de rota **`displayError`** para exibir a mensagem de erro de forma correta. |
 
 
 
@@ -413,7 +423,10 @@ Desconecta do banco de dados.
 public function begin(): self
 {
     $this->isConnected();
-    $this->pdo->beginTransaction();
+
+    if (!$this->pdo->inTransaction()) {
+        $this->pdo->beginTransaction();
+    }
 
     return $this;
 }
@@ -421,7 +434,7 @@ public function begin(): self
 
 <br>
 
-Abre uma transação, permitindo que a query seja preparada e testada antes de ser definitivamente executada.
+Abre uma transação apenas se já não houver uma transação aberta. Permitindo que a query seja preparada e testada antes de ser definitivamente executada.
 
 <br>
 
@@ -571,13 +584,9 @@ public function query(string $queryString, int|null|string $label = null): self
                 $this->setResult($result, $label);
             }
 
-            $this->bind = [];
-
         } catch (\PDOException $e) {
-            throw new Exception(
-                $this->filterPdoExceptionMessage($e->getMessage()),
-                $e->getCode()
-            );
+            $this->filterPdoExceptionMessage($e);
+            $this->throwError();
         }
     };
 
@@ -635,20 +644,17 @@ Realiza uma *query* SQL no banco de dados.
 ### bind()
 
 ```php
-public function bind(array|int|string $bind, float|int|null|string $value = null)
+public function bind(array|int|string $bind, float|int|null|string $value = null): self
 {
     $this->isConnected();
 
-    $this->queryChain[] = function () use ($bind, $value) {
+    if (!is_array($bind)) {
+        $bind = [$bind => $value];
+    }
 
-        if (!is_array($bind)) {
-            $bind = [$bind => $value];
-        }
-
-        foreach ($bind as $key => $value) {
-            $this->bind[$key] = $value;
-        }
-    };
+    foreach ($bind as $key => $value) {
+        $this->bind[$key] = $value;
+    }
 
     return $this;
 }
@@ -699,6 +705,168 @@ Os valores vinculados são usados posteriormente durante a execução da *query*
 
 
 
+### clearBind()
+
+```php
+public function clearBind(): self
+{
+    $this->bind = [];
+
+    return $this;
+}
+```
+
+<br>
+
+Limpa a propriedade **`$bind`**.
+
+<br>
+
+- **PARÂMETROS**:
+
+  Este método não possui parâmetros.
+
+<br>
+
+- **RETORNO**:
+
+  Retorna o próprio objeto do driver do banco de dados onde a `trait` foi importada.
+
+
+
+
+
+<br><br>________________
+
+
+
+
+
+### throwError()
+
+```php
+private function throwError(): void
+{
+    $this->displayError = true;
+
+    if (Exception::hasFlags($this->failMessage[0])) {
+        throw new Exception(
+            $this->failMessage, $this->messageFlagValues, $this->additionalData
+        );
+    }
+    
+    throw new Exception(
+        $this->failMessage, $this->additionalData
+    );
+}
+```
+
+<br>
+
+Lança uma exceção que pode ser capturada pela classe **Exception** do framework.
+
+<br>
+
+- **PARÂMETROS**:
+
+  Este método não possui parâmetros.
+
+<br>
+
+- **RETORNO**:
+
+  Este método não retorna dados.
+
+
+
+
+
+<br><br>________________
+
+
+
+
+
+### onError()
+
+```php
+public function onError(array|string $message, int|string $code, array $additionalData = []): self
+{
+    $this->errorChain[] = function () use ($message, $code, $additionalData) {
+        if (Tools::typeOf($message) !== 'array') {
+            $message = [$message];
+        }
+        
+        $this->additionalData = $additionalData;
+        $this->failMessage = [array_shift($message), $code];
+        $this->messageFlagValues = $message ?? [];
+    };
+
+    return $this;
+}
+```
+
+<br>
+
+Cria uma mensagem personalizada para quando uma exceção **\PDOException** ocorrer.
+
+<br>
+
+- **PARÂMETROS**:
+
+  | Parâmetro | Tipo | Descrição |
+  | --- | --- | --- |
+  | `$message` | `array` `string` | A mensagem de erro personalizada. |
+  | `$code` | `int` `string` | O código, ou trecho da mensagem vinda do **\PDOException** informar. |
+  | `$additionalData` | `array` | Dados adicionais que serão repassados ao `catch` do **Exception** do framework. |
+
+<br>
+
+- **RETORNO**:
+
+  Retorna o próprio objeto do driver do banco de dados onde a `trait` foi importada.
+
+<br>
+
+- **EXPLICAÇÃO**:
+
+  - A mensagem só será mostrada se o código informado em **`$code`** coincidir com um código de erro do PDO ou do driver de banco de dados), ou com algum termo contido na mensagem de erro vinda do **\PDOException**.
+
+  - **Exemplo:**
+    Se o usuário tentar adicionar um valor que já existe em uma coluna **UNIQUE** de uma tabela do *MySQL*, o **\PDOException** irá retornar uma propriedade **`$e->errorInfo`** contendo os seguintes valores:
+
+    ```php
+    [
+        0 => '23000',                             // SQLSTATE (categoria do erro)
+        1 => 1062,                                // Código específico do driver (MySQL)
+        2 => "Duplicate entry 'valor' for key ..."// Mensagem descritiva
+    ]
+    ```
+
+  - Neste caso, pode-se utilizar o método `onError()` para criar uma mensagem personalizada baseando-se no erro SQLSTATE, no código específico do driver ou em qualquer parte da mensagem de erro:
+
+    **Exemplo:**
+    ```php
+    $db->onError('O valor informado já existe.', 23000);
+    // ou
+    $db->onError('O valor informado já existe.', 1062);
+    // ou
+    $db->onError('O valor informado já existe.', 'Duplicate entry');
+    ```
+
+  - Ou seja, o valor informado no parâmetro $code é que será crucial para a identificação de qual mensagem de erro personalizada será mostrada.
+
+
+
+
+
+
+<br><br>________________
+
+
+
+
+
 ### submit()
 
 ```php
@@ -706,10 +874,12 @@ public function submit(): self
 {
     $this->isConnected();
 
-    foreach (array_reverse($this->queryChain) as $key => $function) {
+    foreach ($this->queryChain as $key => $function) {
         $function();
         unset($this->queryChain[$key]);
     }
+
+    $this->errorChain = [];
 
     return $this;
 }
@@ -718,8 +888,6 @@ public function submit(): self
 <br>
 
 Executa toda a cadeia de consultas armazenada na propriedade `$queryChain`.
-
-A execução ocorre na ordem inversa, ou seja, do último método definido para o primeiro.
 
 <br>
 
@@ -912,10 +1080,8 @@ private function establishConnection(\PDO $pdo): void
         $this->connected = true;
 
     } catch (\PDOException $e) {
-        throw new Exception(
-            $this->filterPdoExceptionMessage($e->getMessage()),
-            'PDO'.$e->getCode()
-        );
+        $this->filterPdoExceptionMessage($e);
+        $this->throwError();
     }
 }
 ```
@@ -1235,10 +1401,39 @@ Este arquivo de configuração possui características que precisam ser cumprida
 ### filterPdoExceptionMessage()
 
 ```php
-private function filterPdoExceptionMessage(string $message): string
-    {
-        $message = preg_replace('/[\t\n]+/u', ' ', trim($message));
-        return str_replace(['%'], ['%%'], $message);
+private function filterPdoExceptionMessage(\PDOException $e): void
+{
+    $info = $e->errorInfo ?? [];
+    $sqlstateErrorCode = $e->getCode();
+    $driverErrorCode = $info[1] ?? null;
+    $constraintErrorCode = $info[2] ?? $e->getMessage();
+
+    if (empty($this->errorChain)) {
+        $message = preg_replace('/[\t\n]+/u', ' ', trim($e->getMessage()));
+        $message = str_replace('%', '%%', $message);
+        $this->failMessage = [$message, $e->getCode()];
+        
+        return;
+    }
+
+    foreach ($this->errorChain as $key => $function) {
+        $function();
+        unset($this->errorChain[$key]);
+
+        $message = $this->failMessage[0];
+        $code = $this->failMessage[1];
+
+        if (
+            $sqlstateErrorCode == $code ||
+            $driverErrorCode == $code ||
+            ($code && is_string($constraintErrorCode) && strpos($constraintErrorCode, (string)$code) !== false)
+        ) {
+            return;
+        }
+
+        $message = preg_replace('/[\t\n]+/u', ' ', trim($e->getMessage()));
+        $message = str_replace('%', '%%', $message);
+        $this->failMessage = [$message, $e->getCode()];
     }
 }
 ```
@@ -1247,19 +1442,21 @@ private function filterPdoExceptionMessage(string $message): string
 
 Limpa a mensagem de exceção do **PDO**, ajustando espaços vazios, quebras de linha e tabulações além de duplicar os caracteres `%` para evitar incompatibilidade com *flags* de substituição.
 
+Além disso, filtra o a exceção do **PDO** para, caso uma mensagem personalizada tenha sido definida via `onError()`, detecte o código de erro ou nome de constraint para exibir a mensagem personalizada ao invés da mensagem padrão do **PDO**.
+
 <br>
 
 - **PARÂMETROS**:
 
   | Parâmetro | Tipo | Descrição |
   | --- | --- | --- |
-  | `$message` | `string` | A mensagem de exceção gerada pelo **PDOException**. |
+  | `$e` | `\PDOException` | O objeto **PDOException** contendo a mensagem e outros dados da exceção. |
 
 <br>
 
 - **RETORNO**:
 
-  Retorna uma *string* com a mensagem limpa.
+  Retorna uma *string* com a mensagem limpa ou, se for o caso, a mensagem personalizada.
 
 
 

@@ -112,6 +112,7 @@ public static function run(): void
     Config::run();
     Router::run();
 
+    self::setTimezone();
     self::setOutputClass();
     self::checkForceRedirectTo();
     self::checkOffline();
@@ -189,6 +190,45 @@ private static function checkForceRedirectTo(): void
 <br>
 
 Verifica se a configuração `forceRedirectTo` está vazia. Caso não, a execução deve ser interrompida e a requisição redirecionada para o endereço especificado.
+
+<br>
+
+- **PARÂMETROS**:
+
+  Este método não possui parâmetros.
+
+<br>
+
+- **RETORNO**:
+
+  Este método não retorna dados.
+
+
+
+
+
+<br><br>________________
+
+
+
+
+
+### setTimezone()
+
+```php
+private static function setTimezone(): void
+{
+    $timezone = Config::get('timezone');
+
+    if ($timezone !== false && $timezone !== '') {
+        date_default_timezone_set($timezone);
+    }
+}
+```
+
+<br>
+
+Aplica a configuração de rota `timezone` se for definida.
 
 <br>
 

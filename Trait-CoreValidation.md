@@ -86,7 +86,7 @@ Inicializa o objeto já definindo uma mensagem de erro padrão.
 ### withMessage()
 
 ```php
-public function withMessage(string $message, int|null|string $code = null, $additionalData = []): self
+public function onError(string $message, int|null|string $code = null, $additionalData = []): self
 {
     $this->validationChain[] = function () use ($message, $code, $additionalData) {
         $this->additionalData = $additionalData;
@@ -99,7 +99,7 @@ public function withMessage(string $message, int|null|string $code = null, $addi
 
 <br>
 
-Cria um **Closure** que define uma mensagem de erro para caso o teste de validação falhe.
+Cria um **Closure** que define uma mensagem de erro para caso o teste de validação anterior falhe.
 
 <br>
 

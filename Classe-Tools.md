@@ -825,21 +825,182 @@ public static function arrayFlatten(array $list): array
 
 <br>
 
-Transforma um `array` multidimensional e um `array` simples. Chaves de `arrays` associativos são perdidos neste processo. 
+Transforma um `array` multidimensional em um `array` simples. Chaves de `arrays` associativos são perdidos neste processo. 
 
 <br>
 
 - **PARÂMETROS**:
 
   | Nome | Tipo | Descrição |
-  | --- | --- | --- |
-  | **`$list`** | `array` | A array que será processada. |
+    | --- | --- | --- |
+      | **`$list`** | `array` | A array que será processada. |
 
 <br>
 
 - **RETORNO**:
 
   Retorna uma `array` simples, com apenas uma dimensão.
+
+
+
+
+
+<br><br>________________
+
+
+
+
+
+### import()
+
+```php 
+public static function import(string $location, mixed $defaultValue): mixed
+{
+    return file_exists(PROJECT_DIR.'/'.$location) ? require $location : $defaultValue;
+}
+```
+
+<br>
+
+Importa um arquivo **`.php`** através de **`require`** apenas se o existir. Do contrário, retorna o valor padrão informado.
+
+<br>
+
+- **PARÂMETROS**:
+
+  | Nome | Tipo | Descrição |
+    | --- | --- | --- |
+      | **`$location`** | `string` | O local onde o arquivo está partindo do **`PROJECT_DIR`**. |
+      | **`$defaultValue`** | `mixed` | O dado a ser retornado quando o arquivo não existir. |
+
+<br>
+
+- **RETORNO**:
+
+  Importa o arquivo especificado ou um valor de qualquer tipo que for informado em **`$defaultValue`**.
+
+
+
+
+
+<br><br>________________
+
+
+
+
+
+### trimLeft()
+
+```php 
+public static function trimLeft(string $string, ...$replacementList): string
+{
+    $replacementList = array_map('preg_quote', $replacementList);
+
+    return preg_replace('/^('.implode('|', $replacementList).')\b\s*/i', '', $string);
+}
+```
+
+<br>
+
+Limpa o começo da `string`, removendo todos os caracteres informados.
+
+<br>
+
+- **PARÂMETROS**:
+
+  | Nome | Tipo | Descrição |
+    | --- | --- | --- |
+      | **`$string`** | `string` | A string a ser filtrada. |
+      | **`$replacementList`** | `array` | Os caracteres a serem removidos. |
+
+<br>
+
+- **RETORNO**:
+
+  Retorna a `string` filtrada.
+
+
+
+
+
+<br><br>________________
+
+
+
+
+
+### trimRight()
+
+```php 
+public static function trimRight(string $string, ...$replacementList): string
+{
+    $replacementList = array_map('preg_quote', $replacementList);
+
+    return preg_replace('/('.implode('|', $replacementList).')\b\s*$/i', '', $string);
+}
+```
+
+<br>
+
+Limpa o final da `string`, removendo todos os caracteres informados.
+
+<br>
+
+- **PARÂMETROS**:
+
+  | Nome | Tipo | Descrição |
+    | --- | --- | --- |
+      | **`$string`** | `string` | A string a ser filtrada. |
+      | **`$replacementList`** | `array` | Os caracteres a serem removidos. |
+
+<br>
+
+- **RETORNO**:
+
+  Retorna a `string` filtrada.
+
+
+
+
+
+<br><br>________________
+
+
+
+
+
+### trimBoth()
+
+```php 
+public static function trimBoth(string $string, ...$replacementList): string
+{
+    $replacementList = array_map('preg_quote', $replacementList);
+
+    $string = preg_replace('/^('.implode('|', $replacementList).')\b\s*/i', '', $string);
+    $string = preg_replace('/('.implode('|', $replacementList).')\b\s*$/i', '', $string);
+
+    return $string;
+}
+```
+
+<br>
+
+Limpa o começo e o final da `string`, removendo todos os caracteres informados.
+
+<br>
+
+- **PARÂMETROS**:
+
+  | Nome | Tipo | Descrição |
+    | --- | --- | --- |
+      | **`$string`** | `string` | A string a ser filtrada. |
+      | **`$replacementList`** | `array` | Os caracteres a serem removidos. |
+
+<br>
+
+- **RETORNO**:
+
+  Retorna a `string` filtrada.
 
 
 
