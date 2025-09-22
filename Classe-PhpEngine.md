@@ -127,7 +127,7 @@ public function print(int|string $key) : void
         case 'object':
         case 'boolean':
         case 'null':
-            throw new Exception(self::VIEW_INVALID_PRINT_DATA);
+            throw new Exception(Message::get('VIEW_INVALID_PRINT_DATA'));
     }
 
     echo htmlspecialchars($data, ENT_QUOTES, 'UTF-8');
