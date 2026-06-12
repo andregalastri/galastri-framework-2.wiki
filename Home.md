@@ -4,12 +4,19 @@
 
 
 
+# Esta wiki não está mais sendo atualizada.
+### Acesse abaixo a nova página da documentação:
+### [https://framework.andregalastri.com.br](https://framework.andregalastri.com.br/?id=20260608152530-tqnoujh)
+
+
+<br>
+<br>
+<br>
+<br>
+<br>
+
+
 # Galastri Framework
-[![Licença MIT](https://img.shields.io/badge/Licença-MIT-yellow.svg)](https://github.com/andregalastri/galastri-framework/blob/master/galastri/LICENSE) [![Static Badge](https://img.shields.io/badge/Documentação-Wiki-09f)](https://github.com/andregalastri/galastri-framework-2/wiki)
-
-
-
-
 
 ## Sobre
 Este é um simples microframework PHP 8 criado como um estudo de caso para desenvolver webapps e websites.
