@@ -47,7 +47,7 @@ Campos admitem `bool|int|null|string`. Um array de permissões não pode ser pas
 
 `remove($tag)` remove a autenticação daquela tag, expira seu cookie e limpa o estado preparado correspondente. É a operação adequada quando a intenção é encerrar uma autenticação específica.
 
-`destroy()` percorre todos os cookies recebidos e tenta expirā-los com os atributos usados pelo módulo, além de limpar e destruir a sessão e o estado estático. Seu alcance é maior; ele não equivale a remover só uma tag e não garante apagar cookies com atributos de domínio ou caminho diferentes.
+`destroy()` percorre todos os cookies recebidos e tenta expirá-los com os atributos usados pelo módulo, além de limpar e destruir a sessão e o estado estático. Seu alcance é maior; ele não equivale a remover só uma tag e não garante apagar cookies com atributos de domínio ou caminho diferentes.
 
 ## Registro e fechamento de sessão
 
