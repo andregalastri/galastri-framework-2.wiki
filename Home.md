@@ -4,7 +4,7 @@
 
 Esta Wiki ensina a **entender, investigar e evoluir o Galastri Framework**. O ponto de partida é o código do projeto: acompanhamos como uma requisição vira uma rota, uma configuração, uma chamada de controller e, por fim, uma resposta.
 
-O texto foi reescrito do zero para esta edição. A documentação original fornecida pelo autor foi usada para recuperar a proposta e os objetivos; os contratos técnicos são fundamentados no commit identificado em [Base desta edição](Base-desta-edicao).
+O texto foi reescrito do zero para esta edição. A documentação original fornecida pelo autor foi usada para recuperar a proposta e os objetivos; os contratos técnicos são fundamentados no commit identificado em [Base desta edição](/andregalastri/galastri-framework-2/wiki/Base-desta-edicao).
 
 ## Para quem é este material
 
@@ -16,11 +16,11 @@ Para quem pretende corrigir um defeito, revisar uma contribuição, implementar 
 
 | Objetivo | Comece por |
 | --- | --- |
-| Montar o ambiente e abrir o projeto | [Ambiente local](Ambiente-local) |
-| Estudar o framework em sequência | [Roteiro de estudo](Roteiro-de-estudo) |
-| Entender sua proposta | [Visão geral e filosofia](Visão-Geral) |
-| Localizar uma responsabilidade | [Estrutura de pastas](Estrutura-de-pastas) |
-| Conferir a versão técnica documentada | [Base desta edição](Base-desta-edicao) |
+| Montar o ambiente e abrir o projeto | [Ambiente local](/andregalastri/galastri-framework-2/wiki/Ambiente-local) |
+| Estudar o framework em sequência | [Roteiro de estudo](/andregalastri/galastri-framework-2/wiki/Roteiro-de-estudo) |
+| Entender sua proposta | [Visão geral e filosofia](/andregalastri/galastri-framework-2/wiki/Vis%C3%A3o-Geral) |
+| Localizar uma responsabilidade | [Estrutura de pastas](/andregalastri/galastri-framework-2/wiki/Estrutura-de-pastas) |
+| Conferir a versão técnica documentada | [Base desta edição](/andregalastri/galastri-framework-2/wiki/Base-desta-edicao) |
 
 ## Como os exemplos devem ser usados
 
@@ -43,4 +43,4 @@ O comportamento implementado é descrito mesmo quando possui limitações. Uma s
 
 ---
 
-[Início](Home) · [Roteiro de estudo](Roteiro-de-estudo) · [Base desta edição](Base-desta-edicao)
+[Início](/andregalastri/galastri-framework-2/wiki/Home) · [Roteiro de estudo](/andregalastri/galastri-framework-2/wiki/Roteiro-de-estudo) · [Base desta edição](/andregalastri/galastri-framework-2/wiki/Base-desta-edicao)
