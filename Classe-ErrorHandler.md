@@ -42,6 +42,11 @@ Um código de exceção como `PERMISSION_DENIED` não é convertido automaticame
 
 Por isso GD faz parte dos requisitos do projeto: não é usado apenas por uma eventual aplicação de imagens. A apresentação File depende também do suporte à fonte e dos recursos em `galastri/misc/`.
 
+No PHP 8.5, `imagedestroy()` é depreciado. A implementação atual ainda o chama durante a apresentação File. Um aviso emitido antes de enviar o cabeçalho PNG pode contaminar o corpo e impedir a resposta gráfica correta; esse ramo exige revisão específica no ambiente nativo. [Referência oficial do PHP](https://www.php.net/manual/en/function.imagedestroy.php).
+
+O runtime isolado usado nesta edição possui GD, mas não suporte FreeType. Por isso ele confirmou a dependência e os avisos, sem validar a apresentação PNG final. Os testes de contenção de arquivos verificaram status e ausência do conteúdo externo, não a aparência gráfica do erro. [Como consultar os recursos de GD](https://www.php.net/manual/en/function.gd-info.php).
+
+
 ## Logs
 
 Se `createLogsOnError` estiver ativo, o framework escreve `logs/ErrorHandler-AAAA-MM-DD.log`, com a informação técnica original. A implementação insere a ocorrência no início e solicita permissões restritas para novos arquivos.
