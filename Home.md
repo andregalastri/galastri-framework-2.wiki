@@ -22,6 +22,14 @@ Para quem pretende corrigir um defeito, revisar uma contribuição, implementar 
 | Localizar uma responsabilidade | [Estrutura de pastas](/andregalastri/galastri-framework-2/wiki/Estrutura-de-pastas) |
 | Conferir a versão técnica documentada | [Base desta edição](/andregalastri/galastri-framework-2/wiki/Base-desta-edicao) |
 
+## O curso em três percursos
+
+**Aprender:** siga o roteiro em ordem, montando o ambiente e acompanhando as experiências. Cada capítulo conecta uma entrada concreta aos componentes que a processam.
+
+**Consultar:** use o menu lateral para ir direto à classe, trait ou configuração. O [índice da API](/andregalastri/galastri-framework-2/wiki/Indice-da-API) reúne as 291 declarações de métodos das 31 classes e traits do commit de referência, incluindo a visibilidade dos pontos internos.
+
+**Contribuir:** use os [laboratórios](/andregalastri/galastri-framework-2/wiki/Laboratorio-testes), o [diagnóstico](/andregalastri/galastri-framework-2/wiki/Diagnostico) e o [roteiro de contribuição](/andregalastri/galastri-framework-2/wiki/Contribuicao) para preparar uma mudança pequena, explicável e verificável. Consulte também a [evidência de validação](/andregalastri/galastri-framework-2/wiki/Validacao-desta-edicao).
+
 ## Como os exemplos devem ser usados
 
 Os exemplos de aplicação são laboratórios para observar o núcleo. Quando um capítulo manda criar um controller, uma rota ou `teste.php`, isso significa **na sua cópia local de estudo**. Não significa que esses arquivos já façam parte do repositório ou que esta documentação tenha modificado o código do framework.
