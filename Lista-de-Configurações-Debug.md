@@ -1,331 +1,55 @@
-![Logo do Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-header.png)
+> **Aviso:** Este conteúdo foi gerado por IA e está sendo revisado e corrigido por um humano.
 
+# Configurações do contexto debug
 
+Os valores abaixo vêm das definições desta edição. O arquivo de rotas da aplicação pode substituir parte deles durante o percurso.
 
+| Nome | Tipo admitido | Valor padrão | Efeito ou limite |
+| --- | --- | --- | --- |
+| `displayErrors` | `bool` | `false` | Libera detalhes técnicos da mensagem, arquivo e linha na apresentação do erro. |
+| `stopOnWarnings` | `bool` | `true` | Quando verdadeiro, avisos também encerram a execução depois da apresentação. |
+| `showTrace` | `bool` | `false` | Exibe trace somente quando displayErrors também estiver ativo. |
+| `performanceAnalysis` | `bool` | `false` | Definida, mas sem analisador de performance ativo no fluxo consultado. |
+| `useErrorHandler` | `bool` | `true` | Definida, mas não desativa o registro incondicional do ErrorHandler no bootstrap. |
+| `createLogsOnError` | `bool` | `true` | Controla a criação do log do framework depois da apresentação do erro. |
 
+## Definição não equivale a recurso ativo
 
-# Lista de configurações
+`displayErrors`, `stopOnWarnings`, `showTrace` e `createLogsOnError` são aplicadas pelo Router e consumidas pelo ErrorHandler. `performanceAnalysis` e `useErrorHandler` existem como definições, mas suas leituras no fluxo de roteamento estão comentadas e o bootstrap registra o handler independentemente da flag.
 
-O framework é configurado por meio do arquivo de configuração de rotas, permitindo que cada rota tenha definições próprias de forma flexível.
+Por isso, definir `useErrorHandler => false` na árvore atual não implementa uma desativação geral do mecanismo. Não documente essa opção como interruptor funcional sem alterar e testar seu consumidor.
 
-As configurações são organizadas em quatro contextos: `route`, `node` e `endpoint`, que controlam o roteamento e o processamento de requisições, e `debug`, voltado para configurações de depuração.
-
-
-
-
-
-<br><hr><br>
-
-
-
-
-
-## Contexto `debug`
-
-Trata-se de uma extensão do contexto `route`, pois seu funcionamento é idêntico. Porém,conceitualmente, é um contexto separado, já que trata de configurações de depuração, não de rota e processamento de requisições.
-
-
-
-
-
-<br><br>________________
-
-
-
-
-
-### `displayErrors`
-
-- Tipo: `bool`
-- Valor padrão: `false`
-
-<br>
-
-Define se mensagens de erros serão mostrados integralmente quando **`true`** ou se apenas uma mensagem genérica será mostrada.
-
-<br>
-
-**Exemplo:**
+## Ambiente de estudo
 
 ```php
 <?php
-
 return [
     '/' => [
         'displayErrors' => true,
-        'output' => 'view',
-
-        '@main' => [
-            // Configuração do endpoint principal
-        ],
-
-        // Outros nodes ou endpoints
-    ],
-];
-
-```
-
-No exemplo acima, caso haja algum erro na programação PHP ou qualquer outro tipo de erro no projeto, as mensagens de erros serão mostradas de forma detalhada.
-
-Isso é excelente para desenvolvimento, mas para produção pode ser um grande problema de segurança, já que dados sensíveis podem ser exibidos.
-
-Uma característica importante é que o parâmetro pode ser configurado por rota, ou seja, é possível habilitar ou desabilitar a apresentação erros apenas para determinadas rotas.
-
-<br>
-
-**Exemplo:**
-
-```php
-<?php
-
-return [
-    '/' => [
-        'output' => 'view',
-
-        '@main' => [
-            // Configuração do endpoint principal
-        ],
-
-        '@listar' => [
-            'displayErrors' => true,
-
-            // Configuração do endpoint listar
-        ],
-
-        // Outros nodes ou endpoints
-    ],
-];
-```
-
-Supondo que a URL **`www.dominio.com/listar`** esteja com algum erro, o exemplo acima permite a exibição das mensagens de erro apenas para esta rota, mantendo as demais com o comportamento padrão.
-
-
-
-
-
-<br><br>________________
-
-
-
-
-
-### `stopOnWarnings`
-
-- Tipo: `bool`
-- Valor padrão: `true`
-
-<br>
-
-Altera o comportamento padrão do PHP de prosseguir com a execução do código mesmo havendo erros de nível *warning*. Ao habilitar este parâmetro como `true`, este comportamento é alterado, e a execução do código é interrompida em erros de nível *warning*.
-
-<br>
-
-**Exemplo:**
-
-```php
-<?php
-
-return [
-    '/' => [
-        'stopOnWarnings' => true,
-        'output' => 'view',
-
-        '@main' => [
-            // Configuração do endpoint principal
-        ],
-
-        // Outros nodes ou endpoints
-    ],
-];
-
-```
-
-No exemplo acima, caso haja algum erro de nível *warning* na programação PHP ou qualquer outro tipo de erro no projeto, a execução do código será interrompida.
-
-Uma característica importante é que o parâmetro pode ser configurado por rota, ou seja, é possível habilitar ou desabilitar o comportamento citado apenas para determinadas rotas.
-
-<br>
-
-**Exemplo:**
-
-```php
-<?php
-
-return [
-    '/' => [
-        'output' => 'view',
-
-        '@main' => [
-            // Configuração do endpoint principal
-        ],
-
-        '@listar' => [
-            'stopOnWarnings' => false,
-
-            // Configuração do endpoint listar
-        ],
-
-        // Outros nodes ou endpoints
-    ],
-];
-```
-
-Supondo que a URL **`www.dominio.com/listar`** esteja com algum erro de nível *warning*, o exemplo acima não irá parar a execução do código, mas apenas para esta rota. Para as demais, o comportamento será o padrão do framework, ou seja, irá parar a execução.
-
-
-
-
-
-<br><br>________________
-
-
-
-
-
-### `showTrace`
-
-- Tipo: `bool`
-- Valor padrão: `false`
-
-<br>
-
-Define se o relatório de erros irá mostrar também o *trace route* do erro. Caso seja `true`, o framework irá tentar imprimir o *trace route* junto com o relatório de erros. Caso `false`, o *trace route* é omitido.
-
-<br>
-
-**Exemplo:**
-
-```php
-<?php
-
-return [
-    '/' => [
         'showTrace' => true,
-        'output' => 'view',
-
-        '@main' => [
-            // Configuração do endpoint principal
-        ],
-
-        // Outros nodes ou endpoints
-    ],
-];
-
-```
-
-No exemplo acima, caso haja algum erro na programação PHP ou qualquer outro tipo de erro no projeto, o *trace route* será mostrado junto com a mensagem de erro.
-
-Uma característica importante é que o parâmetro pode ser configurado por rota, ou seja, é possível habilitar ou desabilitar o comportamento citado apenas para determinadas rotas.
-
-<br>
-
-**Exemplo:**
-
-```php
-<?php
-
-return [
-    '/' => [
-        'output' => 'view',
-
-        '@main' => [
-            // Configuração do endpoint principal
-        ],
-
-        '@listar' => [
-            'showTrace' => true,
-
-            // Configuração do endpoint listar
-        ],
-
-        // Outros nodes ou endpoints
-    ],
-];
-```
-
-Supondo que a URL **`www.dominio.com/listar`** esteja com algum erro, o exemplo acima irá apresentar também o *trace route* junto com a mensagem de erro.
-
-
-
-
-
-<br><br>________________
-
-
-
-
-
-### `createLogsOnError`
-
-- Tipo: `bool`
-- Valor padrão: `true`
-
-<br>
-
-Habilita ou desabilita a geração de logs de erros na pasta **`/logs`**.
-
-<br>
-
-**Exemplo:**
-
-```php
-<?php
-
-return [
-    '/' => [
         'createLogsOnError' => true,
-        'output' => 'view',
-
-        '@main' => [
-            // Configuração do endpoint principal
-        ],
-
-        // Outros nodes ou endpoints
-    ],
-];
-
-```
-
-No exemplo acima, caso haja algum erro na programação PHP ou qualquer outro tipo de erro no projeto, um log contendo as informações do erro será salvo na pasta **`/logs`**.
-
-Uma característica importante é que o parâmetro pode ser configurado por rota, ou seja, é possível habilitar ou desabilitar o comportamento citado apenas para determinadas rotas.
-
-<br>
-
-**Exemplo:**
-
-```php
-<?php
-
-return [
-    '/' => [
-        'output' => 'view',
-
-        '@main' => [
-            // Configuração do endpoint principal
-        ],
-
-        '@listar' => [
-            'createLogsOnError' => true,
-
-            // Configuração do endpoint listar
-        ],
-
-        // Outros nodes ou endpoints
+        '@main' => [],
     ],
 ];
 ```
 
-Supondo que a URL **`www.dominio.com/listar`** esteja com algum erro, o exemplo acima irá salvar um arquivo de log apenas para erros desta rota.
+A aplicação inicial já usa `displayErrors => true` na raiz. Para um atendimento público, revise a política de exposição de detalhes. Logs preservam informação técnica mesmo quando a apresentação é genérica.
 
+## Falhas antes de a rota carregar
 
+O ErrorHandler consulta `Config::get('displayErrors', false)`. Antes de as definições ou a rota existirem, o fallback impede depender de uma configuração ausente. Porém, `public/index.php` ativa a exibição PHP antes do registro do handler; falhas muito iniciais ainda podem escapar desse tratamento.
 
+Uma exceção de validação pode forçar a exibição de sua mensagem sem liberar arquivo, linha e trace. Essa regra é específica e está explicada nas referências de Validation e Exception.
 
+## Avisos e continuidade
 
-<br><br><br>
+Com `stopOnWarnings => false`, determinados avisos são apresentados e a execução pode continuar. Isso não significa que JSON continue válido depois de um bloco de erro já impresso. Para respostas estruturadas, investigue a causa do aviso e observe o corpo completo, não apenas o status final.
 
+## Onde conferir no código
 
+- [`galastri/core/config/definitions/debug.php`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/galastri/core/config/definitions/debug.php)
+- [`galastri/core/Router.php`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/galastri/core/Router.php)
 
+---
 
-
-![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)
+[Início](/andregalastri/galastri-framework-2/wiki/Home) · [Roteiro de estudo](/andregalastri/galastri-framework-2/wiki/Roteiro-de-estudo) · [Base desta edição](/andregalastri/galastri-framework-2/wiki/Base-desta-edicao)
