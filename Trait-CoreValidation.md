@@ -1,234 +1,55 @@
-![Logo do Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-header.png)
+> **Aviso:** Este conteúdo foi gerado por IA e está sendo revisado e corrigido por um humano.
 
+# CoreValidation — execução inversa da cadeia
 
+## Montagem e execução são momentos separados
 
+Os métodos de regra acrescentam closures a `validationChain`. `onError()` também acrescenta uma closure, cuja função é configurar mensagem, código e dados adicionais. Ao chamar `validate($value)`, o objeto armazena o valor e percorre `array_reverse($validationChain)`.
 
-
-# Trait `CoreValidation`
-
-Localizado em `galastri/modules/validation/traits/CoreValidation.php`.
-
-- A `trait` **CoreValidation** é a base que contém as propriedades e métodos para validar dados.
-
-- Optou-se pelo formato de `trait` para permitir a reutilização do código em múltiplas classes validadoras.
-
-
-
-
-
-<br><hr><br>
-
-
-
-
-
-## Propriedades
+## Uma cadeia vista de trás para frente
 
 ```php
-private array $validationChain = [];
-private mixed $value = null;
-private array $failMessage;
-private array $messageFlagValues = [];
-private array $additionalData = [];
+$validator->minLength(3)
+    ->onError('Texto muito curto.')
+    ->maxLength(10)
+    ->onError('Texto muito longo.');
 ```
 
-<br>
+A execução é:
 
-| Nome | Tipo | Descrição |
-| --- | --- | --- |
-| **`$validationChain`** |  `array` | O conjunto de validações e mensagens armazenados em **Closures** e em sequência. |
-| **`$value`** |  `mixed` | O valor que será testado. |
-| **`$failMessage`** |  `array` | A mensagem de erro usado pelo método `withMessage()`, formado pelas chaves:<br> [0]: A mensagem de texto.<br>[1]: O código do erro (opcional) |
-| **`$messageFlagValues`** |  `array` | Dados que serão repassados ao método `withMessage()` para que eles substituam flags `%` que a mensagem opcionalmente contiver. |
-| **`$additionalData`** |  `array` | Dados que serão repassados ao método `withMessage()` para que sejam repassados ao `Exception`, podendo ser recuperados através do método `getData()` dentro do `catch`. |
+| Ordem real | Ação |
+| --- | --- |
+| 1 | Seleciona a mensagem “Texto muito longo.” |
+| 2 | Verifica `maxLength(10)`. |
+| 3 | Seleciona a mensagem “Texto muito curto.” |
+| 4 | Verifica `minLength(3)`. |
 
+A primeira regra escrita não é necessariamente a primeira regra executada. Isso afeta qual falha aparece se um valor não atende a várias regras, e também quando uma regra pressupõe que outra já verificou o tipo ou a ausência.
 
+## Não depender de uma verificação anterior imaginária
 
+Se uma regra chama `mb_strlen()` e outra rejeita um valor ausente, posicioná-las visualmente na ordem desejada não basta. Verifique a ordem invertida que de fato será executada. Para um valor de tipo inadequado, a falha pode ser um erro PHP da operação antes de chegar à mensagem pretendida.
 
+Um teste útil fornece `null`, array, string vazia e um valor válido, além do caso comum de tamanho incorreto.
 
-<br><hr><br>
+## throwError
 
+A rotina ativa o sinal estático de exibição de mensagem da Validation e lança a Exception do framework. Se o template tiver placeholders, usa `messageFlagValues`; caso contrário, envia a mensagem e dados adicionais diretamente.
 
+As regras especializadas preenchem `messageFlagValues` conforme sua falha. Uma mensagem personalizada com uma quantidade arbitrária de placeholders pode não corresponder aos valores que a regra oferece. Prefira uma mensagem literal de negócio quando não precisar desses detalhes técnicos.
 
+## Persistência e retorno
 
+`validate()` retorna `void`; uma cadeia vazia é aceita sem ação. A implementação não limpa as regras depois do sucesso ou falha. Essa persistência pode ser útil para aplicar o mesmo contrato a vários valores, mas exige objetos distintos para contratos distintos.
 
-## Métodos
+O construtor prepara a mensagem padrão por `Message::get('VALIDATION_FAIL')`. Ao mudar a execução da cadeia, teste mensagens por regra e o consumo do sinal `displayError`, além da rejeição do dado.
 
-### __construct()
+## Onde conferir no código
 
-```php
-public function __construct()
-{
-    $this->failMessage = Message::get('VALIDATION_FAIL');
-}
-```
+- [`galastri/modules/validation/traits/CoreValidation.php`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/galastri/modules/validation/traits/CoreValidation.php)
+- [`galastri/modules/Validation.php`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/galastri/modules/Validation.php)
+- [`galastri/extensions/Exception.php`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/galastri/extensions/Exception.php)
 
-<br>
+---
 
-Inicializa o objeto já definindo uma mensagem de erro padrão.
-
-<br>
-
-- **PARÂMETROS**:
-
-  Este método não possui parâmetros.
-
-
-
-
-
-<br><br>________________
-
-
-
-
-
-### withMessage()
-
-```php
-public function onError(string $message, int|null|string $code = null, $additionalData = []): self
-{
-    $this->validationChain[] = function () use ($message, $code, $additionalData) {
-        $this->additionalData = $additionalData;
-        $this->failMessage = [$message, $code ?? $this->failMessage[1]];
-    };
-
-    return $this;
-}
-```
-
-<br>
-
-Cria um **Closure** que define uma mensagem de erro para caso o teste de validação anterior falhe.
-
-<br>
-
-- **PARÂMETROS**:
-
-  | Parâmetro | Tipo | Descrição |
-  | --- | --- | --- |
-  | `$message` | `string` | A mensagem de erro. |
-  | `$code` | `int` `null` `string` | O código do erro. |
-  | `$additionalData` | `array` | Valores a serem repassados ao `catch` do `Exception`. |
-
-<br>
-
-- **RETORNO**:
-
-  Retorna o próprio objeto da classe de validação onde a `trait` foi importada.
-
-
-
-
-
-<br><br>________________
-
-
-
-
-
-### validate()
-
-```php
-public function validate(mixed $value): void
-{
-    $this->value = $value;
-
-    if (empty($this->validationChain)) {
-        return;
-    }
-
-    foreach (array_reverse($this->validationChain) as $validation) {
-        $validation();
-    }
-}
-```
-
-<br>
-
-Executa toda a cadeia de validação armazenada na propriedade `$validationChain`, testando o valor informado.
-
-A execução ocorre na ordem inversa, ou seja, do último validador definido para o primeiro.
-
-<br>
-
-- **PARÂMETROS**:
-
-  | Parâmetro | Tipo | Descrição |
-  | --- | --- | --- |
-  | `$value` | `mixed` | O valor que será testado. |
-
-<br>
-
-- **RETORNO**:
-
-  Este método não retorna dados.
-
-
-
-
-
-<br><br>________________
-
-
-
-
-
-### throwError()
-
-```php
-private function throwError(): void
-{
-    Validation::$displayError = true;
-
-    if (Exception::hasFlags($this->failMessage[0])) {
-        throw new Exception(
-            $this->failMessage, $this->messageFlagValues, $this->additionalData
-        );
-    }
-    
-    throw new Exception(
-        $this->failMessage, $this->additionalData
-    );
-}
-```
-
-<br>
-
-Método interno que abstrai o lançamento de exceções.
-
-<br>
-
-- **PARÂMETROS**:
-
-  Este método não possui parâmetros
-
-<br>
-
-- **RETORNO**:
-
-  Este método não retorna dados.
-
-<br>
-
-- **EXPLICAÇÃO**:
-
-  - Este método, quando chamado, define que a propriedade `$displayError` da classe **Validation** é `true`.
-  
-    - Isso é necessário para sobrepor a configuração de rota `displayError`, que pode (e deve) estar como `false`, o que oculta as mensagens de erro.
-
-    - Desta forma, a mensagem de erro definida pelo usuário é mostrada.
-
-    - Esta sobreposição, porém, só tem efeito sobre a mensagem, as demais informações regidas pela configuração de rota `displayError` não são sobrepostas.
-
-
-
-
-
-<br><br><br>
-
-
-
-
-
-![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)
+[Início](/andregalastri/galastri-framework-2/wiki/Home) · [Roteiro de estudo](/andregalastri/galastri-framework-2/wiki/Roteiro-de-estudo) · [Base desta edição](/andregalastri/galastri-framework-2/wiki/Base-desta-edicao)
