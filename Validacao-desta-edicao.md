@@ -49,6 +49,12 @@ As verificações de estrutura conferem o aviso no início de cada página, o fe
 
 A publicação usa commits da Wiki. A revisão visual inclui o aviso, o menu lateral customizado, tabelas, exemplos e a separação da área reservada a usuários.
 
+## Verificação adicional da apresentação gráfica de erro
+
+O runtime utilizado possui GD sem FreeType. Ao executar o ramo de erro File com `E_ALL`, `imagettftext()` emitiu um aviso de ausência desse suporte; no PHP 8.5 também foram observados os avisos de depreciação de `imagedestroy()`. A resposta PNG final não foi validada nesse runtime.
+
+Essa verificação adicional registra uma limitação do ambiente e um ponto de compatibilidade do código; ela não está incluída entre os 58 cenários funcionais aprovados. Os cenários de arquivo proibido conferem o status e que o conteúdo externo não tenha sido entregue. Uma resposta gráfica íntegra requer outra verificação com GD/FreeType e a política real de avisos do PHP.
+
 ## O que depende do ambiente do colaborador
 
 Os comandos de instalação de sistema, o provisionamento de MySQL/MariaDB, os testes de integração nativa Apache/Nginx/PHP-FPM, a confiança do certificado em cada sistema e o comportamento de aceitação de cookies de cada navegador precisam ser conferidos no ambiente montado pelo colaborador.
