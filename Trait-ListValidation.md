@@ -1,101 +1,46 @@
-![Logo do Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-header.png)
+> **Aviso:** Este conteúdo foi gerado por IA e está sendo revisado e corrigido por um humano.
 
+# ListValidation — lista permitida com comparação estrita
 
+## Regra disponível
 
-
-
-# Trait `ListValidation`
-
-Localizado em `galastri/modules/validation/traits/ListValidation.php`.
-
-- A `trait` **ListValidation** contém métodos para validar lista de dados.
-
-- Optou-se pelo formato de `trait` para permitir a reutilização do código em múltiplas classes validadoras.
-
-
-
-
-
-<br><hr><br>
-
-
-
-
-
-## Propriedades
-
-Esta `trait` não possui propriedades.
-
-
-
-
-
-<br><hr><br>
-
-
-
-
-
-## Métodos
-
-### restrictList()
+`restrictList(int|string ...$valueList): self` registra a exigência de que o valor pertença à lista. No momento da verificação, usa `in_array(..., true)`.
 
 ```php
-public function restrictList(int|string ...$valueList): self
-{
-    $this->validationChain[] = function () use ($valueList) {
-        $value = $this->value;
-        $valueList = Tools::arrayFlatten($valueList);
-
-        if (!in_array($value, $valueList, true)) {
-            $this->messageFlagValues = [$value, implode(', ', $valueList)];
-            $this->throwError();
-        }
-    };
-
-    return $this;
-}
+Validation::string()
+    ->restrictList('rascunho', 'publicado', 'arquivado')
+    ->onError('Situação inválida.')
+    ->validate($situacao);
 ```
 
-<br>
+A regra não altera maiúsculas, espaços ou tipo do valor. `'Publicado'` não é a mesma string que `'publicado'`.
 
-Testa se o valor faz parte de uma lista de valores permitidos. Caso não seja, uma exceção é lançada.
+## Números e strings
 
-<br>
+Uma lista com `1` não admite automaticamente `'1'`. Isso importa ao ler valores de URL, que normalmente chegam como texto. Decida se o contrato é textual ou se haverá conversão e validação numérica antes da comparação.
 
-- **PARÂMETROS**:
+## Limite da assinatura
 
-  | Parâmetro | Tipo | Descrição |
-  | --- | --- | --- |
-  | `$valueList` | `array` | A lista de valores permitidos. |
+O código chama `Tools::arrayFlatten()` internamente, mas a assinatura pública variádica aceita `int|string`, não array. Assim, `restrictList(['a', 'b'])` não é a forma de chamada admitida pela assinatura atual.
 
-<br>
+Para uma lista já preparada, use desempacotamento e confira seus tipos:
 
-- **RETORNO**:
+```php
+$allowed = ['rascunho', 'publicado'];
+Validation::string()->restrictList(...$allowed)->validate($situacao);
+```
 
-  Retorna o próprio objeto da classe de validação onde a `trait` foi importada.
+O fato de uma implementação interna saber achatar arrays não amplia automaticamente os tipos que PHP permite passar ao método.
 
-<br>
+## Casos de manutenção
 
-- **FLAGS DO withMessage()**:
+Teste correspondência exata, string com caixa diferente, inteiro versus string numérica, valor ausente e lista vazia. A lista vazia não possui valor admitido e rejeita o que for verificado.
 
-  - Este método lança uma exceção em caso de erro, cuja mensagem pode ser configurada pelo método `withMessage()`.
+## Onde conferir no código
 
-  - É(são) repassado(s) o(s) seguinte(s) valor(es) que pode(m) ser capturado(s) por flags `%` via `withMessage()`
+- [`galastri/modules/validation/traits/ListValidation.php`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/galastri/modules/validation/traits/ListValidation.php)
+- [`galastri/modules/Tools.php`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/galastri/modules/Tools.php)
 
-    | Flag por posição | Descrição |
-    | --- | --- |
-    | `%1` | O valor testado. |
-    | `%2` | A lista de valores permitidos. |
+---
 
-
-
-
-
-<br><br><br>
-
-
-
-
-
-![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)
+[Início](/andregalastri/galastri-framework-2/wiki/Home) · [Roteiro de estudo](/andregalastri/galastri-framework-2/wiki/Roteiro-de-estudo) · [Base desta edição](/andregalastri/galastri-framework-2/wiki/Base-desta-edicao)
