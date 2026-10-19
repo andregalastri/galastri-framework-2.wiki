@@ -1,132 +1,57 @@
-![Logo do Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-header.png)
+> **Aviso:** Este conteúdo foi gerado por IA e está sendo revisado e corrigido por um humano.
 
+# BrowserCache — validação HTTP e conteúdo autenticado
 
+## Responsabilidade
 
+A trait contém duas rotinas privadas estáticas: política para autenticação e comparação de ETag. Ela é usada pelas classes de saída, mas cada uma escolhe quais rotinas chama.
 
+| Saída | Uso efetivo no commit |
+| --- | --- |
+| View | Verifica ETag depois da renderização. |
+| File renderizado | Verifica ETag depois de carregar o conteúdo. |
+| File como download | Aplica a política de autenticação. |
+| Json e Json streaming | Aplicam a política de autenticação; não chamam a comparação de ETag. |
 
-# Trait `BrowserCache`
+## Conteúdo autenticado
 
-Localizado em `galastri/core/output/traits/BrowserCache.php`.
+Se `Config::get('authTag')` não for vazio, a política envia `Cache-Control: private, no-store` quando cabeçalhos ainda não foram enviados e remove Expires, ETag e Last-Modified naquele momento.
 
-- A `trait` **BrowserCache** contém métodos para verificar o armazenamento de conteúdos no cache do navegador.
+Essa decisão depende da configuração da rota, não de adivinhar se um array contém dados pessoais. Uma resposta personalizada sem `authTag` precisa de sua própria política apropriada.
 
-- Optou-se pelo formato de `trait` para permitir a reutilização do código em múltiplas classes.
+## Quando a comparação de ETag funciona
 
+A rotina prossegue somente para GET ou HEAD, status 200 (ou ainda não definido) e `browserCache` não vazio. O primeiro componente deve ser um inteiro não negativo; o segundo deve ser string, com padrão `public`.
 
+O código aceita duração `0`, apesar de o texto de uma mensagem de erro falar em “maior que zero”. A condição efetiva é a referência técnica desta edição.
 
+O ETag é um hash MD5 do conteúdo fornecido à rotina. Ele é usado como identificador de versão para cache, não como prova de autenticidade ou assinatura de segurança.
 
+## If-None-Match
 
-<br><hr><br>
+O código considera `*`, tags entre aspas, listas e o prefixo fraco `W/`. Se encontrar correspondência válida, define 304 e indica ao chamador que não imprima o corpo.
 
+Uma lista malformada não deve ganhar correspondência por um simples pedaço de texto parecido com o hash. A análise da sintaxe é parte dos testes de regressão relevantes.
 
+## Experiência HTTP
 
+Configure `browserCache => [60, 'public']` numa rota View sem autenticação. Faça uma requisição, copie o ETag recebido e envie outra com `If-None-Match` contendo a tag completa, incluindo aspas.
 
+Espere 304 e nenhum corpo na segunda resposta. Troque o conteúdo e repita: deve voltar a haver resposta com corpo. Use também um POST, que não deve seguir a mesma comparação de cache.
 
-## Propriedades
+## O que este cache não evita
 
-Esta `trait` não possui propriedades.
+O controller já executou e o conteúdo de View já foi renderizado antes da comparação. File também já carregou seus bytes. Portanto, 304 economiza transferência de corpo nesse caminho, mas não elimina automaticamente trabalho de banco, arquivos ou template no servidor.
 
+Uma mudança que pretenda armazenar resultados de computação precisa de outro contrato e invalidação; não é somente aumentar o tempo de `browserCache`.
 
+## Onde conferir no código
 
+- [`galastri/core/output/traits/BrowserCache.php`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/galastri/core/output/traits/BrowserCache.php)
+- [`galastri/core/output/View.php`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/galastri/core/output/View.php)
+- [`galastri/core/output/Json.php`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/galastri/core/output/Json.php)
+- [`galastri/core/output/File.php`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/galastri/core/output/File.php)
 
+---
 
-<br><hr><br>
-
-
-
-
-
-## Métodos
-
-### checkBrowserCache()
-
-```php
-private static function checkBrowserCache(string $currentContent): bool
-{
-    $browserCache = Config::get('browserCache');
-
-    if (is_array($browserCache) && !empty($browserCache)) {
-        $cacheDuration = $browserCache[0] ?? 0;
-        $cacheControl = $browserCache[1] ?? 'public';
-
-        if (!is_int($cacheDuration) || $cacheDuration < 0) {
-            throw new Exception(
-                Message::get('CACHE_INVALID_DURATION')
-            );
-        }
-
-        if (!is_string($cacheControl)) {
-            throw new Exception(
-                Message::get('CACHE_INVALID_CACHE_CONTROL')
-            );
-        }
-
-        $etag = md5($currentContent);
-        $now = time();
-
-        header('Cache-Control: ' . $cacheControl . ', max-age=' . $cacheDuration, true);
-        header('Expires: ' . gmdate('D, d M Y H:i:s', $now + $cacheDuration) . ' GMT', true);
-        header('ETag: "' . $etag . '"', true);
-        
-        header_remove('Last-Modified');
-
-        $ifNoneMatch = $_SERVER['HTTP_IF_NONE_MATCH'] ?? '';
-        $clientEtag = trim(stripslashes($ifNoneMatch), '"');
-
-        if ($clientEtag === $etag) {
-            header('HTTP/1.1 304 Not Modified');
-            return true;
-        }
-    }
-
-    return false;
-}
-```
-
-<br>
-
-Verifica se a configuração de rota `browserCache` foi configurada. Caso tenha, faz a validação se o conteúdo a ser mostrado teve alterações em relação ao conteúdo no cache do navegador do usuário, priorizando o conteúdo em cache ao invés de se baixar novamente o conteúdo.
-
-<br>
-
-- **PARÂMETROS**:
-
-  | Parâmetro | Tipo | Descrição |
-  | --- | --- | --- |
-  | `$currentContent` | `string` | O conteúdo resultado de uma requisição em formato de *string*, que será comparado ao conteúdo em cache do navegador do usuário. |
-
-<br>
-
-- **RETORNO**:
-
-  Retorna `true`, caso o conteúdo seja igual ao do cache do navegador ou `false`, caso o conteúdo seja diferente.
-
-<br>
-
-- **EXPLICAÇÃO**:
-
-  - Verifica se a configuração `browserCache` está ativa.
-
-  - Armazena o índice [0] como sendo a duração do cache e o índice [1] como sendo as opções de *Cache-Control*.
-
-  - Gera um *ETag* em criptografia **md5** do conteúdo, transformando-o em uma *string* curta que representa o conteúdo. Este valor será comparado mais adiante com a *ETag* do navegador do usuario.
-
-  - Gera os cabeçalhos contendo as definições do *Cache-Control*, o prazo de expiração e a *ETag*.
-
-    - Também é removido o cabeçalho *Last-Modified*, que pode causar conflitos com as verificações de atividade do cache.
-
-  - Armazena a *ETag* recebida do usuário (que é enviada automaticamente na requisição) através da chave `HTTP_IF_NONE_MATCH`.
-
-  - Compara a ETag do usuário com a ETag do conteúdo gerado. Se forem iguais, então significa que o conteúdo armazenado em cache é válido e deverá ter prioridade no lugar de baixar um novo conteúdo.
-
-
-
-
-
-<br><br><br>
-
-
-
-
-
-![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)
+[Início](/andregalastri/galastri-framework-2/wiki/Home) · [Roteiro de estudo](/andregalastri/galastri-framework-2/wiki/Roteiro-de-estudo) · [Base desta edição](/andregalastri/galastri-framework-2/wiki/Base-desta-edicao)
