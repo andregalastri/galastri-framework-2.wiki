@@ -15,6 +15,7 @@ Esta é uma referência para manter expectativas corretas durante o curso. Os it
 | Debug | `useErrorHandler` e `performanceAnalysis` estão definidos sem o fluxo funcional sugerido pelos nomes. | Não prometer um interruptor de handler ou analisador de performance pronto. |
 | Bootstrap | Ativa exibição PHP antes de registrar o handler. | Falhas muito iniciais podem escapar da apresentação configurada pela rota. |
 | ErrorHandler | Não desfaz genericamente toda saída anterior. | Texto já impresso pode contaminar JSON e não pode ser recolhido depois do envio. |
+| Erro File em PHP 8.5 | O ramo gráfico ainda chama `imagedestroy()`, depreciado nessa versão. | Avisos podem contaminar a resposta de imagem; verificar com GD/FreeType no ambiente nativo. |
 | Streaming | A flag é estática e o protocolo usa linhas. | Não há reset geral para workers persistentes; chunk não equivale a mensagem. |
 | Streaming: ramo excepcional | Json usa `new Exception` sem importação dessa classe no arquivo. | Um buffer não removível pode produzir erro de classe ausente em vez da exceção pretendida. |
 | Cache | View e File calculam a resposta antes do ETag; Json não chama essa comparação. | 304 não elimina automaticamente o trabalho do controller ou de renderização. |
