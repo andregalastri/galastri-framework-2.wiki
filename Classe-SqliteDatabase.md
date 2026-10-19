@@ -1,177 +1,91 @@
-![Logo do Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-header.png)
+> **Aviso:** Este conteúdo foi gerado por IA e está sendo revisado e corrigido por um humano.
 
+# SQLite — primeiro banco do laboratório
 
+## 1. Um teste sem serviço externo
 
-
-
-# Classe `SqliteDatabase`
-
-Localizado em `galastri/modules/database/SqliteDatabase.php`.
-
-- O módulo **SqliteDatabase** contém os métodos referente para conexão com o banco de dados Sqlite.
-
-
-
-
-
-<br><hr><br>
-
-
-
-
-
-
-
-
-
-## Traits
+Crie **`teste.php` na raiz da cópia local**:
 
 ```php
-use traits\CoreDatabase;
-```
+<?php
+require __DIR__.'/galastri/bootstrap/constants.php';
+require __DIR__.'/vendor/autoload.php';
 
-<br>
+use galastri\modules\Database;
 
-| Nome | Descrição |
-| --- | --- |
-| **`$CoreDatabase`** | Importa os métodos básicos para o funcionamento da classe de conexão com banco de dados. |
+$db = Database::createSqlite();
+$db->setLocation(':memory:')->connect();
 
+$db->query('CREATE TABLE notas (id INTEGER PRIMARY KEY, titulo TEXT NOT NULL)')->submit();
+$db->query('INSERT INTO notas (titulo) VALUES (:titulo)')
+    ->bind(':titulo', 'Estudar o Router')
+    ->submit();
 
+$id = $db->getLastId();
+$db->clearBind();
+$db->query('SELECT id, titulo FROM notas WHERE id = :id')
+    ->bind(':id', $id)
+    ->submit();
 
+$result = $db->getResult();
 
-
-<br><hr><br>
-
-
-
-
-
-## Constantes
-
-```php
-const DRIVER = 'sqlite';
-```
-
-<br>
-
-| Nome | Descrição |
-| --- | --- |
-| `DRIVER` | O nome do *driver* do banco de dados que se quer conectar. |
-
-
-
-
-
-<br><hr><br>
-
-
-
-
-## Propriedades
-
-```php
-private array $requiredConfigKeys = ['location'];
-private array $requiredProperties = ['location'];
-```
-
-<br>
-
-| Nome | Tipo | Descrição |
-| --- | --- | --- |
-| **`$requiredConfigKeys`** |  `array` | Define quais propriedades devem estar no arquivo de configuração. |
-| **`$requiredProperties`** |  `array` | Define quais propriedades são obrigatórias para conexão com o banco de dados. |
-
-
-
-
-<br><hr><br>
-
-
-
-
-
-## Métodos
-
-### __construct()
-
-```php
-public function __construct(?string $dbConfigName = null)
-{
-    $config = $this->resolveDatabaseConfig($dbConfigName);
-
-    if (empty($config)) {
-        return;
-    }
-
-    $this->setLocation($config['location']);
-    $this->setOptions($config['options'] ?? []);
+if (!$db->hasResult() || $result['data'][0]['titulo'] !== 'Estudar o Router') {
+    throw new \RuntimeException('O resultado do banco divergiu.');
 }
+
+echo 'OK: inserção e consulta no SQLite.'.PHP_EOL;
+$db->disconnect();
 ```
 
-<br>
+Cada operação com seus binds é submetida antes de trocar os parâmetros. `clearBind()` evita carregar `:titulo` para a consulta que usa apenas `:id`.
 
-Verifica se as propriedades foram definidas e, estando corretas, armazena seus valores.
+## 2. Persistência em arquivo
 
-<br>
+Para um banco local persistente, crie uma pasta `var/` fora de `public` e use `setLocation(PROJECT_DIR.'/var/laboratorio.sqlite')`.
 
-- **PARÂMETROS**:
+SQLite precisa gravar tanto o arquivo quanto, em certas operações, arquivos auxiliares na pasta. No FPM, confira o usuário de execução e as permissões do diretório; um arquivo legível não significa que a conexão conseguirá escrever o journal.
 
-  | Parâmetro | Tipo | Descrição |
-  | --- | --- | --- |
-  | `$dbConfigName` | `null` `string` | O chave que identifica a configuração no `/app/config/database.php`. |
+Não exponha o arquivo de banco por uma rota File nem o inclua em commits do framework. Use dados de demonstração.
 
+## 3. Perfil nomeado
 
-
-
-
-<br><br>________________
-
-
-
-
-
-### connect()
+No `app/config/database.php` da cópia local:
 
 ```php
-public function connect(): self
-{
-    $this->establishConnection(
-        new \PDO(
-            self::DRIVER.':'.$this->location,
-            null,
-            null,
-            $this->options
-        )
-    );
-
-    return $this;
-}
+<?php
+return [
+    'laboratorio' => [
+        'location' => PROJECT_DIR.'/var/laboratorio.sqlite',
+        'options' => [],
+    ],
+];
 ```
 
-<br>
+Depois:
 
-Estabelece a conexão com o banco de dados.
+```php
+$db = Database::createSqlite('laboratorio');
+$db->connect();
+```
 
-<br>
+O nome seleciona uma entrada do arquivo; não é o nome da conexão PDO. O construtor configura o objeto, mas a conexão só é aberta em `connect()`.
 
-- **PARÂMETROS**:
+## Implementação específica
 
-  Este método não possui parâmetros.
+O driver usa `DRIVER = 'sqlite'` e exige a chave `location` no perfil. Sem um nome de perfil, retorna um objeto que pode ser configurado por setters. `connect()` cria PDO com DSN `sqlite:` seguido da localização e passa as opções ao construtor.
 
-<br>
+A trait ativa exceções de PDO e desabilita prepares emulados na conexão. O SQL permitido continua dependendo do SQLite instalado, não de uma tradução automática entre dialetos.
 
-- **RETORNO**:
+## O que conferir ao alterar o driver
 
-  Retorna o próprio objeto da classe **MysqlDatabase**.
+Teste `:memory:`, arquivo existente, pasta sem escrita e reconexão indevida. Um teste exclusivamente em memória não verifica permissões reais nem persistência no disco.
 
+## Onde conferir no código
 
+- [`galastri/modules/database/SqliteDatabase.php`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/galastri/modules/database/SqliteDatabase.php)
+- [`galastri/modules/database/traits/CoreDatabase.php`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/galastri/modules/database/traits/CoreDatabase.php)
+- [`app/config/database.php`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/app/config/database.php)
 
+---
 
-
-<br><br><br>
-
-
-
-
-
-![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)
+[Início](/andregalastri/galastri-framework-2/wiki/Home) · [Roteiro de estudo](/andregalastri/galastri-framework-2/wiki/Roteiro-de-estudo) · [Base desta edição](/andregalastri/galastri-framework-2/wiki/Base-desta-edicao)
