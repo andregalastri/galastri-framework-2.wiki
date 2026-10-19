@@ -1,295 +1,51 @@
-![Logo do Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-header.png)
+> **Aviso:** Este conteúdo foi gerado por IA e está sendo revisado e corrigido por um humano.
 
+# Configurações do contexto endpoint
 
+Os valores abaixo vêm das definições desta edição. O arquivo de rotas da aplicação pode substituir parte deles durante o percurso.
 
+| Nome | Tipo admitido | Valor padrão | Efeito ou limite |
+| --- | --- | --- | --- |
+| `method` | `string` | `""` | Substitui o método resolvido para o endpoint quando não vazio. |
+| `parameters` | `string` | `""` | Declara segmentos obrigatórios e opcionais, por exemplo `/id/?aba`. |
+| `httpMethod` | `array` | `[]` | Mapa de verbos HTTP para métodos adicionais do controller. |
+| `viewFile` | `string` | `""` | Escolhe a view específica do endpoint; vazio usa a convenção. |
 
+## O momento da aplicação
 
-# Lista de configurações
+As propriedades são processadas depois que o endpoint foi selecionado. O método convencional é obtido do nome do endpoint e pode ser substituído por `method`. O mapa `httpMethod` é normalizado por verbo em minúsculas e tem `@` inicial removido dos valores.
 
-O framework é configurado por meio do arquivo de configuração de rotas, permitindo que cada rota tenha definições próprias de forma flexível.
-
-As configurações são organizadas em quatro contextos: `route`, `node` e `endpoint`, que controlam o roteamento e o processamento de requisições, e `debug`, voltado para configurações de depuração.
-
-
-
-
-
-<br><hr><br>
-
-
-
-
-
-## Contexto `endpoint`
-
-Este contexto abrange configurações específicas aplicadas a um `endpoint` determinado. Cada `endpoint` pode ter suas próprias definições, de forma independente, sem afetar outros `endpoints` do projeto.
-
-
-
-
-
-<br><br>________________
-
-
-
-
-
-### `method`
-
-- Tipo: `string`
-- Valor padrão: `''`
-
-<br>
-
-Define um método alternativo para o `endpoint`, substituindo o método padrão que seria atribuído automaticamente com base no nome da rota.
-
-Ao configurar esta opção, você pode especificar um método diferente para ser executado no `endpoint`, caso o nome do método padrão (gerado automaticamente a partir da rota) não seja adequado ou desejado.
-
-<br>
-
-**Exemplo:**
+## Exemplo
 
 ```php
-<?php
-
-return [
-    '/' => [
-        'output' => 'view',
-
-        '@main' => [
-            // Configuração do endpoint principal
-        ],
-
-        '/produtos' => [
-            '@main' => [
-                // Configuração da rota para a produtos
-            ],
-
-            '@listar' => [
-                'method' => '@exibirProdutos', // Substitui o método padrão "listar" por "exibirProdutos"
-            ],
-        ],
-
-        // Outros nodes ou endpoints
+'@salvar' => [
+    'method' => 'prepararCadastro',
+    'httpMethod' => [
+        'POST' => '@receberCadastro',
     ],
-];
-
+    'parameters' => '/?origem',
+],
 ```
 
-No exemplo acima, o método padrão para a rota `www.dominio.com/produtos/listar` seria **`listar()`**, mas foi alterado para **`exibirProdutos()`**, conforme configurado no parâmetro `method`.
+O trecho pertence a um nó com `@main`. Numa requisição POST para esse endpoint, o construtor executa `prepararCadastro()` e depois `receberCadastro()`. Os dois devem retornar array. Numa requisição GET, o primeiro continua sendo executado e o mapa não acrescenta o segundo.
 
-Assim, ao acessar a rota, o framework executará o método **`exibirProdutos()`** no lugar do **`listar()`**.
+**O mapa não é uma lista automática de verbos permitidos.** Se a operação só pode aceitar POST, o controller ou uma alteração explícita de política precisa rejeitar os demais métodos.
 
+## Parâmetros
 
+`/id/?aba` exige `id` e torna `aba` opcional. Eles são segmentos da URL e continuam strings; não são argumentos posicionais do método PHP. Um segmento excedente invalida a rota das saídas que exigem controller.
 
+## View específica
 
+`viewFile` vazio deixa View procurar o arquivo convencional. Um valor específico continua relativo à pasta de views na montagem feita por View. A definição atual aceita nomes simples ou determinados caminhos terminados em `.php`; use a expressão real como referência antes de propor uma nova forma de caminho.
 
-<br><br>________________
+`httpMethod` só é validado como array pela Definition. Não há ali uma validação completa de cada chave e método. Ao evoluir esse contrato, teste valores malformados além dos casos corretos.
 
+## Onde conferir no código
 
+- [`galastri/core/config/definitions/endpoint.php`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/galastri/core/config/definitions/endpoint.php)
+- [`galastri/core/Router.php`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/galastri/core/Router.php)
 
+---
 
-
-### `parameters`
-
-- Tipo: `string`
-- Valor padrão: `''`
-
-<br>
-
-Especifica os parâmetros de uma rota, que podem ser de dois tipos:
-
-- **Parâmetro obrigatório `/`**<br>
-  Indica um parâmetro que deve obrigatoriamente estar presente na URL. Caso contrário, a rota será considerada inválida pelo framework.
-
-  - Definição: `/parâmetro`
-
-<br>
-
-- **Parâmetro opcional `/?`**<br>
-  Indica um parâmetro opcional, que pode ser omitido na URL sem invalidar a rota.
-
-  - Definição: `/?parâmetro`
-
-<br>
-
-**Exemplo:**
-
-```php
-<?php
-
-return [
-    '/' => [
-        'output' => 'view',
-
-        '@main' => [
-            // Configuração do endpoint principal
-        ],
-
-        '/produtos' => [
-            '@main' => [
-                // Configuração da rota para a produtos
-            ],
-
-            '@listar' => [
-                'parameters' => '/tipo/?ordem',
-            ],
-        ],
-
-        // Outros nodes ou endpoints
-    ],
-];
-```
-
-Na URL **`www.dominio.com/produtos/listar/todos/decrescente`**, `todos` e `decrescente` são parâmetros. O primeiro é armazenado em `tipo`, enquanto o segundo é armazenado em `ordem`.
-
-Se a URL não incluir `decrescente`, a rota continuará válida, pois `ordem` é um parâmetro opcional.
-
-Já se `todos` for omitido, a rota será invalidada, pois `tipo` é um parâmetro obrigatório.
-
-<br>
-
-**Em resumo**
-
-- ✅ `www.dominio.com/produtos/listar/todos/decrescente` → **Válido**
-- ✅ `www.dominio.com/produtos/listar/novos` → **Válido**
-- ✅ `www.dominio.com/produtos/listar/novos/crescente` → **Válido**
-- ❌` www.dominio.com/produtos/listar` → **Inválido**
-
-
-
-
-
-<br><br>________________
-
-
-
-
-
-### `httpMethod`
-
-- Tipo: `array`
-- Valor padrão: `[]`
-
-<br>
-
-Define o comportamento do `endpoint` com base no tipo de requisição HTTP (como `GET`, `POST`, etc.), especificando o método da classe *controller* que será executado para cada tipo de requisição.
-
-A configuração é definida no formato `tipo => @método`, onde:
-
-- `tipo`: O tipo da requisição (`GET`, `POST`, `PUT`, etc.)
-- `@método`: O nome do método da classe *controller* que será executado para aquela requisição.
-
-<br>
-
-**Exemplo:**
-
-```php
-<?php
-
-return [
-    '/' => [
-        'output' => 'view',
-
-        '@main' => [
-            // Configuração do endpoint principal
-        ],
-
-        '/produtos' => [
-            '@main' => [
-                // Configuração da rota para a produtos
-            ],
-
-            '@cadastro' => [
-                'httpMethod' => [
-                    'GET' => '@listar'
-                    'POST' => '@adicionar'
-                    'DELETE' => '@remover'
-                ]
-            ],
-        ],
-
-        // Outros nodes ou endpoints
-    ],
-];
-```
-
-No exemplo acima, o `endpoint` `cadastro` terá comportamentos diferentes conforme o tipo de requisição HTTP:
-
-- **`GET`**: irá executar o método `listar`.
-- **`POST`**: irá executar o método `adicionar`.
-- **`DELETE`**: irá executar o método `remover`.
-
-Além disso, é importante observar que o método `cadastro` se torna opcional. Caso ele esteja presente na classe *controller*, ele será executado antes do método associado ao tipo de requisição. O fluxo de execução seria:
-
-- **`GET`**: o método `cadastro` será executado e seus resultados passados para o método `listar`.
-- **`POST`**: o método `cadastro` será executado e seus resultados passados para o método `adicionar`.
-- **`DELETE`**: o método `cadastro` será executado e seus resultados passados para o método `remover`.
-
-Isso é útil pois permite uma execução prévia antes do método da requisição.
-
-
-
-
-
-<br><br>________________
-
-
-
-
-
-### `viewFile`
-
-- Tipo: `string`
-- Valor padrão: `''`
-
-<br>
-
-Define um arquivo de visualização (*view*) específico para o `endpoint`, ignorando o comportamento padrão de busca pelo arquivo de view.
-
-Caso `viewFile` não seja definido, o framework buscará automaticamente um arquivo de `view` baseado na estrutura padrão do projeto, conforme o nome do `controller` e do `endpoint`.
-
-<br>
-
-**Exemplo:**
-
-```php
-<?php
-
-return [
-    '/' => [
-        'output' => 'view',
-
-        '@main' => [
-            // Configuração do endpoint principal
-        ],
-
-        '@vendas' => [
-            'viewFile' => '/app/viewsCustoms/venda.php' 
-        ],
-
-        '/produtos' => [
-            '@main' => [
-                // Configuração da rota para a produtos
-            ],
-        ],
-
-        // Outros nodes ou endpoints
-    ],
-];
-```
-No exemplo acima, o `endpoint` `vendas` utilizará o arquivo de visualização definido em *viewFile* (`/app/viewsCustoms/venda.php`).
-
-Caso `viewFile` não fosse definido, o framework buscaria a *view* no caminho padrão `/app/views/Index/vendas.php`.
-
-
-
-
-
-<br><br><br>
-
-
-
-
-
-![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)
+[Início](/andregalastri/galastri-framework-2/wiki/Home) · [Roteiro de estudo](/andregalastri/galastri-framework-2/wiki/Roteiro-de-estudo) · [Base desta edição](/andregalastri/galastri-framework-2/wiki/Base-desta-edicao)
