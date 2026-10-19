@@ -14,6 +14,7 @@
 • [Base desta edição](/andregalastri/galastri-framework-2/wiki/Base-desta-edicao)<br>
 • [Filosofia e arquitetura](/andregalastri/galastri-framework-2/wiki/Vis%C3%A3o-Geral)<br>
 • [Estrutura de pastas](/andregalastri/galastri-framework-2/wiki/Estrutura-de-pastas)<br>
+• [Glossário](/andregalastri/galastri-framework-2/wiki/Glossario)<br>
 
 ### 2. Ambiente local
 
@@ -64,12 +65,41 @@
 
 ### 6. Banco de dados
 
+• [Arquitetura do módulo](/andregalastri/galastri-framework-2/wiki/Classe-Database)<br>
+• [SQLite](/andregalastri/galastri-framework-2/wiki/Classe-SqliteDatabase)<br>
+• [MySQL e MariaDB](/andregalastri/galastri-framework-2/wiki/Classe-MysqlDatabase)<br>
+• [CoreDatabase](/andregalastri/galastri-framework-2/wiki/Trait-CoreDatabase)<br>
+• [Transações e integridade](/andregalastri/galastri-framework-2/wiki/Banco-transacoes)<br>
 
 ### 7. Entrada e validação
 
+• [Mapa dos módulos](/andregalastri/galastri-framework-2/wiki/Sobre-m%C3%B3dulos)<br>
+• [HttpData](/andregalastri/galastri-framework-2/wiki/Classe-HttpData)<br>
+• [Validation](/andregalastri/galastri-framework-2/wiki/Classe-Validation)<br>
+• [CoreValidation](/andregalastri/galastri-framework-2/wiki/Trait-CoreValidation)<br>
+• [EmptyValidation](/andregalastri/galastri-framework-2/wiki/Trait-EmptyValidation)<br>
+• [ListValidation](/andregalastri/galastri-framework-2/wiki/Trait-ListValidation)<br>
+• [StringValidation](/andregalastri/galastri-framework-2/wiki/Classe-StringValidation)<br>
+• [NumericValidation](/andregalastri/galastri-framework-2/wiki/Classe-NumericValidation)<br>
+• [DateTimeValidation](/andregalastri/galastri-framework-2/wiki/Classe-DateTimeValidation)<br>
 
 ### 8. Autenticação e ferramentas
 
+• [Authentication](/andregalastri/galastri-framework-2/wiki/Classe-Authentication)<br>
+• [Permission](/andregalastri/galastri-framework-2/wiki/Classe-Permission)<br>
+• [Fluxo de autenticação](/andregalastri/galastri-framework-2/wiki/Laboratorio-autenticacao)<br>
+• [Redirect](/andregalastri/galastri-framework-2/wiki/Classe-Redirect)<br>
+• [Tools](/andregalastri/galastri-framework-2/wiki/Classe-Tools)<br>
+• [Placeholders](/andregalastri/galastri-framework-2/wiki/Placeholders)<br>
+• [VarDump](/andregalastri/galastri-framework-2/wiki/Classe-VarDump)<br>
 
 ### 9. Praticar manutenção
 
+• [Laboratório HTTP integrado](/andregalastri/galastri-framework-2/wiki/Laboratorio-HTTP)<br>
+• [Laboratório de teste.php](/andregalastri/galastri-framework-2/wiki/Laboratorio-testes)<br>
+• [Criar uma funcionalidade](/andregalastri/galastri-framework-2/wiki/Como-estender)<br>
+• [Diagnóstico de problemas](/andregalastri/galastri-framework-2/wiki/Diagnostico)<br>
+• [Limites conhecidos](/andregalastri/galastri-framework-2/wiki/Limites-conhecidos)<br>
+• [Rotina de contribuição](/andregalastri/galastri-framework-2/wiki/Contribuicao)<br>
+• [Índice completo da API](/andregalastri/galastri-framework-2/wiki/Indice-da-API)<br>
+• [Validação desta edição](/andregalastri/galastri-framework-2/wiki/Validacao-desta-edicao)<br>
