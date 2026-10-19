@@ -1,161 +1,62 @@
-![Logo do Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-header.png)
+> **Aviso:** Este conteúdo foi gerado por IA e está sendo revisado e corrigido por um humano.
 
+# Estrutura de pastas e mapa de responsabilidades
 
+## Comece pela fronteira entre aplicação e framework
 
+`app/` contém a aplicação hospedada pelo framework. `galastri/` contém o framework. `public/` é a raiz que o servidor web deve expor. Essa separação permite trabalhar no núcleo e usar uma aplicação pequena para observar o efeito da mudança.
 
+| Caminho | O que existe nesta edição | Papel na manutenção |
+| --- | --- | --- |
+| `public/index.php` | Entrada PHP | Define a política inicial de erros e inclui o bootstrap. |
+| `public/.htaccess` | Regras do Apache | Encaminha requisições e trata favicon, diretórios e compressão. |
+| `public/nginx.conf` | Fragmento de configuração | Explica regras de encaminhamento; precisa de um bloco PHP-FPM no servidor. |
+| `galastri/bootstrap/` | Bootstrap, constantes e função auxiliar | Prepara autoload, buffers e ErrorHandler. |
+| `galastri/core/` | `Galastri`, `Router`, `ErrorHandler` | Orquestração, resolução de rotas e apresentação de erros. |
+| `galastri/core/config/` | `Config`, `Definition`, definições | Contratos e valores de configuração. |
+| `galastri/core/output/` | Saídas, engine e cache | Última etapa de formação da resposta. |
+| `galastri/modules/` | Ferramentas de aplicação | Entrada HTTP, controllers, banco, autenticação, validação e outros. |
+| `galastri/extensions/` | Exceção especializada | Integra mensagens, placeholders e dados de diagnóstico. |
+| `galastri/language/Message.php` | Catálogo de mensagens | Texto e identificador das falhas. |
+| `galastri/misc/` | Fonte, imagens e CSS internos | Recursos usados por diagnóstico e VarDump. |
+| `app/config/routes.php` | Árvore da aplicação | Reproduções de roteamento e escolha de saída. |
+| `app/config/database.php` | Perfis de conexão | Dados dos drivers; os exemplos fornecidos vêm vazios. |
+| `app/config/mime-types.php` | Mapeamento de MIME | Validação de arquivos lidos do disco. |
+| `app/controllers/Index.php` | Controller inicial | Menor ponto para seguir uma requisição completa. |
+| `app/templates/`, `app/views/` | Layout e conteúdo | Laboratório da saída View. |
+| `logs/` | Destino de relatórios | Deve ser gravável pelo usuário que executa PHP. |
+| `vendor/` | Autoload do Composer | Gerado localmente; não deve ser reimplementado em uma correção comum. |
+| `composer.json`, `composer.lock` | Dependências e autoload | Conferir juntos ao mudar requisitos. |
 
-# Estrutura de pastas
+## Arquivos opcionais
 
-O sistema de organização das pastas segue a seguinte estrutura:
+O bootstrap inclui `app/bootstrap.php` somente se existir. `Config::run()` também procura definições adicionais em `app/config/definitions/*.php`. Essas possibilidades são verificações do código, não pastas obrigatoriamente preenchidas na aplicação inicial.
 
-```
-app/
-├── config/
-├── controllers/
-├── templates/
-└── views/
+## Namespace e caminho
 
-galastri/
-├── bootstrap/
-├── core/
-│   └── config/
-│       └── definitions/
-├── extensions/
-├── language/
-├── misc/
-└── modules/
+O Composer mapeia `galastri\` para `galastri/` e `app\` para `app/`. Assim, `app\controllers\Clientes` corresponde a `app/controllers/Clientes.php`. A classe do arquivo deve se chamar `Clientes` e declarar `namespace app\controllers;`.
 
-logs/
-public/
-vendor/
-```
+Em Linux, maiúsculas e minúsculas do nome do arquivo importam. `clientes.php` não deve ser usado para uma classe carregada como `Clientes`. Trabalhar pelo WSL reduz a chance de uma divergência de caixa passar despercebida num ambiente Windows.
 
+## Por que a raiz pública é somente public
 
+A configuração de banco, logs, arquivos de dependências e código interno ficam fora da raiz pública. Expor a pasta inteira do projeto mudaria essa fronteira. A existência de roteamento PHP não substitui a configuração correta do `DocumentRoot` ou de `root` no servidor.
 
+## Exercício de localização
 
+Uma página mostra dados corretos, mas o título está vazio. A investigação pode passar por `routes.php`, `Controller::mergeReturns()` e o acesso `meta.title` na engine. Começar por `Database` não ajuda a explicar esse sintoma, porque a formação do título não depende de uma query.
 
-<br><hr><br>
+Use a estrutura para localizar responsabilidades antes de procurar uma linha específica.
 
+## Onde conferir no código
 
+- [`composer.json`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/composer.json)
+- [`galastri/bootstrap/bootstrap.php`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/galastri/bootstrap/bootstrap.php)
+- [`galastri/core/config/Config.php`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/galastri/core/config/Config.php)
+- [`app/controllers/Index.php`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/app/controllers/Index.php)
+- [`public/.htaccess`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/public/.htaccess)
+- [`public/nginx.conf`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/public/nginx.conf)
 
+---
 
-
-## Pasta `app`
-
-É a pasta contendo os arquivos do site/app onde o usuário irá trabalhar.
-Ela é separada da pasta do framework a fim de manter os arquivos do site/app mais organizados e de fácil gerenciamento.
-
-- ### Subpasta `app/config`
-  Contém as configurações do site/app, como roteamento, debug, permissões, etc.
-
-- ### Subpasta `app/controllers`
-  Contém as classes e métodos que definem o funcionamento dos conceitos de *nodes* e *endpoints*, configurados no arquivo de configuração de rota.
-
-- ### Subpasta `app/templates`
-  Contém a base dos arquivos que formarão uma saída HTML.
-
-- ### Subpasta `app/views`
-  Contém o conteúdo que será inserido nos templates.
-
-
-
-
-
-<br><hr><br>
-
-
-
-
-
-## Pasta `galastri`
-
-É a pasta contendo o framework em si.
-
-<br>
-
-> ***Nota:** Esta pasta não será o local principal onde o usuário criará seu site/app. Apesar de ser possível fazer modificações, isso pode acarretar problemas no framework. O desenvolvimento deve ser focado na pasta `app`*.
-
-<br>
-
-- ### Subpasta `galastri/bootstrap`
-  Contém os inicializadores do framework.
-
-- ### Subpasta `galastri/core`
-  Contém o núcleo do framework, que junta todas as outras partes e processa suas funções.
-
-- ### Subpasta `galastri/extensions`
-  Contém extensões de classes do PHP, permitindo alterações nas classes padrão.
-
-  **Não** se trata de extensões de terceiros. Estas devem ser incorporadas através do `composer`.
-
-- ### Subpasta `galastri/language`
-
-  Contém mensagens de erros em diversos idiomas.
-
-- ### Subpasta `galastri/misc`
-
-  Contém arquivos diversos que não se enquadram nas demais subpastas.
-
-- ### Subpasta `galastri/modules`
-
-  Contém ferramentas do framework, como:
-
-  - Análise de dados
-  - Análise de performance
-
-
-
-
-
-<br><hr><br>
-
-
-
-
-
-## Pasta `logs`
-
-Armazena relatórios gerados pelo framework, como:
-  - Relatórios de erros
-  - Relatórios de performance
-
-
-
-
-
-<br><hr><br>
-
-
-
-
-
-## Pasta `public`
-
-Pasta de acesso público.
-Basicamente, onde estará a **index** do site/app.
-
-
-
-
-
-<br><hr><br>
-
-
-
-
-
-## Pasta `vendor`
-
-Criada e gerenciada pelo `composer`.
-
-
-
-
-
-<br><br><br>
-
-
-
-
-
-![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)
+[Início](/andregalastri/galastri-framework-2/wiki/Home) · [Roteiro de estudo](/andregalastri/galastri-framework-2/wiki/Roteiro-de-estudo) · [Base desta edição](/andregalastri/galastri-framework-2/wiki/Base-desta-edicao)
