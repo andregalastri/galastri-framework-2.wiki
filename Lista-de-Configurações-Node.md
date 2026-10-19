@@ -1,97 +1,39 @@
-![Logo do Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-header.png)
+> **Aviso:** Este conteúdo foi gerado por IA e está sendo revisado e corrigido por um humano.
 
+# Configurações do contexto node
 
+Os valores abaixo vêm das definições desta edição. O arquivo de rotas da aplicação pode substituir parte deles durante o percurso.
 
+| Nome | Tipo admitido | Valor padrão | Efeito ou limite |
+| --- | --- | --- | --- |
+| `controller` | `string` | `""` | Substitui o nome terminal do controller do nó selecionado. |
 
+## O momento da aplicação
 
-# Lista de configurações
+Depois de resolver os nós, `configureNodeProperties()` verifica `controller`. Quando informado, ele substitui o último segmento do namespace já composto. A configuração atua no nó terminal selecionado; não é uma lista de controllers que serão executados sucessivamente.
 
-O framework é configurado por meio do arquivo de configuração de rotas, permitindo que cada rota tenha definições próprias de forma flexível.
-
-As configurações são organizadas em quatro contextos: `route`, `node` e `endpoint`, que controlam o roteamento e o processamento de requisições, e `debug`, voltado para configurações de depuração.
-
-
-
-
-
-<br><hr><br>
-
-
-
-
-
-## Contexto `node`
-
-Este contexto abrange configurações que se aplicam exclusivamente a um `node` específico.
-
-As configurações dentro desse contexto são válidas apenas para o `node` em que foram definidas, ou seja, não permanecem ativas ao longo do caminho percorrido. Cada `node` pode ter suas próprias definições, sem que isso afete os demais nós da URL.
-
-
-
-
-
-<br><br>________________
-
-
-
-
-
-### `controller`
-
-- Tipo: `string`
-- Valor padrão: `''`
-
-<br>
-
-Define um *controller* alternativo para a rota, substituindo o *controller* padrão que seria atribuído automaticamente com base no nome da rota.
-
-<br>
-
-**Exemplo:**
+## Exemplo
 
 ```php
-<?php
-
-return [
-    '/' => [
-        '@main' => [
-            // Configuração do endpoint principal
-        ],
-
-        '/empresa' => [
-            'controller' => 'SobreNossaEmpresa',  // Define o controller como "SobreNossaEmpresa"
-
-            '@main' => [
-                // Configuração da rota para a empresa
-            ],
-
-            '/contato' => [
-                '@main' => [
-                    // Configuração da rota para "contato"
-                ],
-            ],
-        ],
-
-        // Outros nodes ou endpoints
-    ],
-];
-
+'/clientes' => [
+    'controller' => 'CadastroClientes',
+    '@main' => [],
+],
 ```
 
-No exemplo acima, o *controller* padrão para a rota `www.dominio.com/empresa` seria **Empresa**, mas foi alterado para **SobreNossaEmpresa**, permitindo que o nome do arquivo da classe seja `SobreNossaEmpresa.php`.
+Este trecho vai dentro da raiz de `routes.php`. Com o namespace padrão, ele pretende atender `app\controllers\CadastroClientes`, no arquivo correspondente.
 
-Porém, para a rota `www.dominio.com/empresa/contato`, o *controller* padrão permanece como sendo o mesmo nome da parte `/contato`, ou seja, **Contato**.
+O contrato da Definition exige string, mas não impõe por si toda a sintaxe de nome de classe. Uma string que passa pela Definition ainda pode levar a uma classe inexistente na etapa de Galastri.
 
-Lembre-se de que a configuração `controller`, não altera o padrão do *namespace* das classes posteriores. Ele altera apenas o nome da classe *controller* (e consequentemente o nome do arquivo contendo a classe), mas as demais rotas permanecem conforme o padrão.
+## Exercício de manutenção
 
+Mude somente o nome do controller neste nó e compare `Router::getControllerNamespace()` com a localização do arquivo. Não altere simultaneamente o endpoint, o namespace e a saída: isso dificulta atribuir a mudança de comportamento à causa correta.
 
+## Onde conferir no código
 
+- [`galastri/core/config/definitions/node.php`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/galastri/core/config/definitions/node.php)
+- [`galastri/core/Router.php`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/galastri/core/Router.php)
 
+---
 
-<br><br><br>
-
-
-
-
-
-![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)
+[Início](/andregalastri/galastri-framework-2/wiki/Home) · [Roteiro de estudo](/andregalastri/galastri-framework-2/wiki/Roteiro-de-estudo) · [Base desta edição](/andregalastri/galastri-framework-2/wiki/Base-desta-edicao)
