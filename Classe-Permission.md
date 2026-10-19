@@ -1,385 +1,61 @@
-![Logo do Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-header.png)
+> **Aviso:** Este conteúdo foi gerado por IA e está sendo revisado e corrigido por um humano.
 
+# Permission — comparar permissões disponíveis e exigidas
 
+## Autenticação e autorização têm entradas diferentes
 
+Authentication verifica uma identidade persistida por tag. Permission compara conjuntos de permissões que a aplicação fornece. O módulo não descobre permissões no banco e não faz essa ligação automaticamente.
 
+O construtor lê `permissionFailMessage` de Config. Em testes isolados, carregue Config antes de instanciá-lo.
 
-# Classe `Permission`
-
-Localizado em `galastri/modules/Permission.php`.
-
-- O módulo **Permission** é responsável por validar permissões de acesso, comparando **permissões esperadas** com as **permissões disponíveis** do usuário. Pode ser configurado para aceitar qualquer permissão presente ou exigir todas.
-
-
-
-
-
-<br><hr><br>
-
-
-
-
-
-## Constantes
-
-Esta classe não possui constantes.
-
-
-
-
-
-<br><hr><br>
-
-
-
-
-
-## Propriedades
+## Qual conjunto vai em cada método
 
 ```php
-private array $userPermissions = [];
-private array $expectedPermissions = [];
-private string $defaultFailMessage;
-private string $currentFailMessage;
-private bool $requireAll = false;
+$permission = new Permission();
+$permission->checkFor(['clientes.ver', 'clientes.editar']);
+$permission->at('clientes.editar');
+$permission->validate();
 ```
 
-| Nome | Tipo | Descrição |
-| --- | --- | --- |
-| **`$userPermissions`** | `array` | Permissões disponíveis do usuário. |
-| **`$expectedPermissions`** | `array` | Permissões exigidas para validação. |
-| **`$defaultFailMessage`** | `string` | Mensagem padrão de falha em caso de permissão negada. |
-| **`$currentFailMessage`** | `string` | Mensagem atual de falha (pode ser sobrescrita). |
-| **`$requireAll`** | `bool` | Define se todas as permissões esperadas são obrigatórias (`true`) ou se qualquer uma é suficiente (`false`). |
+`checkFor()` recebe as permissões disponíveis ao usuário. `at()` recebe as exigidas pela operação. Ambos aceitam strings e arrays variádicos, que são achatados por Tools.
 
+## Uma ou todas
 
-
-
-
-<br><hr><br>
-
-
-
-
-
-## Métodos
-
-### __construct()
+O padrão é aceitar qualquer correspondência, equivalente ao estado configurado por `allowAny()`. `requireAll()` exige que nenhuma permissão esperada esteja ausente das disponíveis.
 
 ```php
-public function __construct()
-{
-    $configFailMessage = Config::get('permissionFailMessage');
-
-    $this->defaultFailMessage = $configFailMessage;
-    $this->currentFailMessage = $configFailMessage;
-}
+$permission->at('clientes.ver', 'clientes.editar')
+    ->requireAll()
+    ->validate();
 ```
 
-<br>
+As operações de comparação são `array_diff()` e `array_intersect()`, com a semântica dessas funções. Use identificadores textuais consistentes; não apresente a implementação como um sistema de tipos ou hierarquia automática de papéis.
 
-Inicializa a classe com a mensagem de falha padrão configurada.
+Uma lista esperada vazia passa no modo “todas”, porque não há item faltante, e falha no modo “qualquer”, porque não há correspondência. Escolha conscientemente se uma operação sem exigências deve chegar a esse módulo.
 
-<br>
+## Mensagem e falha
 
-- **PARÂMETROS**:
+`setFailMessage($message, $replacements = [])` aplica placeholders e troca a mensagem da instância. Uma falha lança Exception com código `PERMISSION_DENIED`.
 
-  Este método não possui parâmetros.
+O módulo não define automaticamente HTTP 403 nem libera a mensagem como uma validação de formulário. Se a API precisa de 403, o fluxo da aplicação deve controlar esse status no momento apropriado.
 
-<br>
+## Estado e reset
 
-- **RETORNO**:
+`validate()` não limpa a configuração. `reset()` apaga conjuntos, volta ao modo “qualquer” e restaura a mensagem padrão capturada no construtor.
 
-  Este método não retorna dados.
+Ao usar o mesmo objeto para várias verificações, chame reset ou substitua deliberadamente toda configuração. Uma permissão esperada da operação anterior não deve participar por acidente da seguinte.
 
+## Teste útil
 
+Monte duas permissões disponíveis e compare uma exigência satisfeita, uma ausente, a combinação “qualquer”, a combinação “todas” e uma lista vazia. Capture a exceção e confira o código, além da decisão de permitir ou rejeitar.
 
+Uma checagem que apenas esconde um botão no frontend não substitui a execução da regra no backend antes da operação protegida.
 
+## Onde conferir no código
 
-<br><br>________________
+- [`galastri/modules/Permission.php`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/galastri/modules/Permission.php)
+- [`galastri/modules/Tools.php`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/galastri/modules/Tools.php)
 
+---
 
-
-
-
-### checkFor()
-
-```php
-public function checkFor(array|string ...$permissions): self
-{
-    $this->userPermissions = Tools::arrayFlatten($permissions);
-    return $this;
-}
-```
-
-<br>
-
-Define as permissões que o usuário possui.
-
-<br>
-
-- **PARÂMETROS**:
-
-  | Parâmetro | Tipo | Descrição |
-  | --- | --- | --- |
-  | `$permissions` | `array` `string` | Lista (ou múltiplos argumentos) de permissões do usuário. |
-
-<br>
-
-- **RETORNO**:
-  
-  Retorna o próprio objeto, permitindo o encadeamento de métodos.
-
-
-
-
-
-<br><br>________________
-
-
-
-
-
-### at()
-
-```php
-public function at(array|string ...$permissions): self
-{
-    $this->expectedPermissions = Tools::arrayFlatten($permissions);
-    return $this;
-}
-```
-
-<br>
-
-Define as permissões exigidas para acesso.
-
-<br>
-
-- **PARÂMETROS**:
-
-  | Parâmetro | Tipo | Descrição |
-  | --- | --- | --- |
-  | `$permissions` | `array` `string` | Lista (ou múltiplos argumentos) de permissões necessárias. |
-
-<br>
-
-- **RETORNO**:
-  
-  Retorna o próprio objeto, permitindo o encadeamento de métodos.
-
-
-
-
-
-<br><br>________________
-
-
-
-
-
-### requireAll()
-
-```php
-public function requireAll(): self
-{
-    $this->requireAll = true;
-    return $this;
-}
-```
-
-<br>
-
-Define que **todas** as permissões esperadas devem estar presentes nas permissões do usuário.
-
-<br>
-
-- **PARÂMETROS**:
-  
-  Este método não possui parâmetros.
-
-<br>
-
-- **RETORNO**:
-  
-  Retorna o próprio objeto, permitindo o encadeamento de métodos.
-
-
-
-
-
-<br><br>________________
-
-
-
-
-
-### allowAny()
-
-```php
-public function allowAny(): self
-{
-    $this->requireAll = false;
-    return $this;
-}
-```
-
-<br>
-
-Define que **qualquer** permissão esperada presente nas permissões do usuário é suficiente.
-
-<br>
-
-- **PARÂMETROS**:
-  
-  Este método não possui parâmetros.
-
-<br>
-
-- **RETORNO**:
-  
-  Retorna o próprio objeto, permitindo o encadeamento de métodos.
-
-
-
-
-
-<br><br>________________
-
-
-
-
-
-### validate()
-
-```php
-public function validate(): void
-{
-    $valid = false;
-
-    if ($this->requireAll) {
-        $missingPermissions = array_diff($this->expectedPermissions, $this->userPermissions);
-    
-        $valid = count($missingPermissions) === 0;
-    } else {
-        $matchingPermissions = array_intersect($this->expectedPermissions, $this->userPermissions);
-    
-        $valid = count($matchingPermissions) > 0;
-    }
-
-    if (!$valid) {
-        throw new Exception(
-            $this->currentFailMessage,
-            'PERMISSION_DENIED'
-        );
-    }
-}
-```
-
-<br>
-
-Valida as permissões de acesso. Caso falhe, lança uma exceção com a mensagem atual de erro.
-
-<br>
-
-- **PARÂMETROS**:
-  
-  Este método não possui parâmetros.
-
-<br>
-
-- **RETORNO**:
-  
-  Este método não retorna dados.
-
-
-
-
-
-<br><br>________________
-
-
-
-
-
-### setFailMessage()
-
-```php
-public function setFailMessage(string $message, string ...$printf): self
-{
-    $this->currentFailMessage = vsprintf($message, $printf);
-
-    return $this;
-}
-```
-
-<br>
-
-Altera a mensagem de falha que será usada em caso de validação negativa. Suporta `printf`.
-
-<br>
-
-- **PARÂMETROS**:
-
-| Parâmetro | Tipo | Descrição |
-| --- | --- | --- |
-| `$message` | `string` | Mensagem de erro personalizada. |
-| `$printf` | `string` | Dados adicionais para interpolação com `vsprintf`. |
-
-<br>
-
-- **RETORNO**:
-  
-  Retorna o próprio objeto, permitindo o encadeamento de métodos.
-
-
-
-
-
-<br><br>________________
-
-
-
-
-
-### reset()
-
-```php
-public function reset(): self
-{
-    $this->userPermissions = [];
-    $this->expectedPermissions = [];
-    $this->requireAll = false;
-    $this->setFailMessage($this->defaultFailMessage);
-
-    return $this;
-}
-```
-
-<br>
-
-Reseta os dados da instância para o estado padrão.
-
-<br>
-
-- **PARÂMETROS**:
-  
-  Este método não possui parâmetros.
-
-<br>
-
-- **RETORNO**:
-  
-  Retorna o próprio objeto, permitindo o encadeamento de métodos.
-
-
-
-
-
-<br><br><br>
-
-
-
-
-
-![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)
+[Início](/andregalastri/galastri-framework-2/wiki/Home) · [Roteiro de estudo](/andregalastri/galastri-framework-2/wiki/Roteiro-de-estudo) · [Base desta edição](/andregalastri/galastri-framework-2/wiki/Base-desta-edicao)
