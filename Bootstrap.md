@@ -1,116 +1,72 @@
-![Logo do Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-header.png)
+> **Aviso:** Este conteúdo foi gerado por IA e está sendo revisado e corrigido por um humano.
 
+# Bootstrap, constantes e autoload
 
+## Ordem de execução
 
+| Ordem | Operação | Consequência |
+| --- | --- | --- |
+| 1 | `ob_start()` | Inicia um buffer PHP para a saída posterior. |
+| 2 | Inclui `constants.php` e `functions.php` | Disponibiliza caminhos e auxiliares básicos. |
+| 3 | Inclui `vendor/autoload.php` | Permite localizar classes pelos namespaces. |
+| 4 | Cria o alias `\VarDump` | Disponibiliza o atalho de depuração. |
+| 5 | `ErrorHandler::run()` | Registra handlers de erro, exceção e shutdown. |
+| 6 | Inclui `app/bootstrap.php`, se existir | Executa preparação própria da aplicação. |
+| 7 | `Galastri::run()` | Inicia configurações, rotas, controller e resposta. |
 
-# Bootstrap
+`app/bootstrap.php` executa **antes** de `Config::run()` e `Router::run()`. Portanto, não use nele um `Config::get()` sem considerar que as definições ainda não foram registradas. Também não use `Router::getRootDir()` como se a rota já estivesse resolvida.
 
-- O bootstrap do framework inicializa o gerenciador de erros e o framework em si.
+## Constantes
 
+| Nome | Valor ou origem | Uso |
+| --- | --- | --- |
+| `PROJECT_DIR` | Caminho real da raiz do projeto | Base para localizar configuração, autoload, views e logs. |
+| `PERFORMANCE_ANALYSIS_TAG` | 10 bytes aleatórios em hexadecimal | Identificador disponível; não comprova um analisador de performance ativo. |
+| `GALASTRI_VERSION` | Conteúdo de `galastri/VERSION`, quando existe | Metadado da resposta. |
+| `APP_VERSION` | Conteúdo de `app/VERSION`, quando existe | Metadado da aplicação. |
+| `MIME_TYPE_LIST` | Retorno de `app/config/mime-types.php`, ou `[]` | Validação de MIME na saída File. |
+| `RESET_BACKTRACE_LEVEL` / `KEEP_BACKTRACE_LEVEL` | `true` / `false` | Opções legíveis para o VarDump. |
+| `INSERT_CONTENT_AT_START` | `1` | Inserção no começo em `Tools::writeFile()`. |
+| `INSERT_CONTENT_AT_END` | `2` | Inserção no final. |
+| `OVERWRITE_CONTENT` | `3` | Substituição do conteúdo. |
 
+Essas constantes são definidas ao incluir o arquivo. Incluí-lo repetidamente no mesmo processo pode produzir avisos de redefinição; em testes, prepare o ambiente uma vez ou use processos separados.
 
+## Autoload não é bootstrap
 
+Para testar `Tools` ou um validador isolado, normalmente basta definir as constantes exigidas e carregar o autoload. Incluir o bootstrap completo também registra handlers e atende uma requisição; isso pode terminar o processo, enviar cabeçalhos e depender de variáveis `$_SERVER`.
 
-<br><hr><br>
+Um ponto de partida para **`teste.php` na raiz local** é:
 
+```php
+<?php
+require __DIR__.'/galastri/bootstrap/constants.php';
+require __DIR__.'/vendor/autoload.php';
 
+use galastri\modules\Tools;
 
+echo Tools::replacePlaceholders('Olá, {{nome}}!', ['nome' => 'Colaborador']);
+```
 
+Resultado esperado: `Olá, Colaborador!`. Esse teste não afirma que o roteamento ou o servidor estejam configurados; ele verifica somente um componente carregado pelo autoload.
 
-## Arquivo `bootstrap.php`
+## O papel do buffer
 
-Localizado em `galastri/bootstrap/bootstrap.php`.
+`ob_start()` armazena saída em memória no PHP. O código atual de `ErrorHandler` imprime a apresentação do erro, mas não possui uma limpeza geral de todos os buffers antes de cada resposta. Portanto, não prometa que um `echo` feito anteriormente será apagado automaticamente quando uma exceção ocorrer.
 
- - Este arquivo inicializa o gerenciador de erros e o framework. Toda saída é armazenada em buffer com o objetivo de permitir a formatação de erros, caso ocorram.
+O streaming encerra buffers removíveis ao começar. Depois de enviar bytes, o framework não consegue “voltar no tempo” para trocar o status HTTP já enviado ou recolher uma linha de progresso. Estude esse limite no capítulo de streaming.
 
-<br>
+## Função vardump
 
-#### EXPLICAÇÃO
+`functions.php` declara `vardump()`, um wrapper que ajusta a referência de chamada e aciona o VarDump do framework. Ele produz apresentação HTML; não deve ser usado dentro de uma resposta JSON ou NDJSON que precise continuar válida.
 
-- Ativa o buffer de saída do PHP através da função ***ob_start()***. Com ela, tudo o que for, digamos, "impresso" pelo PHP não será mostrado ao usuário imediatamente, ou seja, ele é armazenado em um buffer temporário que pode ser manipulado antes de ser mostrado.
+## Onde conferir no código
 
-    - Isso é especialmente útil para o gerenciador de erros, pois permite que consigamos formatar mensagens de erros antes de exibí-las ao usuário.
+- [`galastri/bootstrap/bootstrap.php`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/galastri/bootstrap/bootstrap.php)
+- [`galastri/bootstrap/constants.php`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/galastri/bootstrap/constants.php)
+- [`galastri/bootstrap/functions.php`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/galastri/bootstrap/functions.php)
+- [`galastri/core/ErrorHandler.php`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/galastri/core/ErrorHandler.php)
 
-    - Isso inclui erros do próprio PHP, mas não todos, pois alguns erros do PHP são exibidos antes da execução de qualquer script, o que impossibilita a formatação.
+---
 
-    Nestes casos, a classe **ErrorHandler** fará algumas configurações internas do PHP para mitigar as chances disso acontecer.
-
-    ↪ ***[Documentação PHP: Que Saída é Armazenada em Buffer?](https://www.php.net/manual/pt_BR/outcontrol.what-output-is-buffered.php)***
-
-- São importados os primeiros arquivos base, contendo constantes e funções do framework, seguido do autoloader do Composer. Isso já deixa as próximas ações com a possibilidade de usar classes facilmente.
-
-- A classe **VarDump** é preparada para poder ser executada usando o alias `\VarDump`, facilitando a sua chamada.
-
-    - Sem isso, para chamar a classe seria necessário executar o termo completo `\galastri\modules\VarDump`, o que torna o uso mais complicado, já que este é um módulo usado quase que constantemente.
-
-- O método ***run()*** da classe **ErrorHandler** é chamada para configurar o gerenciador de erros e deixá-lo pronto para caso algum erro seja detectado.
-
-    - É importante ressaltar que qualquer erro que ocorrer antes deste trecho será exibido como um erro comum, com a formatação padrão do PHP. Somente a partir daqui é que teremos a formatação definida pelo gerenciador de erros.
-
-- O framework permite que o usuário insira comandos para serem executados antes da chamada do framework. Para isso, ele deverá criar um arquivo em `app/bootstrap.php`. Caso o arquivo existir, ele será executado **ANTES** do framework.
-
-- Por fim, o framework é iniciado através do método ***run()*** da classe **Galastri**.
-
-
-
-
-
-<br><hr><br>
-
-
-
-
-
-## Arquivo `constants.php`
-
-Localizado em `galastri/bootstrap/constants.php`.
-
-- Este arquivo armazena constantes que servem de parâmetros para o framework.
-
-<br>
-
-| Nome | Descrição |
-| --- | --- |
-| `PROJECT_DIR` | Define a localização absoluta da raiz da pasta onde o framework está localizaddo no servidor. |
-| `PERFORMANCE_ANALYSIS_TAG` | - |
-| `GALASTRI_VERSION` | Armazena, quando houver, os dados de versão do framework. |
-| `MIME_TYPE_LIST` | Armazena a lista de configuração de tipos MIME. |
-| `RESET_BACKTRACE_LEVEL` | Forma descritiva para retornar `true` para resetar o índice do `debug_backtrace()` em algumas classes. |
-| `KEEP_BACKTRACE_LEVEL` | Forma descritiva para retornar `false` para <u>**não resetar**</u> o índice do `debug_backtrace()` em algumas classes. |
-| `INSERT_CONTENT_AT_START` | Forma descritiva para retornar `1` para definir a inserção de um conteúdo no começo do conteúdo anterior. |
-| `INSERT_CONTENT_AT_END` | Forma descritiva para retornar `2` para definir a inserção de um conteúdo no final do conteúdo anterior. |
-| `OVERWRITE_CONTENT` | Forma descritiva para retornar `3` para definir a sobreposição do conteúdo novo sobre o conteúdo anterior. |
-
-
-
-
-
-<br><hr><br>
-
-
-
-
-
-## Arquivo `functions.php`
-
-Localizado em `galastri/bootstrap/functions.php`.
-
-- Armazena funções básicas para serem usadas no framework. Em geral devem ser apenas abstrações ou wrappers para facilitar o desenvolvimento.
-
-<br>
-
-| Nome | Descrição |
-| --- | --- |
-| `vardump()` | É um *wrapper* para a chamada `\VarDump::print()`. |
-
-
-
-
-
-<br><br><br>
-
-
-
-
-
-![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)
+[Início](/andregalastri/galastri-framework-2/wiki/Home) · [Roteiro de estudo](/andregalastri/galastri-framework-2/wiki/Roteiro-de-estudo) · [Base desta edição](/andregalastri/galastri-framework-2/wiki/Base-desta-edicao)
