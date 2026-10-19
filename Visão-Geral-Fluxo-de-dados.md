@@ -1,147 +1,51 @@
-![Logo do Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-header.png)
+> **Aviso:** Este conteúdo foi gerado por IA e está sendo revisado e corrigido por um humano.
 
+# Fluxo de dados — do retorno à resposta HTTP
 
+## Dados não são ainda uma resposta pronta
 
+Os métodos do controller retornam arrays. A base Controller reúne esses arrays e, opcionalmente, acrescenta metadados. Só depois a classe de saída selecionada transforma o resultado em bytes enviados ao cliente.
 
+| Caminho | O que a saída consome | Como produz o corpo |
+| --- | --- | --- |
+| View | Array combinado do controller | Executa template/view PHP com uma instância de PhpEngine. |
+| Json | Array combinado do controller | Usa `json_encode()` e imprime JSON. |
+| File com conteúdo do controller | Bytes, nome e MIME fornecidos por `setFileContents()` | Renderiza ou prepara download. |
+| File com arquivo físico | Pasta configurada e segmentos restantes da URL | Resolve e valida o arquivo, carrega seus bytes e entrega. |
+| Streaming JSON | Arrays enviados a `ResponseStream::send()` e depois retorno final | Emite um JSON compacto por linha. |
 
-# Fluxo de dados
+## Não há um envelope universal de sucesso
 
-O fluxo de dados no **Galastri Framework** refere-se à ordem em que a requisição será processada, desde o momento em que ela é recebida pelo servidor até a resposta final.
+A aplicação pode retornar `error`, `warning`, `code`, `message` e `data`, mas o núcleo não cria todos esses campos em cada retorno bem-sucedido. O laboratório JSON mostra como estabelecer esse contrato deliberadamente.
 
+`includeProjectMetadata` acrescenta `meta` ao resultado do controller. O payload de `ResponseStream::send()` não passa automaticamente por `Controller::mergeReturns()`; ele contém apenas o array enviado.
 
+## Cabeçalhos, status e corpo
 
+O status HTTP é separado de um campo chamado `code` dentro do JSON. `code => 'CLIENTE_CRIADO'` não define HTTP 201; é necessário `http_response_code(201)` se esse for o contrato pretendido.
 
+Também é possível produzir um corpo de erro com HTTP 200 se a aplicação somente retornar `error => true`. O framework não converte automaticamente toda chave de negócio em um status de transporte.
 
-<br><hr><br>
+Um redirecionamento é outro caminho: `Redirect::to()` envia `Location` e encerra o processo, sem aguardar o retorno normal e a classe de saída.
 
+## Não misturar canais por acidente
 
+`echo`, `var_dump()` e o VarDump do framework produzem bytes imediatamente ou em buffer. Esses bytes podem ser úteis num laboratório HTML, mas deixam de ser dados do array de resposta. Em JSON e NDJSON, um trecho de HTML de diagnóstico torna o protocolo inválido.
 
+Para observar dados sem contaminar a resposta, prefira um teste separado em `teste.php` ou um registro local apropriado. Ao investigar uma falha, sempre leia o corpo completo recebido, inclusive o que veio antes do JSON.
 
+## Exercício
 
-## Recebimento da requisição
+Produza o mesmo array em duas rotas, uma View e outra Json. Observe que a saída View exige os arquivos de apresentação, enquanto Json precisa apenas do array. Depois, acrescente `meta` manualmente e ative `includeProjectMetadata`: confira qual versão da chave permanece no resultado final.
 
-Quando o servidor recebe a requisição, ela é direcionada para o arquivo `index.php`, que realiza a inicialização básica do framework, conforme explicado na seção de [Inicialização](/andregalastri/galastri-framework-2/wiki/Inicializacao).
+## Onde conferir no código
 
+- [`galastri/modules/Controller.php`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/galastri/modules/Controller.php)
+- [`galastri/core/output/View.php`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/galastri/core/output/View.php)
+- [`galastri/core/output/Json.php`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/galastri/core/output/Json.php)
+- [`galastri/core/output/File.php`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/galastri/core/output/File.php)
+- [`galastri/modules/ResponseStream.php`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/galastri/modules/ResponseStream.php)
 
+---
 
-
-
-<br><hr><br>
-
-
-
-
-
-## Processamento e configuração da rota
-
-O próximo passo é processar a URL recebida, a fim de determinar a rota e organizar suas partes. A definição da rota e suas configurações determinam onde e como o processamento dos dados será realizado.
-
-- A URL é dividida em parâmetros e `nodes` dinâmicos. Dados recebidos via **POST** não são organizados aqui, já que existe o módulo `HttpData`, responsável por capturá-los e organizá-los.
-
-
-O processo completo de configuração e organização das rotas é detalhado na seção de [Rotas](/andregalastri/galastri-framework-2/wiki/Visão-Geral-Rotas).
-
-
-
-
-
-<br><br>_______________
-
-
-
-
-
-Processo realizado por:
-
-- **Config** (para configurações gerais)
-- **Router** (para roteamento)
-
-
-
-
-
-<br><hr><br>
-
-
-
-
-
-## Processamento das configurações
-
-Após definir a rota e suas configurações, o framework realiza diversas verificações:
-
-- Verifica se a configuração de redirecionamento está definida.
-
-- Confirma se a opção de desativar o sistema temporariamente está ativa, interrompendo a execução se necessário.
-
-Nesse ponto, os dados são repassados para o *controller*, e o método correspondente à rota é executado, incluindo o tratamento de métodos específicos para o tipo de requisição HTTP (quando houver).
-
-
-
-
-
-<br><hr><br>
-
-
-
-
-
-## Execução da *controller*
-
-A *controller* executa o método associado à rota e, quando configurado, também executa o método adequado para o tipo de requisição HTTP (GET, POST, etc.).
-
-A programação do usuário ocorre nesses métodos, que podem incluir importações de classes ou dados personalizados. Os dados processados devem ser retornados em uma `array`, a qual será utilizada na etapa de retorno de dados.
-
-<br>
-
-### Ordem dos métodos
-
-1. Execução do Método da Rota: O primeiro passo é a execução do método da rota, que processa os dados necessários para a requisição. Os dados retornados por esse método são armazenados e ficam disponíveis para os métodos subsequentes.
-
-2. Execução do Método para o Tipo de Requisição HTTP: Quando for configurado um  método correspondente ao tipo de requisição HTTP (por exemplo, get(), post(), etc.) ele é executado em seguida. Os dados retornados por esse método são anexados aos dados já armazenados do método da rota.
-
-O resultado final será uma array contendo todos os dados processados, prontos para serem retornados e usados na etapa de saída.
-
-
-
-
-
-<br><hr><br>
-
-
-
-
-
-## Retorno dos dados
-
-O fluxo é finalizado com a execução da classe responsável pelo formato de saída, que pode ser uma das seguintes:
-
-| Nome | Descrição |
-| --- | --- |
-| **View** | Retorna os dados para um arquivo *view*, que gera um HTML. Os dados são armazenados no objeto `$g`, que oferece métodos para recuperar as informações processadas pela *controller*, além de permitir a importação de conteúdo de outros arquivos. |
-| **Json** | Retorna os dados processados pela *controller* em formato JSON. |
-| **File** | Retorna um arquivo com base no caminho fornecido. Se uma *controller* for definida, ela é executada antes de retorná-lo, permitindo verificações adicionais a respeito do arquivo. Pode-se retornar um arquivo diretamente ou usar o caminho informado na URL para gerenciar ou até gerar um arquivo. |
-
-
-
-
-
-<br><hr><br>
-
-
-
-
-
-Esse é o fluxo básico dos dados através do **Galastri Framework**, desde o momento em que a requisição é recebida até o retorno da resposta final.
-
-
-
-
-
-<br><br><br>
-
-
-
-
-
-![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)
+[Início](/andregalastri/galastri-framework-2/wiki/Home) · [Roteiro de estudo](/andregalastri/galastri-framework-2/wiki/Roteiro-de-estudo) · [Base desta edição](/andregalastri/galastri-framework-2/wiki/Base-desta-edicao)
