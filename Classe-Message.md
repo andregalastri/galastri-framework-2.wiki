@@ -1,119 +1,49 @@
-![Logo do Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-header.png)
+> **Aviso:** Este conteúdo foi gerado por IA e está sendo revisado e corrigido por um humano.
 
+# Message — catálogo central de mensagens do núcleo
 
+## Retorno de get
 
-
-
-# Classe `Message`
-
-Localizado em `galastri/language/Message.php`.
-
-- A classe **Message** tem como objetivo armazenar as mensagens de erro e exceção do framework.
-
-- As mensagens são armazenadas em constantes.
-
-- O código do erro é o mesmo nome da constante.
-
-- As mensagens de erro podem conter flags `%s`, de forma a serem substituídas por valores. Isso permite reaproveitar mensagens de erro em diversos contextos.
-
-
-
-
-
-<br><hr><br>
-
-
-
-
-
-## Constantes
-
-Todas as constantes desta classe são apenas mensagens de erros do framework, não havendo a necessidade de descrevê-las aqui.
-
-
-
-
-
-<br><hr><br>
-
-
-
-
-
-## Propriedades
-
-Esta classe não possui propriedades.
-
-
-
-
-
-<br><hr><br>
-
-
-
-
-
-## Métodos
-
-### __construct()
+`Message::get(string $messageConstName): array` retorna dois itens: o texto da constante privada e seu identificador. Exemplo conceitual:
 
 ```php
-private function __construct() {}
+$message = Message::get('VALIDATION_FAIL');
 ```
 
-<br>
+O valor é equivalente a `['Os dados informados são inválidos.', 'VALIDATION_FAIL']`. A exceção personalizada entende esse par e preserva o identificador como código.
 
-A classe **Message** é uma classe estática, portanto, seu método ***__construct()*** é vazio e possui a visibilidade *private*.
+## Por que centralizar
 
+A centralização permite revisar a redação, reconhecer falhas por um código estável e formatar valores sem espalhar textos técnicos pelos métodos. Nos caminhos do núcleo, prefira o catálogo a uma nova string literal lançada diretamente.
 
+O diretório se chama `language`, mas esta classe não implementa seleção dinâmica de idioma, arquivos por localidade ou pluralização. Documente o catálogo existente sem atribuir a ele um sistema de internacionalização completo.
 
+## Placeholders
 
+Os textos usam `{{}}`, `{{1}}` ou `{{nome}}`, conforme as regras de Tools. No catálogo atual, a forma sequencial é frequente. O par retornado por Message não realiza a substituição; isso acontece quando o consumidor, como Exception, processa o texto.
 
-<br><br>________________
+## Como acrescentar uma mensagem
 
+1. Escolha um identificador que descreva a falha e não dependa de um valor específico.
+2. Acrescente a constante privada no grupo coerente do catálogo.
+3. Use placeholders para valores variáveis e mantenha seu modo consistente.
+4. Lance a exceção usando `Message::get('IDENTIFICADOR')` e as substituições na posição correta.
+5. Confira o texto final e o código num `teste.php` com um caso representativo.
 
+Esse procedimento é orientação para uma futura contribuição de código. Esta Wiki não acrescenta constantes ao repositório.
 
+## Chave inexistente e limites atuais
 
+`get()` acessa diretamente uma constante pelo nome. Não há fallback próprio para um identificador inexistente; PHP produz uma falha ao tentar resolver a constante. Trate erros de digitação no catálogo como defeito de implementação, não como uma mensagem de negócio esperada.
 
-### get()
+Nem todas as strings técnicas do commit já estão centralizadas: há ramos em Tools e Json com literais. Isso não muda o padrão desejado para novas contribuições; a página de limites registra esses pontos sem alterá-los.
 
-```php
-public static function get(string $messageConstName): array
-{
-    return [
-        self::{$messageConstName},
-        $messageConstName
-    ];
-}
-```
+## Onde conferir no código
 
-<br>
+- [`galastri/language/Message.php`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/galastri/language/Message.php)
+- [`galastri/extensions/Exception.php`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/galastri/extensions/Exception.php)
+- [`galastri/modules/Tools.php`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/galastri/modules/Tools.php)
 
-Retorna a mensagem e seu código de erro.
+---
 
-<br>
-
-- **PARÂMETROS**:
-
-  | Nome | Tipo | Descrição  |
-  | --- | --- | --- |
-  | **`$messageConstName`** |  `string` | O nome da constante que armazena a mensagem. |
-
-<br>
-
-- **RETORNO**:
-
-  Este método retorna um `array` contendo o texto da mensagem e seu código.
-
-
-
-
-
-<br><br><br>
-
-
-
-
-
-![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)
+[Início](/andregalastri/galastri-framework-2/wiki/Home) · [Roteiro de estudo](/andregalastri/galastri-framework-2/wiki/Roteiro-de-estudo) · [Base desta edição](/andregalastri/galastri-framework-2/wiki/Base-desta-edicao)
