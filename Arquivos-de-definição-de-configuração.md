@@ -1,105 +1,76 @@
-![Logo do Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-header.png)
+> **Aviso:** Este conteúdo foi gerado por IA e está sendo revisado e corrigido por um humano.
 
+# Criar uma definição adicional de configuração
 
+## Objetivo do laboratório
 
+Criar `itemsPerPage` como configuração da aplicação para observar o registro e a validação. O exemplo não modifica o núcleo e não cria leitura automática dessa chave em `routes.php`.
 
-# Arquivos de definição de configuração
+## 1. Criar o arquivo
 
-O framework precisa disponibilizar ao usuário diversas opções de configuração e por isso é necessário lidar com o problema de validar se tais configurações foram preenchidas corretamente. A solução para isso foi a criação de definições que especificam o funcionamento destas configurações.
+Na cópia local, crie `app/config/definitions/paginacao.php`:
 
+```php
+<?php
+return [
+    'itemsPerPage' => [
+        'defaultValue' => 20,
+        'validTypes' => ['int'],
+        'invalidTypes' => [],
+        'validValues' => [10, 20, 50],
+        'invalidValues' => [],
+        'validRegex' => '',
+        'invalidRegex' => '',
+        'context' => 'route',
+    ],
+];
+```
 
+O nome do arquivo organiza as definições; o nome público da configuração é a chave `itemsPerPage`. Uma pasta ausente deve ser criada. Não copie uma definição interna com o mesmo nome para tentar substituí-la.
 
+## 2. Preparar teste.php
 
+```php
+<?php
+require __DIR__.'/galastri/bootstrap/constants.php';
+require __DIR__.'/vendor/autoload.php';
 
-<br><hr><br>
+use galastri\core\config\Config;
+use galastri\extensions\Exception;
 
+Config::run();
+echo Config::get('itemsPerPage').PHP_EOL;
+Config::set('itemsPerPage', 50);
+echo Config::get('itemsPerPage').PHP_EOL;
 
+try {
+    Config::set('itemsPerPage', 30);
+    throw new \RuntimeException('A configuração aceitou um valor fora da lista.');
+} catch (Exception $e) {
+    echo $e->getCode().PHP_EOL;
+}
+```
 
+Execute `php teste.php`. Os resultados esperados são `20`, `50` e `CONFIG_INVALID_VALUE`.
 
+## 3. Usar depois que Config estiver carregado
 
-## Localização dos arquivos de definição
+Um controller pode consultar `Config::get('itemsPerPage')` e decidir como empregá-lo numa consulta. Ele também pode atribuir um valor válido com `Config::set()`.
 
-Tais definições ficam armazenadas nos chamados **arquivos de definição de configuração**, que ficam localizados em:
+Não coloque essa consulta no `app/bootstrap.php` como se as definições já existissem: esse arquivo roda antes de `Galastri::run()` carregar Config.
 
-- `galastri/core/config/definitions`, para definições de configurações do framework.
+## 4. Se a contribuição for ao framework
 
-- `app/config/definitions`, para definições de configurações criados pelo usuário.
+Para uma configuração interna nova, além de registrar o contrato, localize o componente responsável por consumi-la. Se o valor tiver de ser herdado por rota, integre a leitura no Router. Se afetar a saída, revise como o controller e a classe de saída leem o estado.
 
+Documente o padrão e a exceção. Teste ao menos ausência da chave na rota, atribuição válida e atribuição rejeitada. Um atributo novo que existe na tabela, mas nunca é lido pelo fluxo, cria uma expectativa falsa para quem configura o projeto.
 
+## Onde conferir no código
 
+- [`galastri/core/config/Config.php`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/galastri/core/config/Config.php)
+- [`galastri/core/config/Definition.php`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/galastri/core/config/Definition.php)
+- [`galastri/core/Router.php`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/galastri/core/Router.php)
 
+---
 
-<br><hr><br>
-
-
-
-
-
-## Diretrizes para o arquivo de configuração.
-
-Os arquivos de definição de configuração devem:
-
-- Ser arquivos `.php`
-
-- Conter apenas o retorno de um array com a seguinte base:
-
-    ```php
-    <?php
-
-    return [
-        <nome da configuração> => [
-            'defaultValue' => <valor inicial da configuração>,
-            'allowedTypes' => [] ou [<lista de tipos>],
-            'allowedValues' => [] ou [<lista de valores permitidos>],
-            'configFile' => <local do arquivo>,
-            'configContext' => <debug> ou <route> ou <node> ou <endpoint>,
-            'execute' => <null> ou <função a ser executada>
-        ],
-        <outra configuração> => [
-            'defaultValue' => <valor inicial da configuração>,
-            'allowedTypes' => [] ou [<lista de tipos>],
-            'allowedValues' => [] ou [<lista de valores permitidos>],
-            'configFile' => <local do arquivo>,
-            'configContext' => <debug> ou <route> ou <node> ou <endpoint>,
-            'execute' => <null> ou <função a ser executada>
-        ],
-        ...etc
-    ];
-    ```
-
-- É importante não adicionar processamentos ou comandos adicionais. Se for o caso, minimizar ao máximo. Isso é importante para manter o arquivo limpo, contendo apenas as definições das configurações.
-
-- Cada arquivo pode conter uma série de definições de configuração, mas é importante que sejam configurações de contextos similares.
-
-
-
-
-
-<br><hr><br>
-
-
-
-
-
-## Detalhamento das configurações
-
-| Nome | Tipo | Descrição |
-| --- | --- | --- |
-| **`defaultValue`** | `mixed` | Especifica o valor inicial ou padrão da configuração. Por exemplo, uma configuração de **debug** pode estar ativa ou inativa, mas precisa ter um valor padrão para caso a configuração não esteja definida nos arquivos.<br><br>**Importante:** este valor precisa coincidir com o que estiver definido em **`allowedTypes`** e **`allowedValues`**. |
-| **`allowedTypes`** | `array` | Especifica quais tipagens de valores a configuração pode ter.<br><br> Por exemplo:<br>Se uma configuração só pode armazenar `strings` e `bools`, então é possível definir o `allowedTypes => ['string', 'bool']`. Caso seja apenas `int`, então `allowedTypes => ['int']`.<br><br> Desta forma, caso o usuário especifique um tipo inválido para a configuração, então uma exceção será lançada informando o erro.<br><br>Para permitir quaisquer tipos, basta especificar o array como vazio `[]`. |
-| **`allowedValues`** | `array` | Especifica quais valores a configuração pode ter.<br><br> Por exemplo:<br>Se uma configuração só pode armazenar os valores `"Opção 1"` e `"Opção 2"`, então é possível definir o `allowedValues => ['Opção 1', 'Opção 2']`.<br><br>Desta forma, caso o usuário especifique um valor inválido para a configuração, então uma exceção será lançada informando o erro.<br><br>Para permitir quaisquer valores, basta especificar o array como vazio `[]`. |
-| **`configFile`** | `string` | Especifica o local onde a configuração será preenchida pelo usuário. Esta definição serve mais para poder informar ao usuário onde a configuração está em caso de mensagem de erro. |
-| **`configContext`** | `string` | Especifica o contexto da configuração. Existem 4 contextos possíveis:<br><br> **`route`**: A configuração funciona no contexto de rota, sendo aplicada a partir de um *node* e herdado pelos *nodes* subsequentes. <br> **`node`**: A configuração opera em contexto de rota, especificamente sobre um *node*, sem ser herdado pelos *nodes* subsequentes. <br> **`endpoint`**: A configuração opera sobre o contexto de rota, especificamente sobre um *endpoint*. <br>**`debug`**: Contexto especial que opera do mesmo modo que o contexto `route`, usado como parâmetro de depuração. |
-| **`execute`** | `string` | Especifica uma função que será executada dependendo de situações em que é necessário fazer um processamento de dados.<br><br>Para não especificar nenhuma função, basta informar `null`. |
-
-
-
-
-
-<br><br><br>
-
-
-
-
-
-![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)
+[Início](/andregalastri/galastri-framework-2/wiki/Home) · [Roteiro de estudo](/andregalastri/galastri-framework-2/wiki/Roteiro-de-estudo) · [Base desta edição](/andregalastri/galastri-framework-2/wiki/Base-desta-edicao)
