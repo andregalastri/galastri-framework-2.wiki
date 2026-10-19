@@ -1,197 +1,54 @@
-![Logo do Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-header.png)
+> **Aviso:** Este conteúdo foi gerado por IA e está sendo revisado e corrigido por um humano.
 
+# Validation — fábricas, regras e mensagens
 
+## Instanciar um validador
 
+`Validation::string()` devolve `StringValidation`, `number()` devolve `NumericValidation` e `dateTime()` devolve `DateTimeValidation`. As fábricas criam objetos novos.
 
+As chamadas fluentes registram regras. A verificação do valor ocorre em `validate()`, que retorna `void` e lança a exceção do framework se uma regra falhar. O objeto não devolve automaticamente um valor corrigido.
 
-# Classe `Validation`
-
-Localizado em `galastri/modules/Validation.php`.
-
-- O módulo **Validation** é uma classe *factory* que instancia validadores específicos para diferentes tipos de dados, como *strings*, números e datas.
-
-- Os validadores atualmente são:
-
-  - **StringValidation**
-  - **NumericValidation**
-  - **DateTimeValidation**
-
-<br>
-<br>
-
-> **IMPORTANTE**
-> 
-> **Esta classe não deve conter nenhuma lógica complexa, sendo que isto é função da classe de validação. Repasse de parâmetros, quando necessário, é aceito, mas é importante manter esta classe o mais limpa possível.**
-
-
-
-<br><hr><br>
-
-
-
-
-
-## Constantes
-
-Esta classe não possui constantes.
-
-
-
-
-
-<br><hr><br>
-
-
-
-
-
-## Propriedades
+## Um exemplo de regra e mensagem
 
 ```php
-public static bool $displayError = false;
+$validation = Validation::string();
+$validation->minLength(3)->onError('Use ao menos 3 caracteres.');
+$validation->maxLength(50)->onError('Use no máximo 50 caracteres.');
+$validation->validate($nome);
 ```
 
-<br>
+O trecho assume a importação da fábrica. Cada `onError()` vem depois da regra a que queremos associar a mensagem nesse encadeamento. A ordem interna da execução é **inversa**; entenda-a na referência CoreValidation antes de montar cadeias complexas.
 
-| Nome | Tipo | Descrição |
-| --- | --- | --- |
-| **`$displayError`** |  `bool` | Quando `false`, a exibição das mensagens de erro de validação segue a configuração de rota `displayErrors`. Quando `true`, o ErrorHandler ignora essa configuração e sempre exibe a mensagem de erro. |
+## O nome da fábrica não é uma verificação completa de tipo
 
+`Validation::string()->validate($valor)` sem regras não faz uma validação geral de string. A cadeia vazia retorna sem verificações. O mesmo cuidado vale para número e data/hora.
 
+Cada regra possui sua implementação. Algumas verificam tipo explicitamente; outras chamam funções de string ou convertem para float. Não atribua ao conjunto inteiro um contrato de rejeição uniforme que só alguns métodos implementam.
 
+## Mensagens para pessoas
 
+Ao falhar, o núcleo da validação ativa `Validation::$displayError`. A exceção personalizada captura esse sinal e o limpa, permitindo ao ErrorHandler mostrar a mensagem da validação sem liberar automaticamente arquivo, linha ou trace.
 
-<br><hr><br>
+Uma falha de validação não escolhe por si HTTP 422. Se esse for o contrato da API, o fluxo da aplicação precisa definir o status apropriado antes de a falha ser apresentada.
 
+## Regras de ausência e listas
 
+String, número e data/hora compartilham `denyNull()`, `denyEmpty()` e `restrictList()`. `denyEmpty()` preserva zero numérico e a string `'0'`, enquanto rejeita, por exemplo, string somente com espaços. `restrictList()` usa comparação estrita.
 
+## Reutilização
 
+`validate()` muda o valor de trabalho e percorre as regras, mas não apaga a cadeia. Para campos com contratos diferentes, crie objetos separados. Ao reutilizar o mesmo validador para vários valores, mantenha em mente que regras e configuração de mensagens pertencem ao objeto.
 
-## Métodos
+## Sequência de estudo
 
-### __construct()
+Leia CoreValidation para a ordem; EmptyValidation e ListValidation para regras compartilhadas; depois as três classes especializadas para conhecer o que cada uma realmente testa.
 
-```php
-private function __construct() {}
-```
+## Onde conferir no código
 
-<br>
+- [`galastri/modules/Validation.php`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/galastri/modules/Validation.php)
+- [`galastri/modules/validation/traits/CoreValidation.php`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/galastri/modules/validation/traits/CoreValidation.php)
+- [`galastri/extensions/Exception.php`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/galastri/extensions/Exception.php)
 
-A classe **Validation** é uma classe estática, portanto, seu método ***__construct()*** é vazio e possui a visibilidade *private*.
+---
 
-
-
-
-
-<br><br>________________
-
-
-
-
-
-### string()
-
-```php
-public static function string(): StringValidation
-{
-    return new StringValidation();
-}
-```
-
-<br>
-
-Cria uma instância da classe **StringValidation**, usada para validar *strings*.
-
-<br>
-
-- **PARÂMETROS**:
-
-  Este método não possui parâmetros
-
-<br>
-
-- **RETORNO**:
-
-  Retorna um objeto da classe **StringValidation**.
-
-
-
-
-
-<br><br>________________
-
-
-
-
-
-### number()
-
-```php
-public static function number(): NumericValidation
-{
-    return new NumericValidation();
-}
-```
-
-<br>
-
-Cria uma instância da classe **NumericValidation**, usada para validar números.
-
-<br>
-
-- **PARÂMETROS**:
-
-  Este método não possui parâmetros
-
-<br>
-
-- **RETORNO**:
-
-  Retorna um objeto da classe **NumericValidation**.
-
-
-
-
-
-<br><br>________________
-
-
-
-
-
-### dateTime()
-
-```php
-public static function dateTime(): DateTimeValidation
-{
-    return new DateTimeValidation();
-}
-```
-
-<br>
-
-Cria uma instância da classe **DateTimeValidation**, usada para validar data/hora.
-
-<br>
-
-- **PARÂMETROS**:
-
-  Este método não possui parâmetros
-
-<br>
-
-- **RETORNO**:
-
-  Retorna um objeto da classe **DateTimeValidation**.
-
-
-
-
-
-<br><br><br>
-
-
-
-
-
-![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)
+[Início](/andregalastri/galastri-framework-2/wiki/Home) · [Roteiro de estudo](/andregalastri/galastri-framework-2/wiki/Roteiro-de-estudo) · [Base desta edição](/andregalastri/galastri-framework-2/wiki/Base-desta-edicao)
