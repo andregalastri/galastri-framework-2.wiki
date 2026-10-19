@@ -1,581 +1,70 @@
-![Logo do Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-header.png)
+> **Aviso:** Este conteúdo foi gerado por IA e está sendo revisado e corrigido por um humano.
 
+# Authentication — sessão, tag e cookie de token
 
+## O que é autenticado
 
+O módulo mantém uma autenticação por **tag**, combinando estado na sessão PHP e um cookie próprio com token. Ele não busca usuários num banco nem verifica senha, MFA ou identidade por conta própria. A aplicação deve validar as credenciais antes de criar essa autenticação.
 
+O token é gerado com `random_bytes(48)` e codificado em base64. A tag escolhe as chaves usadas na sessão e no cookie; use um nome próprio da aplicação para evitar colisões no mesmo host.
 
-# Classe `Authentication`
-
-Localizado em `galastri/modules/Authentication.php`.
-
-- O módulo **Authentication** implementa um sistema de autenticação por sessão e cookie com base em tags. Ideal para múltiplos contextos de autenticação em paralelo (ex: login de usuário comum, painel admin, etc).
-
-
-
-
-
-<br><hr><br>
-
-
-
-
-
-## Constantes
-
-Esta classe não possui constantes.
-
-
-
-
-
-<br><hr><br>
-
-
-
-
-
-## Propriedades
+## Ciclo de criação
 
 ```php
-private static ?string $currentAuthTag = null;
-private static array $tagList = [];
+Authentication::setAuthTag('galastri_demo');
+Authentication::setField('userId', 42);
+Authentication::setCookieExpiration(3600);
+Authentication::create();
 ```
 
-| Nome | Tipo | Descrição |
-| --- | --- | --- |
-| **`$currentAuthTag`** | `null` `string` | Tag de autenticação atualmente em uso. |
-| **`$tagList`** | `array` | Armazena os dados de autenticação de cada tag registrada. |
+O trecho assume credenciais já verificadas pela aplicação. `setAuthTag()` prepara ou recupera dados da tag; `setField()` e `setCookieExpiration()` ajustam o estado preparado. `create()` grava esse estado na sessão e emite o cookie.
 
+Chamar apenas `setField()` não confirma a persistência na sessão. Depois de alterar os campos preparados, é `create()` que realiza a cópia para a autenticação persistida.
 
+## Conteúdo e prazo
 
+A sessão armazena token, IP, duração configurada, campos e `expiresAt`. O cookie próprio contém o token. A duração padrão preparada é 86400 segundos; `create()` calcula o prazo absoluto no momento da criação.
 
+`validate()` confere o prazo no servidor, não somente a expiração que o navegador atribuiu ao cookie. Uma validação bem-sucedida não implementa renovação deslizante automática; outro `create()` é uma nova operação de persistência.
 
-<br><hr><br>
+## Cookies e sessão PHP são peças diferentes
 
+O cookie da tag é emitido com `Secure`, `HttpOnly` e `SameSite=Strict`. O código define domínio a partir de `HTTP_HOST` e usa caminho `/`. A infraestrutura deve validar o host recebido e oferecer HTTPS adequado ao cenário.
 
+A sessão PHP possui também sua própria identificação e política de cookie. Configurar o cookie da tag não configura automaticamente todas as opções `session.cookie_*` do PHP. Ao preparar um ambiente HTTPS, confira ambos os contratos.
 
+`setcookie()` envia uma instrução para a próxima interação do navegador; ele não preenche por si `$_COOKIE` na requisição atual. Teste a autenticação numa requisição seguinte usando os cookies efetivamente recebidos.
 
+## Validação e campos
 
-## Métodos
+`validate($tag, $ipCheck = false)` exige sessão da tag, cookie textual com JSON contendo token, prazo inteiro válido e correspondência do token. A comparação de IP é opcional e desligada por padrão; o guard de Galastri chama a validação sem ativá-la.
 
-### __construct()
+`getField()` consulta a sessão, mas não refaz toda essa validação internamente. Use-o depois de validar a tag ou dentro de uma rota que passou pelo guard correspondente.
 
-```php
-private function __construct() {}
-```
+Campos admitem `bool|int|null|string`. Um array de permissões não pode ser passado diretamente a `setField()` com a assinatura atual; escolha uma representação ou carregue os dados da aplicação pelo identificador do usuário.
 
-<br>
+## API de remoção
 
+`remove($tag)` remove a autenticação daquela tag, expira seu cookie e limpa o estado preparado correspondente. É a operação adequada quando a intenção é encerrar uma autenticação específica.
 
-A classe **View** é uma classe estática, portanto, seu método ***__construct()*** é vazio e possui a visibilidade *private*.
+`destroy()` percorre todos os cookies recebidos e tenta expirā-los com os atributos usados pelo módulo, além de limpar e destruir a sessão e o estado estático. Seu alcance é maior; ele não equivale a remover só uma tag e não garante apagar cookies com atributos de domínio ou caminho diferentes.
 
+## Registro e fechamento de sessão
 
+O módulo inicia sessão quando necessário e chama `session_write_close()` nas rotinas de acesso. Ao alterar esse fluxo, confira concorrência, envio de cabeçalhos e estado após exceções. `create()` regenera o identificador da sessão por padrão e verifica o resultado dessa operação.
 
+## Proteção de rota
 
+Uma configuração `'authTag' => 'galastri_demo'` faz Galastri validar antes de instanciar o controller. A tag vazia não ativa essa exigência. A política de cache autenticado também usa a presença dessa configuração.
 
-<br><br>________________
+Veja o [laboratório de autenticação](/andregalastri/galastri-framework-2/wiki/Laboratorio-autenticacao) para observar as requisições e cookies sem misturar o exercício com um cadastro real de usuários.
 
+## Onde conferir no código
 
+- [`galastri/modules/Authentication.php`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/galastri/modules/Authentication.php)
+- [`galastri/core/Galastri.php`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/galastri/core/Galastri.php)
+- [`galastri/core/output/traits/BrowserCache.php`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/galastri/core/output/traits/BrowserCache.php)
 
+---
 
-
-### setAuthTag()
-
-```php
-public static function setAuthTag(string $authTag): void
-{
-    self::$currentAuthTag = $authTag;
-
-    if (!self::validate($authTag)) {
-        self::$tagList[$authTag] = [
-            'token' => base64_encode(random_bytes(48)),
-            'ip' => $_SERVER['REMOTE_ADDR'],
-            'cookieExpiration' => 86400,
-            'fields' => [],
-        ];
-    }
-}
-```
-
-<br>
-
-Define a tag de autenticação a ser usada. Caso os dados da tag ainda não existam, são criados automaticamente.
-
-<br>
-
-- **PARÂMETROS**:
-
-  | Parâmetro | Tipo | Descrição |
-  | --- | --- | --- |
-  | `$authTag` | `string` | Identificador único da autenticação. |
-
-<br>
-
-- **RETORNO**:
-
-  Este método não retorna dados.
-
-
-
-
-
-<br><br>________________
-
-
-
-
-
-### create()
-
-```php
-public static function create(?string $authTag = null, bool $regenerateIdSession = true): void
-{
-    $authTag = $authTag ?? self::$currentAuthTag;
-
-    self::startSession();
-
-    $_SESSION[$authTag]['token'] = self::$tagList[$authTag]['token'];
-    $_SESSION[$authTag]['ip'] = self::$tagList[$authTag]['ip'];
-    $_SESSION[$authTag]['cookieExpiration'] = self::$tagList[$authTag]['cookieExpiration'];
-    $_SESSION[$authTag]['fields'] = self::$tagList[$authTag]['fields'];
-
-    setcookie(
-        $authTag,
-        json_encode(self::$tagList[$authTag]),
-        [
-            'expires' => time() + self::$tagList[$authTag]['cookieExpiration'],
-            'path' => '/',
-            'secure' => true,
-            'httponly' => true,
-            'samesite' => 'Strict',
-            'domain' => $_SERVER['HTTP_HOST'],
-        ]
-    );
-
-    if ($regenerateIdSession) {
-        session_regenerate_id();
-    }
-
-    session_write_close();
-}
-```
-
-<br>
-
-Cria ou atualiza a sessão e o cookie da tag de autenticação. Utiliza os dados armazenados previamente em `tagList`.
-
-<br>
-
-- **PARÂMETROS**:
-
-  | Parâmetro | Tipo | Descrição |
-  | --- | --- | --- |
-  | `$authTag` | `null` `string` | Tag de autenticação (padrão: `currentAuthTag`). |
-  | `$regenerateIdSession` | `bool` | Indica se o ID da sessão deve ser regenerado. |
-
-<br>
-
-- **RETORNO**:
-
-  Este método não retorna dados.
-
-
-
-
-
-<br><br>________________
-
-
-
-
-
-### validate()
-
-```php
-public static function validate(string $authTag, bool $ipCheck = false): bool
-{
-    self::startSession();
-
-    if (!isset($_SESSION[$authTag]) && !self::createSessionFromCookie($authTag)) {
-        session_write_close();
-        return false;
-    }
-
-    $cookie = json_decode($_COOKIE[$authTag], true);
-
-    if (!is_array($cookie) || !isset($cookie['token'], $_SESSION[$authTag]['token'])) {
-        session_write_close();
-        return false;
-    }
-
-    if ($_SESSION[$authTag]['token'] !== $cookie['token']) {
-        session_write_close();
-        return false;
-    }
-
-    if ($ipCheck && $_SESSION[$authTag]['ip'] !== $_SERVER['REMOTE_ADDR']) {
-        session_write_close();
-        return false;
-    }
-
-    session_write_close();
-    return true;
-}
-```
-
-<br>
-
-Valida a autenticidade da sessão e do cookie. Compara os tokens e, opcionalmente, o IP do usuário.
-
-<br>
-
-- **PARÂMETROS**:
-
-  | Parâmetro | Tipo | Descrição |
-  | --- | --- | --- |
-  | `$authTag` | `string` | Tag de autenticação a ser validada. |
-  | `$ipCheck` | `bool` | Se `true`, compara também o IP atual com o IP da sessão. |
-
-<br>
-
-- **RETORNO**:
-
-  Retorna `true` ou `false`, indicando se a autenticação é válida ou não.
-
-
-
-
-
-<br><br>________________
-
-
-
-
-
-### setField()
-
-```php
-public static function setField(string $fieldName, bool|int|null|string $fieldValue, ?string $authTag = null): void
-{
-    $authTag = $authTag ?? self::$currentAuthTag;
-
-    self::$tagList[$authTag]['fields'][$fieldName] = $fieldValue;
-}
-```
-
-<br>
-
-Define um campo adicional nos dados da tag de autenticação.
-
-<br>
-
-- **PARÂMETROS**:
-
-  | Parâmetro | Tipo | Descrição |
-  | --- | --- | --- |
-  | `$fieldName` | `string` | Nome do campo. |
-  | `$fieldValue` | `bool|int|null|string` | Valor a ser armazenado. |
-  | `$authTag` | `null` `string` | Tag de autenticação (padrão: `currentAuthTag`). |
-
-<br>
-
-- **RETORNO**:
-
-  Este método não retorna dados.
-
-
-
-
-
-<br><br>________________
-
-
-
-
-
-### getField()
-
-```php
-public static function getField(string $field, ?string $authTag = null): bool|int|null|string
-{
-    self::startSession();
-
-    $authTag = $authTag ?? self::$currentAuthTag;
-
-    $value = $_SESSION[$authTag]['fields'][$field] ?? null;
-
-    session_write_close();
-
-    return $value;
-}
-```
-
-<br>
-
-Retorna o valor de um campo salvo na sessão da tag de autenticação.
-
-<br>
-
-- **PARÂMETROS**:
-
-  | Parâmetro | Tipo | Descrição |
-  | --- | --- | --- |
-  | `$field` | `string` | O nome do campo. |
-  | `$authTag` | `null` `string` | A tag de autenticação. |
-
-<br>
-
-- **RETORNO**:
-
-  Retorna o valor armazenado, ou `null` se não existir.
-
-
-
-
-
-<br><br>________________
-
-
-
-
-
-### setCookieExpiration()
-
-```php
-public static function setCookieExpiration(int $seconds, ?string $authTag = null): void
-{
-    $authTag = $authTag ?? self::$currentAuthTag;
-
-    self::$tagList[$authTag]['cookieExpiration'] = $seconds;
-}
-```
-
-<br>
-
-Define a duração (em segundos) do cookie para a tag de autenticação.
-
-<br>
-
-- **PARÂMETROS**:
-
-  | Parâmetro | Tipo | Descrição |
-  | --- | --- | --- |
-  | `$seconds` | `int` | O tempo de expiração em segundos. |
-  | `$authTag` | `null` `string` | A tag de autenticação. |
-
-<br>
-
-- **RETORNO**:
-
-  Este método não retorna dados.
-
-
-
-
-
-<br><br>________________
-
-
-
-
-
-### remove()
-
-```php
-public static function remove(string $authTag): void
-{
-    self::startSession();
-
-    unset($_SESSION[$authTag]);
-
-    setcookie(
-        $authTag,
-        '',
-        [
-            'expires' => time() - 86400,
-            'path' => '/',
-            'secure' => true,
-            'httponly' => true,
-            'samesite' => 'Strict',
-            'domain' => $_SERVER['HTTP_HOST'],
-        ]
-    );
-
-    unset($_COOKIE[$authTag]);
-
-    session_write_close();
-}
-```
-
-<br>
-
-Remove os dados da tag de autenticação, incluindo cookie e sessão.
-
-<br>
-
-- **PARÂMETROS**:
-
-  | Parâmetro | Tipo | Descrição |
-  | --- | --- | --- |
-  | `$authTag` | `string` | A tag de autenticação a ser removida. |
-
-<br>
-
-- **RETORNO**:
-
-  Este método não retorna dados.
-
-
-
-
-
-<br><br>________________
-
-
-
-
-
-### destroy()
-
-```php
-public static function destroy(): void
-{
-    self::startSession();
-
-    foreach(array_keys($_COOKIE) as $authTag){
-        setcookie(
-            $authTag,
-            '',
-            [
-                'expires' => time() - 86400,
-                'path' => '/',
-                'secure' => true,
-                'httponly' => true,
-                'samesite' => 'Strict',
-                'domain' => $_SERVER['HTTP_HOST'],
-            ]
-        );
-
-        unset($_COOKIE[$authTag]);
-    }
-
-    session_unset();
-    session_destroy();
-}
-```
-
-<br>
-
-Remove todos os cookies e destrói a sessão atual por completo.
-
-<br>
-
-- **PARÂMETROS**:
-
-  Este método não possui parâmetros.
-
-<br>
-
-- **RETORNO**:
-
-  Este método não retorna dados.
-
-
-
-
-
-<br><br>________________
-
-
-
-
-
-### startSession()
-
-```php
-private static function startSession(): void
-{
-    if (session_status() === PHP_SESSION_NONE) {
-        session_start();
-    }
-}
-```
-
-<br>
-
-Método interno para iniciar uma sessão, caso não haja nenhuma ativa.
-
-<br>
-
-- **PARÂMETROS**:
-
-  Este método não possui parâmetros.
-
-<br>
-
-- **RETORNO**:
-
-  Este método não retorna dados.
-
-
-
-
-
-<br><br>________________
-
-
-
-
-
-### createSessionFromCookie()
-
-```php
-private static function createSessionFromCookie(string $authTag): bool
-{
-    if (isset($_COOKIE[$authTag])) {
-        $cookie = json_decode($_COOKIE[$authTag], true);
-
-        if (is_array($cookie) && isset($cookie['token'])) {
-            self::$tagList[$authTag]['token'] = $cookie['token'];
-            self::$tagList[$authTag]['ip'] = $_SERVER['REMOTE_ADDR'];
-            self::$tagList[$authTag]['cookieExpiration'] = $cookie['cookieExpiration'];
-            self::$tagList[$authTag]['fields'] = $cookie['fields'];
-
-            self::create($authTag);
-            return true;
-        }
-    }
-
-    return false;
-}
-```
-
-<br>
-
-Caso a sessão não tenha dados mas o cookie ainda seja válido, recria a sessão com os dados do cookie.
-
-<br>
-
-- **PARÂMETROS**:
-
-  | Parâmetro | Tipo | Descrição |
-  | --- | --- | --- |
-  | `$authTag` | `string` | A tag de autenticação a ser validada. |
-
-<br>
-
-- **RETORNO**:
-
-  Retorna `true`, caso o cookie seja válido, ou `false`, caso não.
-
-
-
-
-
-<br><br><br>
-
-
-
-
-
-![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)
+[Início](/andregalastri/galastri-framework-2/wiki/Home) · [Roteiro de estudo](/andregalastri/galastri-framework-2/wiki/Roteiro-de-estudo) · [Base desta edição](/andregalastri/galastri-framework-2/wiki/Base-desta-edicao)
