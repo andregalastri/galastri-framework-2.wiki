@@ -8,6 +8,20 @@
 
 MariaDB pode ser acessado pelo driver PDO MySQL correspondente. O módulo não converte SQL entre produtos nem garante comportamento idêntico de todas as versões.
 
+## Instalar um serviço local opcional
+
+Se você ainda não tem um banco local e quer fazer este exercício no Ubuntu, uma opção disponível nos repositórios da distribuição é MariaDB:
+
+```bash
+sudo apt install mariadb-server
+sudo systemctl enable --now mariadb
+sudo mariadb
+```
+
+O último comando abre o cliente administrativo local na configuração usual do pacote Ubuntu. Se o seu servidor já usa outra forma de autenticação administrativa, siga essa configuração em vez de redefini-la. Execute o SQL de criação abaixo nesse cliente e saia com `exit`.
+
+A aplicação usa a conexão TCP de `127.0.0.1` pelo driver PDO MySQL. Esse laboratório não exige abrir o serviço para a rede.
+
 ## Perfil de desenvolvimento
 
 Exemplo para `app/config/database.php` **somente na cópia local**, com valores fictícios:
