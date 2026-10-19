@@ -21,6 +21,11 @@
 | View | Arquivo PHP de conteúdo ou a classe de saída, conforme o contexto. |
 | Template | Arquivo de layout que pode incluir a view com PhpEngine. |
 | Definition | Objeto que guarda o contrato e o valor de uma configuração. |
+| Closure | Função que pode ser guardada como um valor e executada depois; usada nas filas de regras e queries. |
+| PDO | Interface PHP de acesso a bancos, especializada por drivers como MySQL e SQLite. |
+| DSN | String que descreve ao PDO o driver e o destino de uma conexão. |
+| PSR-4 | Convenção de correspondência entre namespaces e caminhos de classes usada pelo autoload do projeto. |
+| Superglobal | Variável PHP disponível no contexto da requisição, como `$_SERVER`, `$_GET` e `$_POST`. |
 | Trait | Mecanismo PHP de compartilhar implementação entre classes. |
 | Fábrica | Método que cria e retorna um objeto, como Database e Validation. |
 | API fluente | Métodos que retornam o próprio objeto ou classe para permitir encadeamento. |
