@@ -1,229 +1,83 @@
-![Logo do Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-header.png)
+> **Aviso:** Este conteúdo foi gerado por IA e está sendo revisado e corrigido por um humano.
 
+# MySQL e MariaDB — configuração do driver
 
+## O papel do driver
 
+`MysqlDatabase` prepara host, porta, banco, usuário, senha e opções. `connect()` monta o DSN `mysql:host=...;dbname=...`, acrescenta a porta configurada quando não vazia e entrega a criação de PDO à rotina comum da trait.
 
+MariaDB pode ser acessado pelo driver PDO MySQL correspondente. O módulo não converte SQL entre produtos nem garante comportamento idêntico de todas as versões.
 
-# Classe `MysqlDatabase`
+## Perfil de desenvolvimento
 
-Localizado em `galastri/modules/database/MysqlDatabase.php`.
-
-- O módulo **MysqlDatabase** contém os métodos referente para conexão com o banco de dados MySQL.
-
-
-
-
-
-<br><hr><br>
-
-
-
-
-
-
-
-
-
-## Traits
+Exemplo para `app/config/database.php` **somente na cópia local**, com valores fictícios:
 
 ```php
-use traits\CoreDatabase {
-    traits\CoreDatabase::setPort as private parentSetPort;
+<?php
+return [
+    'desenvolvimento' => [
+        'host' => '127.0.0.1',
+        'port' => '3306',
+        'database' => 'galastri_lab',
+        'username' => 'galastri_lab',
+        'password' => 'SUBSTITUA_PELA_SENHA_LOCAL',
+        'options' => [
+            PDO::MYSQL_ATTR_INIT_COMMAND => 'SET NAMES utf8mb4',
+        ],
+    ],
+];
+```
+
+O perfil exige todas as chaves principais, inclusive `password` e `port`, mesmo que algum valor admitido seja vazio. `options` é opcional. O método `setPort()` do driver transforma a string da porta no trecho usado pelo DSN.
+
+O DSN atual não possui uma chave própria de configuração `charset`. O exemplo usa uma opção PDO de inicialização para declarar a codificação. Não invente um `charset => 'utf8mb4'` no perfil e suponha que o driver o leia.
+
+## Criação do banco e do usuário
+
+Para um MariaDB local novo de estudo, os comandos abaixo são executados no cliente administrativo do banco, não num controller. Eles criam um banco e um usuário exclusivos de laboratório; não use nomes de produção.
+
+```sql
+CREATE DATABASE galastri_lab CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER 'galastri_lab'@'127.0.0.1' IDENTIFIED BY 'SUBSTITUA_PELA_SENHA_LOCAL';
+GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, INDEX, DROP ON galastri_lab.* TO 'galastri_lab'@'127.0.0.1';
+```
+
+Os privilégios de alteração estrutural atendem os exercícios locais. Uma aplicação de produção pode precisar de um conjunto mais restrito. Não é necessário abrir a porta 3306 na rede para conectar uma aplicação que roda na mesma máquina por `127.0.0.1`.
+
+Se já existir um banco ou usuário com esses nomes, confira antes de executar; não substitua nem remova contas para reproduzir o exemplo.
+
+## teste.php de conexão
+
+Depois das constantes e autoload:
+
+```php
+$db = \galastri\modules\Database::createMysql('desenvolvimento');
+$db->connect();
+$db->query('SELECT 1 AS numero')->submit();
+$result = $db->getResult();
+
+if ((int) $result['data'][0]['numero'] !== 1) {
+    throw new \RuntimeException('A consulta de conexão divergiu.');
 }
+
+echo 'OK: conexão MySQL.'.PHP_EOL;
+$db->disconnect();
 ```
 
-<br>
+Esse teste verifica conexão e uma consulta; não comprova o comportamento de transações de todas as tabelas ou um schema real.
 
-| Nome | Descrição |
-| --- | --- |
-| **`$CoreDatabase`** | Importa os métodos básicos para o funcionamento da classe de conexão com banco de dados.<br><br> O método *setPort()* da trait **CoreDatabase** precisa ser modificado, por isso, ele é renomeado para *parentSetPort()* e um novo método *setPort()* é criado para ser chamado em seu lugar. |
+## Diagnóstico de conexão
 
+`could not find driver` aponta primeiro para `pdo_mysql` da instalação PHP usada. `Access denied` exige conferir conta, host e senha. `Connection refused` exige conferir serviço e endereço antes de procurar defeito no encadeamento de queries.
 
+Credenciais do perfil não devem aparecer numa Wiki pública nem em um relatório de erro compartilhado. Ao reportar, preserve a mensagem técnica necessária removendo os valores secretos.
 
+## Onde conferir no código
 
+- [`galastri/modules/database/MysqlDatabase.php`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/galastri/modules/database/MysqlDatabase.php)
+- [`galastri/modules/database/traits/CoreDatabase.php`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/galastri/modules/database/traits/CoreDatabase.php)
+- [`app/config/database.php`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/app/config/database.php)
 
-<br><hr><br>
+---
 
-
-
-
-
-## Constantes
-
-```php
-const DRIVER = 'mysql';
-```
-
-<br>
-
-| Nome | Descrição |
-| --- | --- |
-| `DRIVER` | O nome do *driver* do banco de dados que se quer conectar. |
-
-
-
-
-
-<br><hr><br>
-
-
-
-
-## Propriedades
-
-```php
-private array $requiredConfigKeys = ['host', 'port', 'username', 'password', 'database'];
-private array $requiredProperties = ['host', 'username', 'database'];
-```
-
-<br>
-
-| Nome | Tipo | Descrição |
-| --- | --- | --- |
-| **`$requiredConfigKeys`** |  `array` | Define quais propriedades devem estar no arquivo de configuração. |
-| **`$requiredProperties`** |  `array` | Define quais propriedades são obrigatórias para conexão com o banco de dados. |
-
-
-
-
-<br><hr><br>
-
-
-
-
-
-## Métodos
-
-### __construct()
-
-```php
-public function __construct(?string $dbConfigName = null)
-{
-    $config = $this->resolveDatabaseConfig($dbConfigName);
-
-    if (empty($config)) {
-        return;
-    }
-
-    $this->setHost($config['host']);
-    $this->setPort($config['port']);
-    $this->setDatabase($config['database']);
-    $this->setUsername($config['username']);
-    $this->setPassword($config['password']);
-    $this->setOptions($config['options'] ?? []);
-}
-```
-
-<br>
-
-Verifica se as propriedades foram definidas e, estando corretas, armazena seus valores.
-
-<br>
-
-- **PARÂMETROS**:
-
-  | Parâmetro | Tipo | Descrição |
-  | --- | --- | --- |
-  | `$dbConfigName` | `null` `string` | O chave que identifica a configuração no `/app/config/database.php`. |
-
-
-
-
-
-<br><br>________________
-
-
-
-
-
-### setPort()
-
-```php
-public function setPort(string $port): self
-{
-    $this->port = empty($port) ? '' : 'port='.$port;
-    return $this;
-}
-```
-
-<br>
-
-Armazena a porta de conexão com o banco de dados.
-
-<br>
-
-- **PARÂMETROS**:
-
-  | Parâmetro | Tipo | Descrição |
-  | --- | --- | --- |
-  | `$port` | `string` | A poarte de conexão. |
-
-<br>
-
-- **RETORNO**:
-
-  Retorna o próprio objeto da classe **MysqlDatabase**.
-
-<br>
-
-- **EXPLICAÇÃO**:
-
-  - A *trait* **CoreDatabase** já possui um método `setPort()` genérico, mas no *driver* de conexão `mysql`, quando uma porta é definida é necessário que se inclua o termo `port=`.
-
-  - Por conta disso, o método `setPort()` genérico foi renomeado para `parentSetPort()` e sua visibilidade tornou-se `private`, para que o usuário utilize o `setPort()` correto.
-
-
-
-
-
-<br><br>________________
-
-
-
-
-
-### connect()
-
-```php
-public function connect(): self
-{
-    $this->establishConnection(
-        new \PDO (
-            self::DRIVER.':host='.$this->host.';'.$this->port.' dbname='.$this->database,
-            $this->username,
-            $this->password,
-            $this->options
-        )
-    );
-
-    return $this;
-}
-```
-
-<br>
-
-Estabelece a conexão com o banco de dados.
-
-<br>
-
-- **PARÂMETROS**:
-
-  Este método não possui parâmetros.
-
-<br>
-
-- **RETORNO**:
-
-  Retorna o próprio objeto da classe **MysqlDatabase**.
-
-
-
-
-
-<br><br><br>
-
-
-
-
-
-![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)
+[Início](/andregalastri/galastri-framework-2/wiki/Home) · [Roteiro de estudo](/andregalastri/galastri-framework-2/wiki/Roteiro-de-estudo) · [Base desta edição](/andregalastri/galastri-framework-2/wiki/Base-desta-edicao)
