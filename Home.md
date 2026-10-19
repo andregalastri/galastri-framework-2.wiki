@@ -1,58 +1,46 @@
-![Logo do Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-header.png)
+> **Aviso:** Este conteúdo foi gerado por IA e está sendo revisado e corrigido por um humano.
 
+# Galastri Framework — documentação para mantenedores
 
+Esta Wiki ensina a **entender, investigar e evoluir o Galastri Framework**. O ponto de partida é o código do projeto: acompanhamos como uma requisição vira uma rota, uma configuração, uma chamada de controller e, por fim, uma resposta.
 
+O texto foi reescrito do zero para esta edição. A documentação original fornecida pelo autor foi usada para recuperar a proposta e os objetivos; os contratos técnicos são fundamentados no commit identificado em [Base desta edição](Base-desta-edicao).
 
+## Para quem é este material
 
-# Esta wiki não está mais sendo atualizada.
-### Acesse abaixo a nova página da documentação:
-### [https://framework.andregalastri.com.br](https://framework.andregalastri.com.br/?id=20260608152530-tqnoujh)
+Para quem pretende corrigir um defeito, revisar uma contribuição, implementar um módulo ou entender por que determinada alteração afeta outras partes do framework. Também serve a quem conhece PHP, mas nunca trabalhou no núcleo de um framework.
 
+É útil saber ler classes, arrays, namespaces e exceções. Os capítulos explicam os conceitos específicos do projeto antes de usá-los. Não é necessário começar conhecendo todos os módulos.
 
-<br>
-<br>
-<br>
-<br>
-<br>
+## Escolha seu caminho
 
+| Objetivo | Comece por |
+| --- | --- |
+| Montar o ambiente e abrir o projeto | [Ambiente local](Ambiente-local) |
+| Estudar o framework em sequência | [Roteiro de estudo](Roteiro-de-estudo) |
+| Entender sua proposta | [Visão geral e filosofia](Visão-Geral) |
+| Localizar uma responsabilidade | [Estrutura de pastas](Estrutura-de-pastas) |
+| Conferir a versão técnica documentada | [Base desta edição](Base-desta-edicao) |
 
-# Galastri Framework
+## Como os exemplos devem ser usados
 
-## Sobre
-Este é um simples microframework PHP 8 criado como um estudo de caso para desenvolver webapps e websites.
+Os exemplos de aplicação são laboratórios para observar o núcleo. Quando um capítulo manda criar um controller, uma rota ou `teste.php`, isso significa **na sua cópia local de estudo**. Não significa que esses arquivos já façam parte do repositório ou que esta documentação tenha modificado o código do framework.
 
-O framework inicialmente era uma forma de estudar a linguagem PHP. Ao longo do desenvolvimento, o framework foi se mostrando viável para o desenvolvimento de sistemas web, APIs e sites em geral.
+Cada experiência deve permitir responder quatro perguntas: qual entrada provocou o comportamento, por quais componentes passou, qual resultado apareceu e o que seria afetado se o contrato mudasse.
 
-Atualmente o framework visa ser uma maneira mais simples de se iniciar em programação PHP ao mesmo tempo que se mostra uma boa alternativa para projetos reais.
+## Área de usuários
 
-**Importante**<br>
-Este é um projeto em desenvolvimento inicial. Isso significa que posso mudar drasticamente a forma como o framework funciona entre cada commit e sem qualquer aviso.
+Reservada para uma documentação futura. Nenhum tutorial de usuário está sendo desenvolvido nesta edição.
 
+## Compromisso desta edição
 
+O comportamento implementado é descrito mesmo quando possui limitações. Uma sugestão de melhoria aparece como sugestão, sem ser apresentada como funcionalidade pronta. O aviso de revisão humana permanece no início de todas as páginas.
 
+## Onde conferir no código
 
+- [`composer.json`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/composer.json)
+- [`galastri/core/Galastri.php`](https://github.com/andregalastri/galastri-framework-2/blob/55e91da329a50762a743f838c5899e60fc1e6764/galastri/core/Galastri.php)
 
-## Recursos
-- Classe **`Database`** para banco de Dados MySQL e SQLite de fácil configuração e uso;
-- Controle de **roteamento de URL** fácilitado com múltiplos parâmetros e configurações;
-- Definição simplificada para retorno dados apenas configurando qual *output* será usado (HTML, JSON ou Arquivo);
-- Classe **`Redirect`** para redirecionamentos simplificados;
-- Classe **`HttpData`** que resolve os problemas de compatibilidade com as variáveis globais `$_POST` ou `$_GET` ao usar chamadas *Javascript Promise*;
-- Classe **`Authentication`** para proteção de rotas;
-- Classe **`Permission`** para controle de permissões;
-- Classe **`Validation`** para validação de dados de forma segura.
+---
 
-## Próximos
-- Classes de **tipo**, com múltiplos métodos para formatar, validar e armazenar dados diretamente pelo objeto.
-
-
-
-
-
-<br><br><br>
-
-
-
-
-
-![Rodapé da página Galastri Framework](https://raw.githubusercontent.com/wiki/andregalastri/galastri-framework-2/_img-footer.png)
+[Início](Home) · [Roteiro de estudo](Roteiro-de-estudo) · [Base desta edição](Base-desta-edicao)
